@@ -1,0 +1,38 @@
+{
+  "title": "Uniform Polynomial-Time Interactive Capacity for Commuting-Operator Quantum Split-State Non-Malleable Codes",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-31",
+  "version": "v1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "We construct keyless quantum split-state non-malleable codes for two shares of total length N qubits whose lengths differ by at most one. The laboratories may use arbitrary commuting prior correlations and interact adaptively. Charge one unit per classical bit and two per qubit over both directions, and let kappa bound the limit superior of the worst-case cost divided by 2N. For 0 <= kappa < 1/2 we achieve every fixed positive rate below min{(1 - kappa)/2, 1 - 2 kappa} with exact recovery and exponentially small full diamond-norm simulation error. At fixed rational design margins the uniform polynomial-time generator takes the storage and message widths. We delay two successive replies and average a short mask while retaining the binding of the derived word to the purity labels. This cancels a signed difference of four experiments. Restoring the physical channel gives a fixed compression of each surviving marginal, independent of the hidden seed. This improves the Peng and Wu baseline 1/2 - kappa for positive budgets and meets their converse throughout 1/3 <= kappa < 1/2. Thus capacity is 1 - 2 kappa on that interval for unrestricted interactive strategies. Capacity at zero was already known to be 1/2. The interval 0 < kappa < 1/3 remains open.",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "notes": "The manuscript and its LaTeX source are licensed under CC BY 4.0. The companion verification script is licensed under the MIT License.",
+  "language": "eng",
+  "keywords": [
+    "quantum information",
+    "non-malleable codes",
+    "split-state tampering",
+    "commuting operators",
+    "interactive capacity",
+    "uniform polynomial time"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25842625",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}
