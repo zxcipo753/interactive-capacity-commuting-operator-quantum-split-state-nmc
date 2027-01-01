@@ -4,7 +4,9 @@
 The examples exercise individual identities and dimension inequalities.
 They do not establish the asymptotic security bounds. The v=3 mask and
 the two-bit erasure index are small algebraic examples outside the
-asymptotic design rules. The auxiliary curve in rate_test is numerical
+asymptotic design rules. The rate tests use synthetic overheads for
+width inequalities. The row test separately checks the tag arithmetic
+for given list parameters. The auxiliary curve in rate_test is numerical
 only. No coding theorem is claimed for it.
 
 All complex entries are pairs of rational numbers. There are no inputs,
@@ -305,6 +307,29 @@ def tree_test():
             if a == ap and f == fp:
                 total += val
     check(saw_complex and total == 1, "full reference matrix and mass")
+
+    # Section 11.4. B sends. Alice's alignment rotates the pad basis,
+    # whereas both real receipts act only on the second (work) qubit.
+    align = kron(rot, mat([[1], [0]]))
+    receipts = (kron(I, rot), kron(I, mul(phase, X)))
+    outcomes = (one, add(I, scale(-1, one)))
+    new_stack = (scale(Q(3, 5), I), scale(Q(4, 5), phase))
+    check(all(add(*(eff(a) for a in stack)) == I for stack in (outcomes, new_stack)),
+          "both sender stacks are isometries")
+    delta = [add(a, scale(-1, b)) for a, b in zip(outcomes, new_stack)]
+    gram = add(*(eff(a) for a in delta))
+    check(positive(add(scale(4, I), scale(-1, gram))), "sender difference bound")
+    selected = []
+    for p in outcomes:
+        pad = kron(p, I)
+        pulled = eff(mul(pad, align))
+        check(pulled != p and pulled != I, "readout changes under alignment")
+        square = add(*(eff(kron(mul(pad, mul(m, align)), a))
+                       for m, a in zip(receipts, delta)))
+        check(square == kron(pulled, gram), "projected receipt pullback")
+        selected.append(square)
+    check(add(*selected) == kron(I, gram), "alignment cancels after summing outcomes")
+
 
 def field_mul(a, b, polynomial=7):
     ans = 0
@@ -1217,7 +1242,7 @@ def tag_pullback_test():
 
 def rate_test():
     def widths(kap, rate, size):
-        # Fractions are chosen inside (4), then perturbed as in (5).
+        # Start inside the first construction's interval for mu, then leave slack.
         half = Q(1, 2)
         lower = max(rate/2, 2*rate-half)
         upper = min(rate, half-kap)
@@ -1232,8 +1257,8 @@ def rate_test():
         s = int(size*slack)
         m1,m,e = n+4*s,n+8*s,size//2-24*s
         d1,d,h = 4*s,8*s,s
-        # Synthetic lengths test all dimensional gaps, not the analytic
-        # exponent constants, which can require much smaller fractions.
+        # Synthetic widths for inequalities only. Integer division need
+        # not make a, u, v, t tower degrees. H is a proxy for tag overhead.
         u = s//(2**50)
         a = s//(2**10)
         v = a//(2**10)
@@ -1261,28 +1286,397 @@ def rate_test():
         kap = Q(j,1680)
         lim = min((1-kap)/2,1-2*kap)
         baseline = half-kap  # Peng and Wu, Theorem D
-        # The former "old" curve is only a numerical comparator.
+        # The auxiliary curve is only a numerical comparator.
         # Its attainability is neither assumed nor tested.
         auxiliary = max(baseline,min((3-kap)/8,1-2*kap))
         ceiling = min(half,1-2*kap)
         check(lim-baseline == min(kap/2,half-kap), "gain over the published baseline")
         check((auxiliary < lim) == (0<kap<Q(1,3)), "auxiliary comparison interval")
-        check((lim == ceiling) == (kap == 0 or kap>=Q(1,3)), "known exact interval")
+        check((lim == ceiling) == (kap == 0 or kap>=Q(1,3)), "first construction meets the ceiling")
         if kap<Q(1,3):
             check(lim-auxiliary == min(kap/2,(1-3*kap)/8), "auxiliary difference")
-            check(ceiling-lim == min(kap/2,(1-3*kap)/2), "remaining gap")
+            check(ceiling-lim == min(kap/2,(1-3*kap)/2), "first-construction gap")
         for r in (half,Q(99,100),Q(999999,1000000)):
             widths(kap,r*lim,2**384+j%3-1)
     for kap,goal in ((Q(1,7),Q(3,7)),(Q(1,4),Q(3,8)),(Q(3,10),Q(7,20)),
                      (Q(1,3),Q(1,3)),(Q(2,5),Q(1,5))):
-        check(min((1-kap)/2,1-2*kap)==goal, "landmark lower bound")
+        check(min((1-kap)/2,1-2*kap)==goal, "first-construction lower bound")
+
+
+def subspace_history_test():
+    """All two-wire label spaces, including centers and dependent row lists."""
+    def span(rows):
+        group = {0}
+        for r in rows:
+            group |= {x ^ r for x in group}
+        return frozenset(group)
+
+    labels = range(16)
+    spaces = {span(rows) for rows in product(labels, repeat=3)}
+    spaces.add(frozenset(labels))
+    check(Counter(map(len, spaces)) == {1: 1, 2: 15, 4: 35, 8: 15, 16: 1},
+          "two-qubit subspace counts")
+    ops = [kron(paulis[(x >> 1 & 1) + (x >> 2 & 2)],
+                paulis[(x & 1) + (x >> 1 & 2)]) for x in labels]
+    phases = [C(1), ii, C(-1), -ii]
+    # Look up products by explicit complex matrix multiplication.
+    def key(a):
+        return tuple((z.r, z.i) for row in a for z in row)
+    table = {key(scale(z, op)): (x, j) for x, op in enumerate(ops)
+             for j, z in enumerate(phases)}
+    times = [[table[key(mul(a, b))] for b in ops] for a in ops]
+    for space in spaces:
+        for b in space:
+            # Each column of left multiplication by P_b has one nonzero term.
+            summed = 0
+            for y in space:
+                x, phase = times[b][y]
+                out, phase2 = times[x][y]
+                check(x in space and out == b, "left regular representation")
+                summed += phases[(phase + phase2) % 4]
+            check(summed == len(space), "history right inverse, including phases")
+    gate = {}
+    for r, x in product(labels, repeat=2):
+        u = add(eye(4), scale(ii, ops[r]))
+        y, phase = table[key(scale(Q(1, 2), sandwich(u, ops[x])))]
+        check(y == (x ^ (r if symp(x, r) else 0)), "Pauli transvection")
+        gate[r, x] = (y, phase)
+    for a, b in product(labels, repeat=2):
+        code, image = [], []
+        for x in labels:
+            y, l = gate[a, x]
+            z, h = gate[b, y]
+            code.append(symp(x, a) + 2*symp(y, b))
+            image.append((z, (l+h) % 4))
+        for x, y in product(labels, repeat=2):
+            check(code[x ^ y] == code[x] ^ code[y], "linear row record")
+            if code[x] == code[y]:
+                z, h = times[image[y][0]][image[x][0]]
+                check((z, (h+image[x][1]-image[y][1]) % 4) == times[y][x],
+                      "pinched history keeps the exact relative phase")
+        for space in spaces:
+            perp = {x for x in space if not (symp(x, a) or symp(x, b))}
+            fibers = Counter(code[x] for x in space)
+            check(perp == {x for x in space if not code[x]} and
+                  set(fibers.values()) == {len(perp)}, "equal coset weights")
+
+
+def quotient_pairing_test():
+    """Walsh inversion, both one-sided caps and the prefix distribution."""
+    for m, polynomial in ((2, 7), (3, 11), (4, 19)):
+        q = 1 << m
+        field, words = range(q), range(q*q)
+        tab = [[field_mul(x, y, polynomial) for y in field] for x in field]
+        char = [[1-2*field_trace(u, m, polynomial) for u in row] for row in tab]
+        # A word is numerator followed by denominator, with the prefix on the left.
+        h = [tab[x % q].index(x // q) if x % q else 0 for x in words]
+        dual = [h[(z % q)*q + z//q] for z in words]
+        chars = [[char[z//q][x//q]*char[z % q][x % q] for x in words] for z in words]
+        for z, row in enumerate(chars):
+            bins = [0]*q
+            for x, c in enumerate(row):
+                bins[h[x]] += c
+            for t in field:
+                check(bins[t] == q*(z == 0)+q*(dual[z] == t)-1,
+                      "Fourier coefficient of every quotient fiber")
+        for c in range(m+1):
+            support = [p << (2*m-c) for p in range(1 << c)]
+            mass = 0
+            for y in words:
+                bins = Counter(h[x ^ y] for x in support)
+                mass += sum(abs(q*bins[t] - len(support)) for t in field)
+            actual = Q(mass, q*q*q*len(support))
+            bound = 2*(1-Q(1, q))*(1-Q(1 << c, q)) + Q(2, q)*(1-Q(1, q))
+            check(actual == bound, "conditional quotient distance including denominator zero")
+
+        # One coordinate is an outcome. On the uncapped arm the source ranges
+        # over q orthogonal vectors. The other input is a single fixed vector.
+        c = 2*m-1
+        signs_a = [1-2*parity((p*p+5*p+1) & 23) for p in range(1 << c)]
+        signs_b = [1-2*parity((y*y+3*y+5) & 45) for y in words]
+        for g, left, right in [(0, 0, 0)]+[(1, x, y) for x, y in product(range(2), repeat=2)]:
+            xs = [x for x in words if x >> (2*m-g) == left]
+            ys = [y for y in words if y >> (2*m-g) == right]
+            na, nb = len(xs)//2, len(ys)
+            for capped_a in (True, False):
+                # Matrices are signed coordinate functionals. Use a sentinel q
+                # for the fixed arm. A contributes a sign and weight 1/2 per d.
+                aa = [(x, q if capped_a else (x >> 1) % q, signs_a[x//2]*sign(x & 1))
+                      for x in xs]
+                bb = [(y, (y ^ (y >> 3)) % q if capped_a else q, signs_b[y]) for y in ys]
+                def transform(entries, row):
+                    coeff = [0]*(q+1)
+                    for x, j, w in entries:
+                        coeff[j] += row[x]*w
+                    return coeff
+                square_a, square_b = [0]*(q+1), [0]*(q+1)
+                direct = sum(a*b*(q*(h[x ^ y] == (j if capped_a else i))-1)
+                             for x, i, a in aa for y, j, b in bb)
+                transformed = picked = 0
+                for z, row in enumerate(chars):
+                    u, v = transform(aa, row), transform(bb, row)
+                    for t in range(q+1):
+                        square_a[t] += u[t]**2
+                        square_b[t] += v[t]**2
+                    free, fixed = (v, u[q]) if capped_a else (u, v[q])
+                    picked += free[dual[z]]**2
+                    transformed += fixed*(q*free[dual[z]]-sum(free[:q]))
+                check(q*direct == transformed, "signed quotient pairing by two calculations")
+                # The row matrices have diagonal summed Gram matrices by orthogonality.
+                for data, sums in ((aa, square_a), (bb, square_b)):
+                    counts = Counter(j for _, j, _ in data)
+                    check(all(sums[t] == q*q*counts[t] for t in range(q+1)),
+                          "operator Parseval on the row domain")
+                check(picked <= sum((square_b if capped_a else square_a)[:q]),
+                      "sum over source states on only one vector")
+                check(Q(direct, 2*na*nb*q)**2 <= 4*q*Q(1 << (2*g), 1 << c),
+                      "one-reference estimate, squared")
+    # The prefix product enters the first effective label. Test two field
+    # coefficients as well as both zero-to-one multipliers.
+    for du, a0, a1, dg in product(range(4), repeat=4):
+        if not (du or a0 or a1 or dg):
+            continue
+        atoms = Counter(field_mul(alpha or 1, du) ^
+                        field_mul(v, a0 ^ field_mul(w, a1)) ^ field_mul(gamma or 1, dg)
+                        for alpha, v, w, gamma in product(range(4), repeat=4))
+        check(max(atoms.values()) <= 128, "changed label with product binding")
+
+
+def prepared_report_test():
+    """A corrected copy, diagonal delay and one cut across all prefixes."""
+    gram = lambda a: mul(adj(a), a)
+    def le(a, b):
+        return positive(add(b, scale(-1, a)))
+    r = mat([[Q(1, 2), Q(1, 3)], [0, ii*Q(1, 2)]])
+    w = mat([[Q(3, 5), ii*Q(4, 5)], [ii*Q(4, 5), Q(3, 5)]])
+    check(gram(w) == I and le(gram(r), I), "copy fixture")
+    for t in (Q(1, 4), Q(1, 16), Q(1, 64)):
+        z = add(outer(r), scale(t, I))
+        det = z[0][0]*z[1][1]-z[0][1]*z[1][0]
+        check(det.i == 0 and det.r > 0, "resolvent determinant")
+        inv = scale(1/det.r, mat([[z[1][1], -z[0][1]], [-z[1][0], z[0][0]]]))
+        p = mul(outer(r), inv)
+        tmap = mul(adj(r), mul(inv, w))
+        check(positive(p) and le(p, I) and mul(p, w) == mul(r, tmap),
+              "factoring the corrected column")
+        check(le(gram(tmap), scale(1/(4*t), I)) and
+              le(gram(mul(add(I, scale(-1, p)), r)), scale(t/4, I)),
+              "both resolvent bounds")
+    # Apply each instrument outcome to the physical half of a Bell pair
+    # and the work. The remaining registers are the copy and a spectator.
+    bell = scale(Q(1, 2), outer(mat([[1], [0], [0], [1]])))
+    prior = kron(bell, bell)
+    rot = mat([[Q(3, 5), Q(4, 5)], [Q(4, 5), -Q(3, 5)]])
+    instrument = (kron(mat([[1, 0]]), I), kron(mat([[0, 1]]), rot))
+    check(add(*(gram(k) for k in instrument)) == eye(4), "complete instrument")
+    copy = []
+    for k in instrument:
+        result = sandwich(kron(kron(I, k), I), prior)
+        reduced = array(4, 4, lambda i, j: sum(
+            result[4*(i//2)+2*h+i%2][4*(j//2)+2*h+j%2] for h in range(2)))
+        check(le(reduced, scale(Q(1, 4), eye(4))), "individual tracial copy cover")
+        copy.append(reduced)
+    check(add(*copy) == scale(Q(1, 4), eye(4)), "sum over reports")
+    # A four-dimensional input has a prefix p and a data bit x.
+    # Two orthogonal copied prefixes have identical weights. Compute the block norm in a diagonal example by summation.
+    weights = [Q(1, 10), Q(1, 5), Q(3, 10), Q(2, 5)]
+    bell = mat([[Q(1, 2)]]*4)
+    dephased = array(4, 4, lambda i, j: outer(bell)[i][j] if i//2 == j//2 else 0)
+    check(dephased == kron(scale(Q(1, 2), I), scale(Q(1, 2), mat([[1, 1], [1, 1]]))),
+          "dephasing the active word copy")
+    side = sum(weights)/4
+    check(sum(abs(w-side) for w in weights) ==
+          sum(sum(abs(2*weights[2*p+x]-2*side) for x in range(2))/2
+              for p in range(2)), "diagonal block norm has Bell weights")
+
+    # p=0 stores x in the environment, p=1 sends x to the return.
+    # Retain p coherently and make a single projection for both choices.
+    full = array(8, 4, lambda i, j: int(i == (j if j < 2 else 2+4*(j % 2))))
+    check(gram(full) == eye(4), "assembled prefix isometry")
+    inserted = array(32, 1, lambda i, j: full[i//4][i % 4]*Q(1, 2))
+    a, b = inserted[:16], inserted[16:]
+    marginal = add(outer(a), outer(b))
+    cut = scale(Q(4, 3), outer(a))
+    check(mul(cut, cut) == cut and mul(marginal, cut) == scale(Q(3, 4), cut)
+          and mul(marginal, b) == scale(Q(1, 4), b), "common spectral bands")
+    prefix = array(16, 16, lambda i, j: int(i == j and i % 4 < 2))
+    check(mul(prefix, cut) != mul(cut, prefix), "cut genuinely mixes prefixes")
+    low = mul(kron(I, add(eye(16), scale(-1, cut))), inserted)
+    check(le(trace_first(outer(low), 2), scale(Q(1, 2), eye(16))),
+          "low horizontal bound on assembled input")
+    unfolded = array(8, 4, lambda i, j: 2*low[4*i+j][0])
+    recombined = scale(Q(1, 4), sum_of_columns(unfolded, range(4)))
+    check(recombined == trace_last(outer(low), 4), "average after the single cut")
+    check(recombined != scale(Q(1, 2), sum_of_columns(unfolded, range(2))),
+          "one fixed prefix need not give the assembled mixture")
+    # The entire smaller sender's output must be retained before tracing
+    # the late isometry. A swapped qubit has a detectable reference.
+    pair = scale(Q(1, 2), outer(mat([[1], [0], [0], [1]])))
+    check(tr(mul(pair, pair)) == 1 and tr(mul(pair, scale(Q(1, 4), eye(4)))) == Q(1, 4),
+          "Bell test for a single late output")
+
+
+def sum_of_columns(a, indices):
+    return add(*(outer(tuple((row[j],) for row in a)) for j in indices))
+
+
+def four_row_cost(m0, tag, t):
+    """Exponent B_4 in Section 2.2, for projection width m0 and total tag H."""
+    return 200*(m0+tag+2*t+1)
+
+
+def prefix_rate_test():
+    """Compare both sufficient width tests with the two analytic crossings."""
+    half = Q(1, 2)
+    new, full = Q(15, 46), Q(17, 52)
+    check(full-new == Q(1, 1196) and new < full < Q(1, 3), "crossing displacement")
+    def gain(kap, cost):
+        return max(0, 4*kap-1)/(4*Q(cost))
+    def curve(kap, cost):
+        return min(1-2*kap, (1-kap)/2+gain(kap, cost))
+    for cost, edge in [(7, new), (8, full)]:
+        check(gain(edge, cost) == (1-3*edge)/2, "intersection with communication bound")
+    check(curve(Q(3, 10), 7) == Q(5, 14) and curve(new, 7) == Q(8, 23),
+          "two landmark rates")
+    u, v = Q(27, 100), Q(3, 10)
+    slopes = [(curve(v, j)-curve(u, j))/(v-u)+half for j in (7, 8)]
+    check(slopes == [Q(1, 7), Q(1, 8)] and slopes[0]/slopes[1]-1 == Q(1, 7),
+          "relative change of the excess slope")
+    eps = Q(1, 10**9)
+    for kap in [Q(j, 1680) for j in range(840)]+[
+            k+d for k in (Q(1, 4), new, full, Q(1, 3)) for d in (-eps, 0, eps)]:
+        top = min(half, 1-2*kap)
+        low, old = curve(kap, 7), curve(kap, 8)
+        check(old <= low <= top, "ordered bounds")
+        check((low > old) == (Q(1, 4) < kap < full), "strict improvement interval")
+        check((low == top) == (kap == 0 or kap >= new), "exact interval from the bounds")
+        gap = kap/2 if kap <= Q(1, 4) else max(0, (15-46*kap)/28)
+        check(top-low == gap, "piecewise gap")
+    # Check the partition on every feasible pair of small directional counts.
+    for b in range(3, 30):
+        for split in range(1, (b+1)//2):
+            for x in range(b+1):
+                for y in range(b-x+1):
+                    heavy, light = max(x, y), min(x, y)
+                    mod = heavy <= b-split and light <= b//2
+                    ext = heavy > b-split and light <= split
+                    check(mod != ext, "one stopped tree per oriented leaf")
+
+    def dyadic(n):
+        return 1 << (n.bit_length()-1)
+
+    def widths(kap, portion, cost, size, grid):
+        limit = min((1-3*kap)/2, gain(kap, cost))
+        delta = portion*limit
+        mu = (4*delta+(4*kap-1)/cost)/2
+        s = int(size*min((1-3*kap)/2-delta, mu-4*delta, 4*kap-1-cost*mu, kap)/100)
+        step = dyadic((s-1)//2) if grid else 2
+        m = int(size*mu)//step*step
+        k = int(size*((1-kap)/2+delta))
+        n = int(size*(half-kap)-s)
+        e = (2*size-s)//4
+        c0, reserve = s//16, s//16
+        c1 = m+2*s if cost == 7 else 2*m
+        d = 2*m
+        split = d+c1+2*s
+        b = int(2*kap*size+Q(s, 16))
+        check(s > 0 and 0 <= size*mu-m < step and m % 2 == 0, "field rounding")
+        check(0 < c0 < m < c1 <= d and (c1 < d) == (cost == 7), "active prefixes")
+        check(n < k-m//2 < k < 2*n and 2*split < b, "logical and tree widths")
+        # Synthetic overheads for width inequalities. The tag proxy below
+        # is independent of the two answer lengths in Appendix I.
+        slack, h = s//256, s//1024
+        a, g = dyadic(h//1024), dyadic(h//4096)
+        mask = a//256
+        cutoff = mask//128
+        t = cutoff//65536
+        tag = 2*(t//16)
+        q = n+tag//2+2*t
+        ell = 4*mask + 4*(a//128)+tag+2*t
+        u = dyadic(t//1024)
+        w, wd = size//2-2*u, e+a
+        rank_slack = s//100
+        check(0 < 2*t <= g < c0 and 2*h < c0//16 and 22*t+tag < h//10,
+              "short labels and key allowance")
+        check(2*u+h+wd < w and q+d < e and 8*ell < a, "physical storage")
+        check(2*k-2*n+rank_slack+k < 2*k, "ordinary rotation")
+        check(d+2*(k+1) < 2*e and
+              2*(k-m//2)-2*n+rank_slack+tag+2*(k+1) < 2*e,
+              "diagonal opposite word and surviving projected space")
+        for cap, active, output in [(b-split, c1, 0), (b//2, d, 0),
+                                    (b, c0, None), (split, d, q)]:
+            j = a+q+active
+            check(2*(2*u+h+j+slack)+cap+48*u < 2*w and j+slack < wd,
+                  "nested outer prefix and lift")
+            check(2*j+cap+reserve+h+1 < 2*wd, "primary report")
+            if output is not None:
+                check(2*(a+q)+active+cap+reserve+2*output+d+a+20*h+10 < 2*wd,
+                      "diagonal word and long report")
+        # Here t is a synthetic substitute for m_0 in B_4. The separate
+        # row fixture uses a distinct m_0 and derives all four tag lengths.
+        b4 = four_row_cost(m0=t, tag=tag, t=t)
+        loss = b4+2*cutoff+4+2*t+1+tag+2*t
+        check(b4 < cutoff and tag < t//4 and tag//2+4*t < cutoff//2,
+              "synthetic four-row width inequalities")
+        check(2*(2*h+2*a+4*t+2*g+1+tag+2*t) < c0-2*g, "short prefix loss")
+        check(2*loss < c1-m-2*g and 2*(loss+ell) < a and loss < mask,
+              "one reference, short product and mask losses")
+        check(4*cost*delta*size+(2*cost-6)*s < (4*kap-1)*size,
+              "eliminated leading width inequalities")
+
+    budgets = [Q(i, 1200) for i in range(301, 400)]+[
+        Q(1, 4)+eps, new-eps, new, new+eps, full-eps, full, full+eps, Q(1, 3)-eps]
+    for i, kap in enumerate(budgets):
+        for cost, portion, grid in product((7, 8), (half, Q(99, 100), 1-eps), (False, True)):
+            widths(kap, portion, cost, 2**384+i%3-1, grid)
+
+
+def row_width_test():
+    """Appendix I.1 arithmetic for an exact division and a padded last chunk.
+
+    D0 and rho are illustrative inputs. This does not construct the list
+    of maps in Lemma H.3 or establish its constants.
+    """
+    cutoff, m0, t = 2**188, 2**168, 2**171
+    d0, gamma, rho = Q(1, 2**16), Q(1, 2**24), Q(1, 2**26)
+    D0, L_star = 5, 2**24
+    b2, b1 = 2**116, 2**52
+    r = cutoff//1000
+    for n, expected_chunks in [(2**192, 2**24), (3*2**190+1, 3*2**22+1)]:
+        n0 = 1 << (n-1).bit_length()
+        check(n0//2 < n <= n0 and 0 < cutoff < n, "padded right word and cutoff")
+        check(d0*n0 <= r-1 and 64*gamma*(n+n0) <= r, "row entropy reserves")
+        check(2**16*m0 <= cutoff and n0 % m0 == 0 and m0 != t,
+              "independent dyadic projection width")
+        check(all(v > 0 and v & (v-1) == 0 for v in (n0, m0, b1, b2, t)),
+              "binary tower degrees")
+        L = (n+m0-1)//m0
+        tau = int(8*gamma*m0)
+        check(L == expected_chunks and L <= L_star and 0 < 8*L*tau <= r,
+              "chunk count and moment allowance")
+        check(0 < b1 < b2 < m0 and b2 % b1 == 0, "two distinct subfield scales")
+        for b in (b1, b2):
+            check(m0 % b == 0 and 16*b <= min(gamma*m0, rho*m0, r),
+                  "subfield divisibility and answer length")
+        rows = [D0*L*b for b in (b1, b1, b2, b2)]
+        check(all(h % 2 == 0 for h in rows), "Bell pairs within each row")
+        check(1000*L_star*(rows[0]+rows[1]) <= b2, "first pair fits second scale")
+        H = sum(rows)
+        check(H == 2*D0*L*(b1+b2) and H % (1+b2//b1) == 0, "total split tag")
+        check(16*(L_star+1)*H <= r and 2**16*H <= cutoff, "aggregate tag bounds")
+        B4 = four_row_cost(m0, H, t)
+        # Independent count using t = 8*m0 and the known number of chunks.
+        check(B4 == 200*(17*m0+10*expected_chunks*(2**52+2**116)+1),
+              "four-row product expansion exponent")
+        check(B4 < cutoff and 4*H < t and H+8*t < cutoff and 10000*t < cutoff,
+              "tag, purity and expansion reserves")
 
 
 def main():
     cases = [
         ("nontracial side and coherent history", coeff_test),
         ("transposed Choi pullback and cover", compression_test),
-        ("tree weights and local cancellation", tree_test),
+        ("tree weights, local cancellation and suffix pullback", tree_test),
         ("grid intersections and multilinear coefficients", grid_test),
         ("alternating rank and marked symplectic partners", rank_test),
         ("spectra and extension examples", marginal_test),
@@ -1301,7 +1695,12 @@ def main():
         ("mixed difference on all matrix units", mixed_difference_test),
         ("projected Bell extension with nontrivial center", projected_reference_test),
         ("fixed tag and averaged frame copy formulas", tag_pullback_test),
-        ("840 budget fractions, 2520 integer width checks", rate_test),
+        ("840 budgets, 2520 synthetic width-inequality examples (I)", rate_test),
+        ("arbitrary Pauli subspaces and transvection histories", subspace_history_test),
+        ("quotient fibers, signed pairings and one reference", quotient_pairing_test),
+        ("corrected copy, diagonal reports and a common spectral cut", prepared_report_test),
+        ("both crossings, 1284 synthetic width-inequality examples (II, m0 proxy t)", prefix_rate_test),
+        ("four-row widths, subfield divisibility, both tag scales, H and B_4", row_width_test),
     ]
     for name, test in cases:
         test()

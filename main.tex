@@ -3,11 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{array,booktabs,tabularx,enumitem,microtype,needspace}
 \usepackage[hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
-% Store the ISO publication date in the PDF information dictionary.
-\date{2026-12-31}
-\makeatletter
-\let\PublicationDate\@date
-\makeatother
+\newcommand{\PublicationDate}{2026-12-31}
 \hypersetup{
   pdftitle={Uniform Polynomial-Time Interactive Capacity for Commuting-Operator Quantum Split-State Non-Malleable Codes},
   pdfauthor={Qian Peng and Peiwei Wu},
@@ -69,25 +65,23 @@
 \maketitle
 
 \begin{abstract}
-How much quantum information can two balanced shares protect when the
-laboratories tampering with them can communicate? For \(N\) stored qubits
-we allow total cost at most \(2\kappa N+o(N)\), counting one unit per
-classical bit and two per qubit across both directions. For
-\(0\le\kappa<1/2\) we achieve every fixed positive rate below
-\(\min\{(1-\kappa)/2,1-2\kappa\}\) by keyless uniform polynomial-time
-codes with exact recovery. For each unrestricted interactive
-commuting-operator strategy, a single mixture of identity and fixed
-replacement simulates the decoded channel on all inputs and references
+Two laboratories tamper with balanced quantum shares and return them
+to a joint decoder. For \(N\) stored qubits, allow total communication
+\(2\kappa N+o(N)\), counting one unit per bit and two per qubit.
+We prove that the unrestricted commuting-operator capacity equals
+\(1-2\kappa\) for \(15/46\le\kappa<1/2\).
+For \(0\le\kappa<15/46\) we achieve every positive rate below
+\((1-\kappa)/2+\max\{4\kappa-1,0\}/28\).
+The codes are keyless, run in uniform polynomial time at fixed
+margins and recover exactly. For each strategy a single mixture
+of identity and fixed replacement simulates the decoded channel
 with exponentially small diamond error.
-We generate two successive replies on dummy inputs. A short Pauli mask
-can then be averaged at one site even though its seed enters the label
-that binds the derived word. The site may vary with the interference
-term. Either choice cancels a signed difference of four experiments.
-Restoring the physical channel allows a fixed compression of each
-surviving marginal. The resulting bound improves the Peng--Wu baseline
-\(1/2-\kappa\) at positive budgets and meets their converse throughout
-\(1/3\le\kappa<1/2\). Capacity at zero was already known. The interval
-\(0<\kappa<1/3\) remains open.
+The construction masks part of the message with a field quotient.
+On histories with comparable communication in both directions,
+one laboratory needs only a prefix of its local word as input.
+A Fourier estimate controls the reference on one side of each
+interference term. The resulting saving allows us to prepare the
+smaller sender's entire return on the remaining histories.
 \end{abstract}
 
 \begin{theorem}[Uniform coding and interactive capacity]\label{thm:main}
@@ -95,7 +89,7 @@ Let \(N\) count the qubits of two shares of lengths differing by at most one.
 Suppose the worst-case communication cap \(b=b_c+2b_q\) satisfies
 \(\limsup b/(2N)\le\kappa\), where \(0\le\kappa<1/2\). For every fixed
 \begin{equation}\label{eq:1}
- 0<R<F(\kappa):=\min\{(1-\kappa)/2,\,1-2\kappa\}
+ 0<R<F_+(\kappa):=\min\left\{1-2\kappa,\ \frac{1-\kappa}{2}+\frac{[4\kappa-1]_+}{28}\right\},\qquad [x]_+=\max\{x,0\},
 \end{equation}
 there are keyless codes for \(k=\lfloor RN\rfloor\) qubits. For a fixed
 rational design with strict margins, a uniform polynomial-time generator
@@ -112,10 +106,10 @@ One code handles all public speaking patterns. The bound holds eventually
 with \(c>0\) depending only on the design margins. For unrestricted
 interactive capacity,
 \[
- F(\kappa)\le C_2(\kappa)\le\min\{1/2,1-2\kappa\}.
+ F_+(\kappa)\le C_2(\kappa)\le\min\{1/2,1-2\kappa\}.
 \]
 In particular \(C_2(0)=1/2\) and \(C_2(\kappa)=1-2\kappa\) on
-\([1/3,1/2)\). The same equalities hold for uniform polynomial-time codes.
+\([15/46,1/2)\). The same equalities hold for uniform polynomial-time codes.
 \end{theorem}
 
 \newpage
@@ -126,7 +120,9 @@ exchange \(N/4\) qubits, choosing each new speaker from the transcript.
 At this budget \(\kappa=1/4\). The baseline rate \(1/2-\kappa\) is \(1/4\).
 Theorem~\ref{thm:main} protects any fixed rate below \(3/8\) against both
 patterns and every mixture of classical and quantum communication within
-the cap.
+the cap. At \(\kappa=3/10\) we will see how to increase the
+guaranteed rate from \(7/20\) to \(5/14\). At \(\kappa=15/46\)
+the same construction reaches the upper bound \(8/23\) as a supremum.
 
 The decoder sees the two complete returns. A guarantee on the separate
 views would miss even the distinction between two orthogonal Bell states
@@ -199,27 +195,50 @@ We claim no uniform complexity bound as the slack tends to zero.
 Write \(B(\kappa)=1/2-\kappa\) for the uniform lower bound of
 Peng and Wu~\cite[Theorem~D]{PW} and \(U(\kappa)=\min\{1/2,1-2\kappa\}\)
 for their converse~\cite[Theorem~B]{PW}. Table~\ref{tab:rates} compares
-suprema. On \(0<\kappa<1/3\),
-the gain \(F-B\) is \(\kappa/2\) and the gap \(U-F\) is
-\(\min\{\kappa/2,(1-3\kappa)/2\}\). Above the crossing at \(1/3\)
-the communication bound alone determines capacity.
+suprema. The first construction gives
+\[
+ F(\kappa)=\min\{(1-\kappa)/2,1-2\kappa\}.
+\]
+
+\paragraph{Scope of this revision.}
+The first release of this paper\footnote{First release v1.0.0,
+December 31, 2026, \doi{10.5281/zenodo.25849014}.
+The present revision is v1.1.0.}
+proved the bound \(F\) by Construction~I and established equality
+with \(U\) at zero and on \([1/3,1/2)\).
+In this revision Construction~II uses the fixed Pauli subspace
+estimate of Lemma~\ref{lem:projection} and a measured suffix to prove
+Proposition~\ref{prop:gain}. It improves \(F\) precisely on
+\((1/4,1/3)\), adding \((4\kappa-1)/28\) up to the ceiling \(U\).
+The newly determined interval is \([15/46,1/3)\). The remaining gap is
+\[
+ U-F_+=
+ \begin{cases}
+  \kappa/2 & 0\le\kappa\le1/4,\\
+  (15-46\kappa)/28 & 1/4<\kappa<15/46,\\
+  0 & 15/46\le\kappa<1/2 .
+ \end{cases}
+\]
+Capacity is a supremum of rates. At each fixed positive distance below the lower
+bound the error is exponentially small.
 
 \begin{table}[ht]
 \centering
-\caption{Bounds for balanced shares. Every fixed rate \(0<R<F\) is achievable.}
+\caption{Bounds for balanced shares. The last lower bound combines the constructions.}
 \label{tab:rates}
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}ccccc@{}}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}cccccc@{}}
 \toprule
-Budget \(\kappa\) & Baseline \(B\) & Lower bound \(F\) & Converse \(U\) & Gap \(U-F\)\\
+Budget \(\kappa\) & Baseline \(B\) & \(F\) & \(F_+\) & Converse \(U\) & \(U-F_+\)\\
 \midrule
-\(0\)    & \(1/2\) & \(1/2\) & \(1/2\) & \(0\)\\
-\(1/7\)  & \(5/14\)& \(3/7\) & \(1/2\) & \(1/14\)\\
-\(1/6\)  & \(1/3\) & \(5/12\)& \(1/2\) & \(1/12\)\\
-\(1/4\)  & \(1/4\) & \(3/8\) & \(1/2\) & \(1/8\)\\
-\(3/10\) & \(1/5\) & \(7/20\)& \(2/5\) & \(1/20\)\\
-\(1/3\)  & \(1/6\) & \(1/3\) & \(1/3\) & \(0\)\\
-\(2/5\)  & \(1/10\)& \(1/5\) & \(1/5\) & \(0\)\\
+\(0\)     & \(1/2\) & \(1/2\) & \(1/2\) & \(1/2\) & \(0\)\\
+\(1/7\)   & \(5/14\)& \(3/7\) & \(3/7\) & \(1/2\) & \(1/14\)\\
+\(1/4\)   & \(1/4\) & \(3/8\) & \(3/8\) & \(1/2\) & \(1/8\)\\
+\(3/10\)  & \(1/5\) & \(7/20\)& \(5/14\)& \(2/5\) & \(3/70\)\\
+\(15/46\) & \(4/23\)& \(31/92\)& \(8/23\)& \(8/23\)& \(0\)\\
+\(17/52\) & \(9/52\)& \(35/104\)& \(9/26\)& \(9/26\)& \(0\)\\
+\(1/3\)   & \(1/6\) & \(1/3\) & \(1/3\) & \(1/3\) & \(0\)\\
+\(2/5\)   & \(1/10\)& \(1/5\) & \(1/5\) & \(1/5\) & \(0\)\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -231,6 +250,17 @@ Their Theorem~C allows a positive linear budget depending on the rate
 slack. Theorem~D gives the explicit baseline \(B\), capacity \(1/2\)
 at zero communication (also for \(b=o(N)\)) and the first zero at
 \(\kappa=1/2\), all for unrestricted strategies.
+
+\Needspace{7\baselineskip}
+Our bounded-depth paper~\cite[Appendix~B.1]{PWdepth} gives a separate
+reduction for small communication budgets. If the accepting map for
+each product of commuting local suboperations admits a positive
+identity-and-replacement comparison with diamond error \(\delta\),
+summing over the leaves and completing rejection gives interactive
+error at most \(\min\{2,4\cdot 2^b\delta\}\). The factor \(2^b\)
+limits the budget to which an exponential estimate transfers.
+Here we control the errors on complete cuts of the tree to obtain
+the rates in Proposition~\ref{prop:gain}.
 
 There is also an exact curve in~\cite[Proposition~38.3, \emph{Restricted
 joint returns}, and \S\S38.6--38.8]{PW}. For \(\log r_N=o(N)\) with
@@ -244,16 +274,24 @@ The existence proof uses a common Haar unitary. The last restriction
 concerns a sum over a Kraus list for the physical return after private
 records are discarded. A communication cap alone gives no such sum bound.
 
-Here we raise the uniform lower bound from \(B\) to \(F\) for the full
-interactive commuting-operator class. This proves \(C_2(\kappa)=1-2\kappa\)
-on all of \([1/3,1/2)\) without a rank restriction. The new step is to
-delay the primary and secondary replies successively, then use a short
-mask while keeping the derived word bound to the purity labels. A signed
-difference of four experiments lets us average a different input in
-different pairings. We undo the delays before compressing each remaining
-marginal, so that the physical compression is fixed independently of the
-hidden seed. The two width constraints in Section~\ref{sec:2} then give
-the two branches of \(F\).
+For unrestricted interaction the difficulty is keeping the compression
+of a surviving marginal independent of the hidden encoder coins.
+In the first construction we generate two replies successively on
+dummy inputs. This permits a different mask average in each term of
+a signed channel comparison. We restore the physical channel before
+compressing the marginal. The resulting bound \(F\) meets \(U\)
+starting at \(1/3\).
+
+The second construction addresses the cost of this compression.
+It uses a long classical word at each site to randomize a final
+block of logical qubits. Reading both words in full in the
+comparison would yield the increment \((4\kappa-1)/32\) up to
+the ceiling, with crossing \(17/52\). We keep part of one word
+as a measured outcome. The increment before truncation now has
+slope \(1/7\) in place of \(1/8\), a relative increase of
+\(1/7\) (about \(14.3\%\)). Section~\ref{sec:frontier} derives
+both comparisons. The crossing moves down by
+\(17/52-15/46=1/1196\).
 
 \subsection{Comparison of coding models}\label{sec:models}
 Dziembowski, Pietrzak and Wichs~\cite{DPW} introduced non-malleable codes.
@@ -289,9 +327,9 @@ Capacity \((1-\ell/n)/2\). The observer sees the transcript and an
 unchanged marker or the changed decoding.\\
 \addlinespace
 Wang--Tan \cite{WT} &
-Classical threshold sharing with perfect privacy, \(c\) bits total &
-\(k+c+O(\log^6 k)\) bits per share for a \(k\)-bit secret. Rate uses
-the longest share.\\
+Classical threshold sharing with perfect privacy, \(c=O(k)\) bits total &
+\(k+c+O(\log^6 k)\) bits per share for a \(k\)-bit secret under joint
+tampering.\\
 \addlinespace
 Batra--Boddu--Jain\newline \cite[Theorems~1--4]{BBJ} &
 Randomness, quantum messages and uniform classical messages &
@@ -310,7 +348,7 @@ allows arbitrary inputs with a reference.\\
 \addlinespace
 Theorem~\ref{thm:main} &
 Arbitrary quantum input and reference, \(b_c+2b_q\) total &
-Every fixed \(0<R<F(\kappa)\). The observation is the joint decoded
+Every fixed \(0<R<F_+(\kappa)\). The observation is the joint decoded
 output with reference, without the transcript.\\
 \bottomrule
 \end{tabularx}
@@ -320,9 +358,11 @@ In the one-report model~\cite[Theorem~17.1 and Corollary~17.4]{Blackthorn},
 exhausting both allowances gives \(b=2\ell\), \(N=2n\) and hence
 \(\kappa=\ell/(2n)\). The formula then reads \(1/2-\kappa\), but a
 total budget permits concentrating all bits in one direction.
-For Wang and Tan~\cite[abstract]{WT}, the limiting rate \(1/(1+c/k)\)
-relative to the longest share becomes \(1/[2(1+c/k)]\) relative to two
-balanced shares. The rectangle property of classical transcripts
+Wang and Tan~\cite[abstract]{WT} give the construction in
+Table~\ref{tab:models} for \(c=O(k)\). When \(c/k\to\alpha<\infty\),
+their capacity is \(1/(1+\alpha)\) relative to the longest share.
+For two balanced shares the same rate relative to total storage is
+\(1/[2(1+\alpha)]\). The rectangle property of classical transcripts
 in~\cite{CL} does not imply that a quantum prior conditioned on a
 transcript factors across the laboratories.
 
@@ -339,8 +379,8 @@ Section~\ref{sec:8.2} explains why our comparison avoids this loss.
 
 Extraction from weak sources is studied in~\cite{Li,Blackthorn}.
 Here even uniform headers require protection given the returned
-key and one laboratory's quantum work. For limited independence in
-extraction with quantum side information see Cheng and Wu~\cite[Theorem~6.4]{CW}.
+key and one laboratory's quantum work. For the tradeoff between seed length and
+output loss in quantum-proof extraction see Cheng and Wu~\cite[Theorem~6.4]{CW}.
 Venturi~\cite{Venturi} studies continuous tampering on three split states.
 Our interaction precedes a single joint decoding. Other related criteria
 include Pauli manipulation detection~\cite{Berg}, split-state tamper
@@ -379,24 +419,40 @@ replies ahead of the data. Sections~\ref{sec:6} and~\ref{sec:7} treat
 changed and unchanged primary headers separately. Section~\ref{sec:8}
 returns to the physical channel, where the last compression is independent
 of the hidden seed. Section~\ref{sec:9} combines the estimates.
-Sections~\ref{sec:10} and~\ref{sec:11} distinguish the converse for
-all codes from a limitation of the compression argument.
+Sections~\ref{sec:words}--\ref{sec:finish} prove the improvement.
+Section~\ref{sec:words} gives the second encoder and its physical
+comparison. Sections~\ref{sec:prefix} and~\ref{sec:delay} justify
+the prefix selection and the order of the replies.
+Sections~\ref{sec:changed} and~\ref{sec:finish} analyze the two
+header events and the width margins. Section~\ref{sec:10} proves
+the converse for all codes. Section~\ref{sec:11} explains the
+limitation of the first construction. The results of~\cite{PW}
+are cited for attribution and comparison. We give the proofs of
+the estimates used here, including the converse.
 
 \begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{}lll@{}}
 \toprule
-Proof used in & Ingredient & Derivation\\
+Ingredient & Sections using it & Derivation\\
 \midrule
-Sections~\ref{sec:3}, \ref{sec:5}, \ref{sec:8} & Pauli sampling and prefix selection & Appendix~\ref{sec:A}\\
-Sections~\ref{sec:5}, \ref{sec:10} & Alignment and the public tree & Appendix~\ref{sec:B}\\
-Sections~\ref{sec:5}, \ref{sec:7} & Header key and six queries & Appendices~\ref{sec:C}--\ref{sec:D}\\
-Sections~\ref{sec:3}, \ref{sec:8} & Rotation of the logical algebra & Appendix~\ref{sec:E}\\
-Sections~\ref{sec:2.2}, \ref{sec:6.3} & Four rows on commuting priors & Appendices~\ref{sec:F}--\ref{sec:I}\\
+Pauli sampling and projections & \ref{sec:3}, \ref{sec:5}, \ref{sec:8}, \ref{sec:words}--\ref{sec:delay}, \ref{sec:widthword} & Appendix~\ref{sec:A}\\
+Logical rotation in Construction~I & \ref{sec:3}, \ref{sec:8} & Appendix~\ref{sec:E}\\
+Logical rotation in Construction~II & \ref{sec:design}--\ref{sec:geometry} & Lemma~\ref{lem:projection}\\
+Alignment and the public tree & \ref{sec:5}, \ref{sec:prefix}--\ref{sec:delay}, \ref{sec:literal}, \ref{sec:10}, \ref{sec:11} & Appendix~\ref{sec:B}\\
+Header key and six queries & \ref{sec:5}, \ref{sec:7}, \ref{sec:prefix}--\ref{sec:delay}, \ref{sec:literal} & Appendices~\ref{sec:C}--\ref{sec:D}\\
+Four rows on commuting priors & \ref{sec:2.2}, \ref{sec:6.3}, \ref{sec:design}, \ref{sec:moderate}, \ref{sec:widthword} & Appendices~\ref{sec:F}--\ref{sec:I}\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \section{Widths and preliminary estimates}\label{sec:2}
+
+In Sections~\ref{sec:2}--\ref{sec:9} take \(0<R<F(\kappa)\).
+We first establish this rate and develop the common ingredients of
+both constructions.
 
 The two restrictions on \(R\) arise at different times. To remove
 interaction we must expose little data at either site. To hide one
@@ -969,7 +1025,7 @@ seeds.
 Here is a deterministic procedure for the good seeds. Put \(p=P+1\).
 Regardless of which \(z\)-coordinates each \(f_j\) depends on, the
 polynomials \(\{z_j^{P+1}-f_j(z;v)\}_{j=1}^S\) already form a
-Gröbner basis with pairwise coprime pure-power leading monomials in any
+Gr\"obner basis with pairwise coprime pure-power leading monomials in any
 degree-compatible order, giving a quotient of dimension
 \(p^S\) over \(F\) and a univariate eliminant for every
 \(1\le j\le S\).
@@ -1859,8 +1915,1490 @@ sources, purifications of protocols and alignment isometries in the estimates ar
 never executed by either circuit.
 
 Solving~\eqref{eq:mu} gives \(R<(1-\kappa)/2\) and \(R<1-2\kappa\). Conversely these two strict
-inequalities allow all the choices just made. This is the feasibility region of this proof. It
-yields no necessity result for codes of other forms.
+inequalities allow all the choices just made. This establishes the rates below \(F\) for the first construction.
+
+\clearpage
+\section{A field quotient on the last logical qubits}\label{sec:words}
+
+For the first code the two tests in Section~\ref{sec:8} require
+\(2k<n+e\). A way past this inequality is to make fewer logical
+coordinates visible when one quantum input is erased. We give each
+site a uniform pair of field elements. The sum of the pairs
+determines a Pauli on the last \(m/2\) logical qubits. Once the
+other site's word has been removed, the average of this Pauli
+removes \(m\) binary coordinates from the compression test.
+During the interaction comparison it matters how much of the
+word has to be read before the return is prepared.
+
+\begin{proposition}[Additional rates]\label{prop:gain}
+For \(1/4<\kappa<1/3\), let \(F=(1-\kappa)/2\).
+Every fixed positive rate below
+\[
+ \min\{1-2\kappa,\ F+(4\kappa-1)/28\}
+\]
+has the uniform implementation, exact recovery and error guarantee
+of Theorem~\ref{thm:main}.
+\end{proposition}
+
+We prove this proposition through Section~\ref{sec:finish}.
+We first construct the code, then establish the compression estimate
+on the physical channel before making any comparisons that disclose
+its seeds. The remaining argument separates histories by which
+laboratory sends more. Both orientations use the same circuit.
+The common ingredients are the header of Appendices~\ref{sec:C}
+and~\ref{sec:D}, the tests of Section~\ref{sec:2.2}, the purity
+map~\eqref{eq:purity}, the outer row~\eqref{eq:outer}, the
+alignment of Appendix~\ref{sec:B} and the projection estimate
+of Lemma~\ref{lem:projection}. All lengths in this construction
+are specified anew. In particular \(\delta\) is now a rate
+increment, \(\mu\) a field degree divided by \(N\), and
+\(\lambda\) a reserve for the copy estimate.
+
+\subsection{The widths and the circuit}\label{sec:design}
+
+Use rational design parameters in the strict range
+\[
+ 0<\delta<\min\{(1-3\kappa)/2,(4\kappa-1)/28\},\qquad
+             4\delta<\mu<(4\kappa-1)/7.
+\]
+For instance, at \(\kappa=3/10\) we have \(F=7/20\).
+The compression test will require \(4\delta<\mu\), and the two
+communication tests together require \(7\mu<1/5\). Thus one can
+take \(\delta\) arbitrarily close to \(1/140\) from below, giving
+\(7/20+1/140=5/14\). The positive reserves below let us keep
+both tests strict at finite lengths.
+
+Let \(S\) be \(N/100\) times the minimum of
+\((1-3\kappa)/2-\delta,\mu-4\delta,4\kappa-1-7\mu,\kappa\).
+Write \(n_0=(1/2-\kappa)N\). Use the following lengths, rounding down unless indicated.
+\begin{equation}\label{eq:word-widths}
+\begin{array}{c|c}
+ k &(F+\delta)N\\
+ n &n_0-S\\
+ e & N/2-S/4\\
+ c_0,\lambda&S/16\\
+ m &2\lfloor\mu N/2\rfloor\quad\text{(or the field grid below)}\\
+ D,l_*,k'&2m,m/2,k-m/2\\
+ c_1 &m+2S\\
+ b_* & D+c_1+2S
+\end{array}
+\end{equation}
+For exact integer conventions take the floor of \(S\) first,
+compute \(D,l_*,k'\) from the integer \(m,k\), and form
+\(b_*\) from the integer \(D,c_1,S\).
+Use \(b=\lfloor2\kappa N+S/16\rfloor\) as design cap. Both prefix lengths are used only in the proof. The active prefix length \(c\) will be either \(c_0\) or \(c_1\). The number \(g<c_0\) is chosen below.
+
+Draw the \(h\)-bit primary words \(X,Y\), the short words \(U,V\)
+of length \(a\) and the long words \(x,y\) in
+\(\mathbb F_{2^m}^2\), independently and uniformly. Write
+\begin{equation}\label{eq:word-coins}
+ \begin{split}
+ s&=h_0(x+y),\qquad h_0(v_1,v_2)=v_1/v_2\quad(v_2\ne0),\quad
+ h_0(v_1,0)=0,\\
+ \omega&=\operatorname{pref}_\ell(UV)
+        =(r_A,r_B,i,j,\lambda_0,\pi_A,\pi_B,u_0).
+ \end{split}
+\end{equation}
+The product defining the short tuple is in the field of degree \(a\). Take
+\(\ell<a/8\). Conditional on either nonzero short word this tuple
+is uniform. Write \(\omega_-\) for the tuple without the \(2t\)-bit
+last field. The header key provides independent fields in its uniform
+comparison, namely
+two local sampler seeds \(\beta_A,\beta_B\), an \(H\)-bit
+offset \(\lambda_K\), the seven \(t\)-bit fields for each site
+from Section~\ref{sec:4.1}, and four \(2t\)-bit fields
+\(\alpha,v_0,w_0,\gamma\). As in~\eqref{eq:bind}, use the value
+one for a zero multiplier \(\alpha\) or \(\gamma\), keeping the
+original key intact. The notation for these two multipliers below
+refers to their effective values.
+
+Apply a sampled Clifford \(D_j\) to all \(k\) logical wires and
+the Pauli with binary label \(s\) to the last \(l_*\) wires.
+Append a tracial gauge up to \(2n\) and apply a joint Clifford
+\(G_i\). Draw \(D_j\) and \(G_i^\top\) from the distribution
+in Lemma~\ref{lem:projection} at their respective widths.
+Use~\eqref{eq:row} in reverse decoder order, with initial tag
+\(\lambda_K+\lambda_0\), followed by the split Bell transform.
+In the notation of~\eqref{eq:frame} the resulting isometry after
+\(G_i\) is
+\[
+  2^{-H/2}\sum_f(-1)^{f\cdot(\lambda_K+\lambda_0)} b_f\otimes C_f .
+\]
+The four bases, field traces, list of linear maps and the full
+set of equations are exactly those of Section~\ref{sec:2.2}.
+The independent evaluation points used to bound acceptance are
+absent from the circuit.
+
+At each site apply~\eqref{eq:purity} on the data and tag half
+with effective labels
+\begin{equation}\label{eq:word-labels}
+ \begin{split}
+ L_A^{\rm eff}&=L_A+\alpha u_0+v_0P_{(\omega_-,x+y)}(w_0)
+                    +\gamma\operatorname{pref}_{2t}(p_0y_0),\\
+ L_B^{\rm eff}&=L_B+u_0.
+ \end{split}
+\end{equation}
+Here \(P\) uses the padded \(2t\)-bit chunks of the indicated
+fixed-length string as coefficients, constant first. The words
+\(p_0,y_0\) are the first \(g\) bits of \(x,y\) respectively,
+multiplied in the field of degree \(g\), with \(2t\le g<c_0\).
+We always use the physical site A for the first label, even when
+the names of the sites are later interchanged in the argument.
+The product of the two prefixes will let us average this label
+in error estimates for the communication tree.
+
+On \(q=n+H/2+2t\) wires use the two local post-masks as
+in~\eqref{eq:mask}, with seed \(\pi_P=(z,w)\) over degree
+\(v_*\) and the first \(2q\) bits of \((wz,wz^2,\ldots)\).
+As proved there the bias, even with any additional linear sign of
+the seed, is bounded by \(\theta=\lceil 2q/v_*\rceil 2^{-v_*}\)
+on each nonidentity Pauli.
+
+\paragraph{Local embeddings.}
+At each site attach its \(D\)-bit long word after the \(q\)
+wires, append tracial padding to \(e\) and apply \(W_{r_P}\).
+Place the short computational word before this register.
+Apply one further Clifford \(V_{\beta_P}\) on all \(w_d=a+e\)
+wires. For both embeddings sample the transpose by
+Lemma~\ref{lem:projection}. Thus the short word is inside \(V\)
+and outside \(W\). The symbol \(V\) without a seed subscript
+also denotes the second site's short word.
+
+Use the outer row of Section~\ref{sec:4.3} with \(2u\)
+paired tag halves per site, local header and then the \(w_d\) wires
+in the main positions of length \(w=\lfloor N/2\rfloor-2u\).
+Use the tracial fillers, extra controls and reversible index readout
+of that construction, with \(|z_0|\le u/16\). The independent \(z_0\)
+is the outer index. All positions including residual storage count.
+On return invert the outer operation, check the tags and read the
+headers. Use their key \(J\) to invert each \(V\), read \(U',V'\),
+compute \(\omega'\), invert each \(W\) and read \(x',y'\). Undo
+the masks, purity and four rows at the returned values, invert \(G\),
+discard gauge and reverse the two logical operations. The last
+Pauli uses the \emph{returned} quotient. Report any failed check by
+the one rejection symbol. Exact recovery follows on every tape,
+including invertible sampler fallbacks.
+
+\subsection{Geometry and ordinary marginal bounds}\label{sec:geometry}
+
+Put \(\Delta=\lfloor S/100\rfloor\). Except with exponentially small
+probability over \(i\) for each fixed \(f\), the space of logical
+Paulis mapped by \(C_fG_i\) entirely to either site has dimension
+at most \(2k-2n+\Delta\), and its intersection with the first
+\(2k'\) labels has dimension at most \(2k'-2n+\Delta\). To see
+this, test injectivity of projection to the opposite site on a
+fixed subspace of dimension \(2n-\Delta\) of each of the full and
+prefix spaces. Use the normalized Choi state of the map that applies
+\(C_f\) and keeps one site. Its output of \(n\) qubits gives
+cover exponent \(2n\) by pinching. On its \(2n\)-wire input
+copy apply \(G_i^\top\) and project onto this fixed
+\((2n-\Delta)\)-dimensional space. If a nonzero label is in
+the kernel, its transposed Pauli paired with the corresponding
+surviving output Pauli has expectation of modulus one by the
+Bell identity. Its tracial comparison has expectation zero.
+Lemma~\ref{lem:projection} bounds the mean norm error with
+slack \(\Delta\), hence also the failure probability.
+Use both sites and both subspaces. The logical prefix has \(k'>n\). For clarity, write \(P_{x,z}=i^{x\cdot z}X^x Z^z\) with the
+integer dot product. The commutator sign of labels \((x,z),(u,v)\) is
+\((-1)^{x\cdot v+z\cdot u}\), by exchanging the two phase operators
+with translations. Thus conjugation by a Pauli preserves every label
+and averaging all translations and phases on the last wires kills
+exactly labels nonzero there. Clifford conjugation preserves the pairing
+because it preserves scalar commutators, and is linear on binary labels
+by the product rule modulo phases. In a fixed frame, append zero gauge
+labels and take the kernel of the opposite-site projection after that
+linear map. Partial trace keeps exactly this kernel, since every other
+Pauli has a traceless factor there. Intersecting with zero last labels
+is therefore the correct surviving space \emph{after} the last Pauli
+average. For a fixed last Pauli, its image after appending the gauge
+identity and conjugating by the frame is a tensor product of two local
+Paulis up to a scalar phase. This proves local conjugacy without any
+commutation of a last Pauli with the all-wire rotation. The kernel and
+its intersection are in coordinates after that rotation, and are fixed
+before sampling the rotation seed.
+
+The ordinary logical input has cover exponent \(k\) by the
+identity upper bound. For the full surviving space use
+\begin{equation}\label{eq:word-smooth}
+                   2k-2n+\Delta+k<2k .
+\end{equation}
+Lemma~\ref{lem:projection} for the forward rotation \(D_j\) gives mean exponential
+error from trace on that space. The local bare marginal factors
+through its Pauli expectation. The last Pauli conjugates the two
+bare marginals by local Paulis in each frame, so the estimate
+is uniform in \(s\). Here the rotation acts before the last
+Pauli. Averaging that Pauli later traces and replaces the last
+wires of the \emph{rotated} input, which suffices for Section~\ref{sec:physicalword}.
+
+As in Section~\ref{sec:3.1}, delete the spectral part above twice trace at
+each bare site in each orthogonally tagged summand. The commuting
+cuts cost exponentially little in mean squared vector norm and the
+cost is independent of \(s\) and of~\eqref{eq:word-labels}. The smoothed local quantum
+marginal is bounded by \(\Lambda\tau_{2^q}\), \(\Lambda=2^{1+H+2t}\),
+including with all fields and the label in~\eqref{eq:word-labels} fixed. Averaging the
+four-row label and the local purity labels uniformly gives cap 2
+by orthogonality of the tag basis.
+
+Indeed, on the discarded spectral subspace \(P\) of a bare
+density \(\rho\), one has
+\(\operatorname{Tr}P\rho\le2\operatorname{Tr}P(\rho-\tau_{2^n})
+\le\|\rho-\tau_{2^n}\|_1\). Sum the two losses in each frame,
+then average over frames using the orthogonal tag vectors.
+Inserting the opposite pass projection can only decrease the
+bare marginal. For a fixed tag label the local marginal on the
+bare data is consequently at most \(2\tau_{2^n}\) after tracing
+the tags. Restoring \(H/2\) tag wires costs \(2^H\) by pinching.
+Alternatively, uniform label averaging removes the unequal
+frames. In each remaining summand the tag is a tensor factor
+independent of the data, and its average over frames is trace.
+The independent local label average inserts two more tracial
+checks. This proves the two caps, both on ordinary marginals
+after tracing the reference. The estimates also hold for
+erasure on the opposite site. Use the same smoothed vector
+before any erasures in the four comparisons, with
+subnormalization preserved.
+
+\subsection{Erasing one quantum input in the physical channel}\label{sec:physicalword}
+
+Use the uncorrected outer row and its adjoint, with the complete-row
+error \(O(2^{(|z_0|-u)/2})\) of~\eqref{eq:outer}, up to a bounded list constant.
+On changed headers write \(Y_{AB}\) for the real accepting experiment.
+For \(Y_A,Y_B,Y_0\) use independent uniform \(\omega\) in preparation,
+send the independent actual \(U,V\), and replace by trace precisely
+the post-masked \(q\)-wire inputs outside the subscript. Keep the
+real long words and all returned controls. These definitions are
+linear before the optional smoothing. Then
+\begin{equation}\label{eq:word-marginal}
+              \|Y_A-Y_0\|_\diamond+\|Y_B-Y_0\|_\diamond
+                         \le 2^{-\Omega(N)} .
+\end{equation}
+
+For \(Y_A\), fix both headers and the outer index. Both short inputs
+are tracial. The \(V\)'s are fixed and can be absorbed into the fixed
+joint continuation on the two \(e\)-wire registers. This includes
+the actual quantum checks, the entire interaction and the changed
+predicate. It has no external parameter \(r_A,r_B,i,j\). Scale by
+a bounded constant if necessary and complete by one failure coordinate.
+Its normalized Choi state has cover exponent \(2(k+1)\) by output
+pinching. Average \(u_0\), making~\eqref{eq:word-labels} tracial locally, then average
+\(\lambda_0\), killing unequal Fourier frames.
+
+First apply Lemma~\ref{lem:projection} to the diagonal word space at B, keeping the
+whole A copy on the side with its tracial weight.
+The test on the B copy consists of the \(D\) phase labels
+on the word and identities elsewhere, pulled through
+\(W_{r_B}\) by the transpose convention of
+Appendix~\ref{sec:A.6}. The test is
+\(D+2(k+1)<2e\). The ordinary input on A and the classical B word
+is bounded by \(2^{1+H/2}\) times trace after the one-site bare
+smoothing, since \(x,y\) are jointly uniform and the fixed tag
+half costs at most \(2^{H/2}\). Thus the Bell comparison applies
+with this factor to every extension. Indeed a substate with input
+density at most \(L\tau\) is obtained by a reference filter of
+squared norm at most \(L\) on a normalized Bell state, followed
+by a partial trace. In fact, in dimension \(d\), write a purification
+as \(\sum_j|j\rangle v_j\). The filter \(|j\rangle\mapsto\sqrt d\,v_j\)
+has Gram matrix \(d\rho^{\mathsf T}\) for input density \(\rho\).
+The same filter acts on both terms of the comparison.
+Undo the smoothing by contractivity. The ideal term now traces
+the B word and leaves the A copy and output marginal of the same
+continuation. Thus B's physical block can be replaced by trace,
+retaining \(y\) only in the preparation of the surviving marginal.
+At fixed \(x\), uniform \(y\) makes \(x+y\) uniform. Conditional on
+a nonzero denominator its quotient is uniform, while the zero
+denominator has probability \(2^{-m}\). This costs at most \(2/2^m\)
+in full norm.
+Twirl the last \(l_*\) inputs. The remaining \(x\) averages to
+trace and the opposite physical register is tracial.
+
+For the surviving register there is a direct projection in place
+of two prefix samplers. At fixed good \(i,f\), on the first \(k'\)
+wires only the labels supported on A after the joint frame survive.
+The whole physical input, with its reference, is supported in a
+Pauli space of dimension at most \(2k'-2n+\Delta+H\) before \(W\).
+Indeed the tracial gauge contributes no new
+labels, the fixed tag half can add \(H\) binary coordinates, and
+the local purity gates and post-mask are Clifford. The two purity
+inputs are now tracial. Thus use
+\begin{equation}\label{eq:word-compression}
+                  2k'-2n+\Delta+H+2(k+1)<2e .
+\end{equation}
+The tested copy space is fixed before \(r_A\). Equivalently this
+compares the channel preceded by the corresponding Pauli expectation
+to its replacement on trace. The unsmoothed input is invariant under
+this expectation. To use the cap, smooth its bare marginal, apply
+the comparison of the two channels \emph{including} the expectation,
+then restore the original input by contractivity. No invariance of
+the cut state is needed. Bad frames cost at most twice their weight.
+In this second comparison the tracial term is the continuation
+on two tracial physical blocks with the original reference
+marginal. Uniform \(x,y\) and tracial quantum inputs give exactly
+these blocks in \(Y_0\). Project away the completion flag and
+undo the bounded rescaling.
+This proves~\eqref{eq:word-marginal}, with the same calculation at B. In particular
+the accepting output width has stayed at \(k\) qubits throughout.
+
+\section{A terminal copy and a measured suffix}\label{sec:prefix}
+
+The physical compression test used the entire word on the
+erased side but benefited from averaging it out. In the tree
+comparison this whole word need not be an input. To keep the
+cost of disclosing a prefix proportional to its length we first
+need a local realization with a bound on the copy.
+We distinguish three objects at a history. The passive
+column uses tracial physical inputs. The raw column has the actual
+header and a tracial data block with a copy. The third column is a
+local contraction on the passive prior which approximately reproduces
+the raw column and has a controlled copy. The last property need not
+hold for an arbitrary aligning isometry.
+
+\subsection{Correcting an alignment}\label{sec:correction}
+
+In this calculation \(t\) is a positive real parameter. Let \(R,W\) be local columns with common output, with \(W\) a
+contraction. Their domains can differ. For \(t>0\) put
+\[
+ P_t=RR^*(RR^*+tI)^{-1},\qquad
+ W^\circ=P_tW=RT,\qquad T=R^*(RR^*+tI)^{-1}W .
+\]
+Then
+\begin{equation}\label{eq:word-correction}
+ 0\le P_t\le I,\quad \|T\|\le (2\sqrt t)^{-1},\qquad
+ \|W^\circ v-Ru\|\le \|Wv-Ru\|+\tfrac12\sqrt t\,\|u\|.
+\end{equation}
+Indeed \(\sqrt z/(z+t)\le1/(2\sqrt t)\) and
+\(t\sqrt z/(z+t)\le\sqrt t/2\) on the spectrum of \(RR^*\).
+Apply the latter inequality to \((I-P_t)R\). All operators are
+in the local matrix algebra by bounded functional calculus.
+Factoring through \(R\) keeps control of the copy even when
+an aligning isometry could concentrate it on a small subspace.
+
+\subsection{The final history}\label{sec:terminal}
+
+Teleport quantum transmissions with their prescribed charge. Use
+a complete stopped tree and denote the sent bit counts at leaf
+\(v\) by \(a_v,b_v\). For A write \(\Psi\) for the initial
+resource including fixed spectator purifications as necessary.
+With cumulative passive columns as in Appendix~\ref{sec:B},
+\begin{equation}\label{eq:word-mass}
+  w_v=A_v^0 B_v^0\Psi,\qquad
+  \sum_v\|w_v\|^2=1,\qquad
+  \sum_v 2^{-a_v}\|B_v^0\Psi\|^2\le1 .
+\end{equation}
+The weighted inequality follows by feeding B fresh fair bits on
+each A send. Bounds persist on restricting to a subset of leaves.
+True outer tag halves may be adjoined independently to these priors.
+
+Fix the outer seed and the local header \(X\). Let \(R_v\) first
+prepare the actual outer forward operation on this header, the
+incoming local tag half and a normalized Bell half on the whole
+\(w_d\) block \emph{at the output of \(V\)}, keeping its untouched
+copy. It then applies the real cumulative A column at \(v\).
+Omit any joint return test. Pads, extras and their local purifications
+are included, as in Section~\ref{sec:4.3}. There is no \(\beta_A\) or \(r_A\) in this
+map. Its domain contains the original local laboratory and tag.
+The raw copy has the following operator bound for any positive
+complementary test. With all other A outputs discarded, it is
+dominated by trace on the copy times the pre-column complementary
+functional. This follows by dropping the cumulative contraction
+on the other half and the laboratory. It holds for matrix tests,
+since that contraction commutes with the copy and complementary
+entries. This includes the controlled extra operation.
+
+Take \(W_v\) to be the one-site header-and-tag alignment on the
+passive laboratory at \(v\), with \(X\) inserted. It realizes the
+tracial raw data with its copy as part of the local output. Use
+Appendix~\ref{sec:B.1} for the prefix \(2u+h\) alone, on the tracial header,
+so the estimate is averaged over \(X\). The copied data are
+\emph{local padding purifications} in this alignment. The output
+spaces in~\eqref{eq:word-correction} can be identified by local embeddings, leaving
+the designated copy and all physical continuations in place.
+Consequently \(W_v w_v\) and \(R_v B_v^0\Psi\), including the
+adjoined tag vectors, differ exponentially little in summed
+mean square. This assertion uses the tracial single-site cut,
+before guessing any outer return. It also holds with an arbitrary
+purification of the tracial local tag.
+
+Use~\eqref{eq:word-correction} with \(t_v=2^{-a_v-\lambda}\) and define \(D_v^A=W_v^\circ\).
+By~\eqref{eq:word-mass} the additional root mean square error is at most
+\(2^{-\lambda/2}/2\). In particular,
+\begin{equation}\label{eq:word-cover}
+ D_v^A=R_vT_v,\qquad \|D_v^A\|\le1,\qquad
+                 \|T_v\|^2\le 2^{a_v+\lambda}/4 .
+\end{equation}
+We use the analogous \(D_v^B\) on the other site. These preparations
+use only the respective local header, outer seed and history. No
+opposite private header, data seed or returned key enters either.
+Their errors against the original raw columns are one-site errors
+with the other site passive. We will not replace both raw columns
+by a product using just these two errors.
+
+For a positive prior at the passive leaf, discard all local outputs
+of \(D_v^A\) except the raw copy. Its restriction to this copy and
+the full complement has a tracial-copy cover with side mass at most
+\(2^{a_v+\lambda}\) times the prior mass. This follows from the raw
+copy bound on the vector after \(T_v\). A subsequent local
+contraction which leaves the copy alone preserves this bound when
+its outputs are discarded. Retaining an \(o\)-qubit output costs
+\(2o\) more bits, by pinching on that output and adjoining its
+identity. A dephased report of \(j\) bits costs at most \(j\) bits,
+by summing the dropped-contraction bound over its values. The
+estimates apply with ancillary prior pairs, including those used
+to implement a returned Bell bra. This is the directional cover.
+The factor in~\eqref{eq:word-cover} is charged against the \emph{passive} mass in
+\eqref{eq:word-mass}, once.
+
+\subsection{Two stopped trees in each orientation}\label{sec:stopped}
+
+Name the larger sender on a leaf A, breaking ties by a fixed site order.
+In each orientation use the following two complete trees, stopping
+before exceeding either displayed cap and preserving the total bound.
+Retain only the assigned original leaves of each tree. With
+\(j_r=a+q+c_r\) and \(j_f=a+q+D\), take
+\begin{equation}\label{eq:word-trees}
+\begin{array}{c|cc|cc|c}
+ & b_A & b_B & j_A & j_B &\text{assignment within orientation}\\\hline
+ \text{moderate} & b-b_* &\lfloor b/2\rfloor & j_1 & j_f & a_v\le b-b_*\\
+ \text{extreme} & b & b_* & j_0 & j_f & a_v>b-b_* .
+\end{array}
+\end{equation}
+The smaller count on a moderate leaf is at most half the total. On an
+extreme leaf it is below \(b_*\) by addition. Thus no assigned leaf is
+lost and the four lists partition the original leaves. Estimates on a
+complete tree bound sums of squared errors on the retained list.
+
+A receives a uniform prefix \(p\) of length \(c=c_1\) or \(c_0\) of
+its word. The remaining \(D-c\) bits \(d\) are tracial local padding
+with purification, to be read by the suffix rule. B receives a full
+word \(y\). Both prefixes start at the same end of the word, including
+the \(g\) bits of~\eqref{eq:word-labels}. A swap in notation does not move~\eqref{eq:word-labels} in the code.
+Locations are before \(W\) for the quantum data and words, before \(V\)
+for the entire input. The required passive inequalities are
+\begin{equation}\label{eq:word-passive}
+       2(2u+h+j_P+\epsilon_0)+b_P<2w,\qquad
+                    j_P+\epsilon_0<w_d
+\end{equation}
+for small positive linear \(\epsilon_0\). Specify the nested prefixes
+in the outer row, including the header-and-tag prefix of Section~\ref{sec:terminal}.
+Extract the outer prefix at~\eqref{eq:word-passive}, then lift on \(w_d\) by~\eqref{eq:lift}.
+At fixed \(r_P\) the desired space inside the \(w_d\) block is
+the Clifford image under the short identity and \(W_{r_P}\) of
+the active label space. Apply Lemma~\ref{lem:projection} with the \(V_{\beta_P}\)
+copy law, of budget \(2(w_d-j_P-\epsilon_0)\) in bits. The copy
+is now tracial independent on the active positions. Undo the
+controlled extra at the extracted control as in Section~\ref{sec:4.3}.
+The uniform key comparison for this one-site copy incurs at most
+\(O(e_H)\) by marginal uniformity. The \(r_P\)'s come from independent
+short inputs or a fresh word and are independent of the header.
+Thus each active one-site alignment can use only its own
+\(\beta_P,r_P\), history and outer seed, besides its input wires.
+Write \(L_{P,v}\) for it.
+
+For clarity we recall why this tracial cut suffices for the
+actual sources. The comparison with fresh flags uses the ordinary active cap 2
+up to an exponentially small mean error. At a site, average
+the true key jointly with the local header, conditioning on the
+disclosed seed fields by keeping them as classical blocks, at
+cost \(O(e_H)\). The uniform tag and label averages give the cap
+even at fixed words, and~\eqref{eq:word-coins} makes the local short word uniform
+with \(r_A,r_B\) up to \(O(2^{-a})\). Long words are uniform
+and the post-mask with the smoothed data respects these bounds.
+On both trees use the projection below. The outer
+alignment propagates through at most \(b+2\) transitions by the
+sender-then-receiver comparison of Appendix~\ref{sec:B.2}.
+
+\subsection{Selecting the suffix and averaging the quotient}\label{sec:suffix}
+
+We represent the dependence of the source on the suffix by
+orthogonal projections. In both lines of~\eqref{eq:word-trees} use a direct sum over guessed \(s,l\),
+where \(l\) is the effective first label~\eqref{eq:word-labels}, \emph{without} probability
+weights. Let \(P_d\) project the A pad copy onto suffix \(d\).
+In this outcome keep just the
+numerical values~\eqref{eq:word-coins}--\eqref{eq:word-labels} at \((p,d),y\), reversing the site names
+when appropriate. In the raw experiment this gives the correct
+random word. After alignment \(d\) is a measured outcome. It
+never becomes an extra decoder input. Indeed the suffix of
+the purified tracial pad is \(2^{-(D-c)/2}\sum_d|d,d\rangle\).
+The projection on its local copy supplies exactly the amplitude
+\(2^{-(D-c)/2}\) for the numerical suffix, while the retained
+guess picks the corresponding source. The copy and guess flags
+are discarded. Use the same output projection on both arms of
+a comparison. The real continuation leaves the pad copy idle,
+so the projection can be read at any cut of that continuation.
+An aligning isometry need not preserve the copy.
+
+We spell out the estimate for this rule since it is also used in
+passing between comparisons. In a product square suppose the
+signed sums of the A factors over \(d\) have norm at most \(C_A\)
+and the B factors norm at most \(C_B\). The factors can depend on
+\(p,y\) respectively. At a fixed label the input states indexed
+by \(s\) have ordinary quantum caps \(\Lambda\) and are independent
+of the prior. More precisely, a product of two local effects is a
+pairing of the form below, with the adjoint of one local
+factor on the first vector. The common functional on either
+local algebra is the fixed prior restriction times the ordinary
+tracial input, with any numerical local inputs inserted into
+the maps. For the scalar square, replacing the quotient by
+independent uniform costs at most
+\begin{equation}\label{eq:word-quotient}
+              2 C_A C_B\Lambda\, 2^{-(c-2g)/2}
+\end{equation}
+with \(g\) bits of each prefix fixed. Put \(Q=2^m\) and
+\(\chi_z(x)=(-1)^{\Tr_{\mathbb F_Q/\mathbb F_2}(z_1x_1+z_2x_2)}\).
+For a vector-valued function \(f\) on \(\mathbb F_Q\)
+with mean \(\bar f\), the Walsh expansion is
+\[
+ f(h_0(x+y))=\bar f+2^{-m}\sum_{z=(z_1,z_2)}
+      \chi_z(x)\chi_z(y)\big(f(h_0(z_2,z_1))-\bar f\big).
+\]
+To check the coefficient at \(z\), sum the centered function
+over the nonzero denominators \(b\), writing the numerator
+as \(tb\). The contribution is
+\[
+ \sum_t(f(t)-\bar f)
+  \left(Q\mathbf 1_{z_1t+z_2=0}-1\right).
+\]
+At \(b=0\) add \(Q\mathbf 1_{z_1=0}(f(0)-\bar f)\).
+Division by \(Q^2\) gives the stated coefficient, including
+the frequency zero. Parseval gives
+bounds \(2^{2m-c+g}C_A^2 I\) and \(2^g C_B^2 I\) on the two
+sums of squares of the local transforms, summing the outcome
+signs inside the A factor. Cauchy--Schwarz with the two ordinary
+caps proves~\eqref{eq:word-quotient}. The bound scales with the starting prior mass.
+For a guessed label, Fourier expansion of equality has
+absolute weight one. With the two prefixes fixed, its
+polynomial term is binary linear in the sum \(x+y\) up to a
+constant. Every character therefore splits into a sign on
+\((p,d)\) and one on \(y\). If the label enters the test only
+through the state, both \(s,l\) can be made uniform
+in a square at cost
+\begin{equation}\label{eq:word-fresh}
+ O\big(C_A C_B 2^{2t}(\Lambda 2^{-(c-2g)/2}+2^{-g/2})\big).
+\end{equation}
+The second term is field orthogonality on the product of the
+two \(g\)-bit prefixes in~\eqref{eq:word-labels}, after the first change, with
+the other linear signs left in the factors. Indeed expand the label indicator in additive characters.
+For a nonconstant character its part on the product
+\(p_0 y_0\) is nonzero since \(\gamma\ne0\) and projection
+onto \(2t\) bits is onto. Its matrix on the two prefixes,
+scaled by \(2^{-g/2}\), is unitary by trace duality.
+At fixed remaining bits, sum the signs of the suffix inside
+the A factor. Applying the matrix tensored with the identity
+to the two lists of vectors costs \(2^{-g/2}\) by
+Cauchy--Schwarz with uniform input weights. The constant
+character supplies precisely the uniform label. This argument
+is made after the quotient replacement with the fixed prefixes
+averaged back, so the two prefixes are independent. The factor
+\(2^{2t}\) allows the separate label guesses.
+
+\paragraph{One reference in a signed pairing.}
+The following variant will be used only at \(c=c_1\).
+Write \(s(p,d,y)=h_0((p,d)+y)\), where \((p,d)\) denotes
+concatenation in the fixed basis. At fixed other fields consider
+\begin{equation}\label{eq:word-pairing}
+ \mathbb E_{p,y}\sum_d
+  \langle B_y\zeta_{s(p,d,y)}, A_{p,d}\xi_{s(p,d,y)}\rangle,
+\end{equation}
+where \(\xi_s,\zeta_s\) have norm at most one, and sums of \(A_{p,d}\)
+with arbitrary signs at fixed \(p\) have norm at most \(C_A\),
+\(\|B_y\|\le C_B\). These can be rectangular maps to a common Hilbert
+space. Suppose either the A domain restriction of \(\xi_s\) on the
+algebra of the products of A entries, or the B domain restriction of
+\(\zeta_s\) on the corresponding B algebra, is bounded for all \(s\)
+by \(\Lambda\) times a common functional of mass at most one. No
+restriction except norm one is imposed on the \emph{other} vector. After
+fixing \(g\) bits of each prefix as in~\eqref{eq:word-quotient}, the cost to replace \(s\)
+by uniform in~\eqref{eq:word-pairing} is at most
+\begin{equation}\label{eq:word-onecap}
+             2 C_A C_B\sqrt{\Lambda}\,2^{(m-c+2g)/2}.
+\end{equation}
+To prove it, write \(Q=2^m\), and transform the maps with the signs
+\(\chi_z\) in the Fourier expansion, averaging over allowed \(p,y\), summing over
+\(d\). Denote the results by \(A_z',B_z'\). The Fourier identity is
+valid entrywise on the function of \(s\) given by the pairing for each
+fixed tuple. Thus we have \(Q^{-1}\) times a sum over \(z\) of the
+pairings on the transformed maps at \(s_z=h_0(z_2,z_1)\), minus the
+same with a uniform value. Orthogonality gives
+\[
+ \sum_z A_z'^* A_z'\le Q^2 2^{-c+g} C_A^2 I,\qquad
+ \sum_z B_z'^* B_z'\le 2^g C_B^2 I.
+\]
+For example the first sum equals \(Q^2 2^{-2(c-g)}\sum_{p,d}
+ A_{p,d}^* A_{p,d}\). Averaging independent signs proves the needed
+bound at each \(p\). Apply Cauchy--Schwarz in \(z\). In the capped
+sum of squared lengths apply the common functional. In the other sum
+bound the square at \(s_z\) by the \emph{sum of its nonnegative squares
+at every} \(s\). For example, if the cap is on A then
+\[
+ \sum_z\|B_z'\zeta_{s_z}\|^2
+ \le\sum_{s\in\mathbb F_Q}\sum_z\|B_z'\zeta_s\|^2
+ \le Q\,2^g C_B^2 .
+\]
+The A sum is at most \(\Lambda Q^2 2^{-c+g} C_A^2\).
+The prefactor \(Q^{-1}\) cancels one \(Q\) after taking square
+roots, leaving exactly the factor \(2^{m/2}\) from the B sum.
+The same reasoning with the roles reversed covers a cap on B.
+The uniform term needs no such factor. This proves~\eqref{eq:word-onecap}, also if the
+vectors and maps are amplified by arbitrary spectators. Separated
+linear signs in label indicators can be inserted before the transform.
+For~\eqref{eq:word-quotient} itself apply the common-functional argument on both sides,
+putting an adjoint on one of the two product factors. These arguments
+use only Hilbert norms and positive functionals, not matrix trace
+representations of the laboratories.
+
+\Needspace{13\baselineskip}
+\paragraph{Propagation along the tree.}
+Fix the public parameters and a passive parent vector with the
+original tags. Change the sender alignment first, as in
+Appendix~\ref{sec:B.2}. Suppose B sends. Write \(L_A,L_B\) here
+for the parent alignments, \(M_i\) for the real A receipt isometry
+on child \(i\), and \(N_i,N_i^0\) for the real and passive B
+sender columns. With \(L_{B,i}\) the child alignment, the
+difference of the two isometric stacks before selection satisfies
+\[
+ \Delta_i=N_i L_B-L_{B,i}N_i^0,\qquad
+ \sum_i\Delta_i^*\Delta_i\le4I.
+\]
+Operators on opposite sites commute, and the guesses \(s,l\)
+enter only through the source. For fixed \(p,y,s,l\) the effect
+in the square at outcome \(d\) is
+\[
+ \sum_i (L_A^* M_i^* P_d M_i L_A)\,\Delta_i^*\Delta_i
+   =(L_A^*P_d L_A)\sum_i\Delta_i^*\Delta_i .
+\]
+Only the real receipt cancels here. Indeed \(M_i^*P_dM_i=P_d\)
+because the real transition leaves the pad wire idle. The first
+factor depends on \(p\) and has norm at most one after summation
+over \(d\) with arbitrary signs. The second depends on \(y\) and
+has norm at most four. Thus we can apply~\eqref{eq:word-fresh}
+to make \(s,l\) independently uniform. Only then do we sum over
+\(d\) and cancel \(L_A\) by \(\sum_d L_A^*P_dL_A=I\).
+This requires no commutation of \(L_A\) with the readout.
+
+When A sends, the opposite real receipt cancels and the signs
+lie inside the A difference stack \(\Delta\). The signed effect
+\(\sum_i\Delta_i^*(\sum_d\epsilon_dP_d)\Delta_i\) has norm at
+most \(\|\Delta\|^2\le4\). For the subsequent receiver change
+in either direction, treat each of the at most two children separately in
+\eqref{eq:word-fresh}. On each child the receiver difference has
+norm at most two and the aligned sender column is contractive.
+The signed projections lie between the A columns in either case.
+After making the flags uniform, sum the outcomes and add the
+positive child squares with their actual sender weights.
+
+Each Fourier error is multiplied by the squared norm of the
+passive parent vector. These masses sum to one at a complete cut.
+With the projections removed, use the ordinary cap of
+Section~\ref{sec:stopped} and insert the raw column in each
+difference. Completeness bounds the old terms by the parent
+error in~\eqref{eq:B3}, and restoring the receipt isometry gives
+the child error. Take square roots after summing over the cut.
+Since the real continuation preserves the readout, these projected
+errors telescope over the levels as in Appendix~\ref{sec:B.2}.
+No observation on the reference enters~\eqref{eq:word-quotient}
+or~\eqref{eq:word-fresh}.
+
+\subsection{Changing the local realization before the outer return}\label{sec:realization}
+
+This step permits the weak outer error exponent in~\eqref{eq:word-passive}. At each
+site start at the passive prior with its true outer tag and
+apply \(D_v^P\) with its true local header. On its raw copy
+apply the transposes of \(V_{\beta_P}\) and then \(I\otimes W_{r_P}\)
+in the copy direction. Mark the active copy of width \(j_P\).
+The other copy coordinates stay local, with the suffix in a
+specified output position when needed.
+
+For the moment apply \emph{no} return operation. By~\eqref{eq:word-cover} and
+Lemma~\ref{lem:projection} the marked copy is nearly trace independent of the
+whole complement, on averaging \(\beta_P\), provided
+\begin{equation}\label{eq:word-active}
+                2j_P+b_P+\lambda<2w_d .
+\end{equation}
+The prior is the passive one with a fixed local header and
+untouched opposite site. The actual header seed law costs
+\(O(e_H)\) in this comparison, summed over the local header.
+The tracial comparison has as its complementary marginal the
+one from \(D_v^P\) alone. Hence there is a local isometry acting
+on that preparation and a new active input, whose normalized
+Bell vector approximates the vector with the marked copy. Call
+the resulting local column \(F_P\). Its tracial squared error
+against the copy construction is \(\xi_0=2^{-\Omega(N)}\) with
+exponent fixed by~\eqref{eq:word-active} and the header, independently of \(u\).
+Here and in later comparisons the isometry leaves the external
+Bell copy untouched. The copy construction itself is used for
+vector comparisons on a Bell input only.
+
+The tracial vector of \(F_P\) is close to that of \(L_{P,v}\)
+opposite the passive column. Indeed insert in succession the
+marked-copy vector from \(D_v^P\) and the same vector from \(R_v\).
+The second change uses~\eqref{eq:word-correction}--\eqref{eq:word-cover} by unitary invariance. The latter
+vector is exactly the physical active Bell experiment by
+transposition, including all pad copies. The final change is the
+one-site error of~\eqref{eq:word-passive}. Average the original header in this
+last calculation. The tracial comparison for \(L_{P,v}\) has
+a header copy, so reading the header and keeping the respective
+squared errors is legitimate. The two constructions use the
+same raw purification convention. In particular the pad copies
+after the transpose are the unrotated padding purifications.
+
+Replace the two \(L_{P,v}\)'s by \(F_P\)'s one at a time. On
+either stopped tree keep \(P_d\) between the A columns, even
+when changing B. With the true short tuple fixed, first
+apply~\eqref{eq:word-fresh} to the projected square, then sum over
+\(d\), and only then drop the opposite contraction. The same ordinary
+cap 2 applies as in Section~\ref{sec:stopped}, since these columns can depend
+on their own original header and \(\beta_P,r_P\) but no other
+fields. Thus the change is exponentially small on the true
+inputs. The columns are contractions and the header and short
+marginal exceptions cost only their actual weights. This
+comparison, the tree comparison and the initial smoothing
+are all used on the \emph{complete} outer row, without a trial
+factor. From now on the only Bell approximation to \(F_P\)
+that will be charged per trial is the one of size \(\xi_0\).
+
+\section{Delaying reports with the corrected copy}\label{sec:delay}
+
+Work at a normalized outer return trial. As in~\eqref{eq:outercost}, the
+returned Bell bra can be realized by two normalized local Bell
+bras with a shared prior Bell vector. The total squared restoring
+allowance over the trials is \(J_0=2^{|z_0|+4u}\). At a fixed
+history the local operations after \(F_P\) first produce primary
+reports \(X',Y'\). At \(J=K(X',Y')\) they produce the short
+reports, and after both short reports the long reports and the
+\(q\)-wire quantum returns. Stop just before removing the reported
+post-masks. Everything afterward may be joint.
+
+A \emph{dummy primary} is obtained by running the primary operation
+on \(D_v^P\), without any copy transpose. A dummy through the
+later reports continues this very same operation and retains the
+entire local work, including the untouched raw copy. These are
+local operations on the common passive prior. In particular the
+primary pair on dummies is a pair of instruments depending only
+on the local original headers at the fixed public parameters.
+
+Here are the two delay claims. All reported registers are dephased,
+with a duplicate available for controlling the remaining local
+operation.
+
+\begin{itemize}
+\item Either real primary can be replaced by the dummy primary, with
+  a subsequent local isometry using the true active input and leaving
+  the primary reply alone. This first isometry needs no opposite reply.
+\item On changed primary reports, opposite a dummy primary, a site of
+  width \(a+q+r\), where \(r=c_1\) on moderate A and \(r=D\) on B, can replace the entire operation through the long
+  report by its dummy, leaving \(o\) of the quantum output wires
+  untouched by the subsequent isometry. We use \(o=0\) or \(o=q\).
+  For this comparison fix a guess for the opposite \emph{short} report,
+  and sum over its possible values after estimating errors. The
+  isometry can use both primary words and replies, the local seed
+  and the disclosed expansion seeds, and the numerical reported
+  values. It can be selected separately at each \emph{local active long
+  input} (only the prefix at moderate A). It is selected independently of the true short inputs,
+  the other short preparation fields and the true quantum input.
+\end{itemize}
+
+A sufficient budget for the second claim is
+\begin{equation}\label{eq:word-delay}
+       2(a+q)+r+b_P+\lambda+2o+D+a+20h+10<2w_d .
+\end{equation}
+For the first use \(2j_P+b_P+\lambda+h+1<2w_d\).
+
+\subsection{Bell comparisons}\label{sec:bellword}
+
+The first claim follows as in~\eqref{eq:word-active}, including the primary operation
+on both sides of the comparison. Each primary reply with its work
+discarded has the same bound~\eqref{eq:word-cover}, so summing at most \(2^h\)
+values and a failure coordinate gives the stated budget. The
+column of primary isometries on the dummy preparations is compared
+on a tracial active input first to the marked-copy vectors after
+the primary operation. The original \(F_P\) through this operation
+is within \(\sqrt{\xi_0}\) of those vectors in root mean square,
+because the operation does not use the marked copy. The isometry
+can be chosen for each local header using the untouched opposite
+laboratory in the prior.
+
+For the second claim we detail the seed comparison. Call the site
+under consideration P. In the two dummy primary instruments keep
+all P work including the raw copy. Group by history, own original
+header and reply and \(J\), under primary change. Call this block
+\(l\), and further group by \(\beta_P=\beta\). All true short
+inputs are still unused. On P's full algebra let the restricted
+functionals be \(\omega_{l\beta}\), with sum \(\omega_l\) over
+\(\beta\). The header lemma gives
+\begin{equation}\label{eq:word-uniform}
+       \sum_{l,\beta}\|\omega_{l\beta}
+                        -2^{-|\beta|}\omega_l\|\le e_H .
+\end{equation}
+Here \(|\beta|\) denotes the seed length. In particular, the
+input of \(V_{\beta_P}\) has not been substituted for its output
+on the dummy. This is why the primary instruments are admissible
+in~\eqref{eq:word-uniform}.
+
+Purify the labels not in \(l\) on complementary flags, with a
+separate copy of \(\beta\) there. Use the vectors \(v_{l\beta}\)
+and their coherent direct sum \(v_l\) for these restrictions.
+The commutant form of alignment gives isometries \(I_{l\beta}\)
+on the complementary space with
+\[
+  \sum_{l,\beta}
+    \|v_{l\beta}-2^{-|\beta|/2} I_{l\beta}v_l\|^2\le e_H .
+\]
+All finite P wires, including the raw copy, belong to the P
+algebra. At the fixed opposite short guess, continue the P
+instrument on the canonical \(v_l\), keeping the primary and
+later reports, the \(o\) retained qubits, the copy and the
+\emph{original} complement. This operation depends on \(l\) and
+the guess but not on \(\beta\). Its input-copy cover exponent
+is at most \(b_P+\lambda+2o+D+a+20h+10\). In fact first pinch
+the coherent complementary labels. With the history already
+blocked, there are at most \(2^{4h+|K|}\) distinct choices,
+including redundant copies by their distinct values. In each
+diagonal block drop the other dummy contraction for a mass bound
+and use~\eqref{eq:word-cover}. Even counting all original and primary labels
+and key fields again costs at most \(2^{4h+3|K|}\). The classical
+short and long outcomes cost \(a+D\), the quantum output \(2o\).
+The total prior masses are summed over histories. This gives
+the claimed allowance for \(|K|<h\). In particular there is
+no coherent pinching on the long report alphabet.
+
+Apply Lemma~\ref{lem:projection} on that common list at fixed \(r_P\). Use the
+full Pauli labels on \(a+q\), only diagonal labels on the
+\(r\) active word wires, and zero labels on all padding (including
+the unmarked suffix), pulled through
+the copy of \(I_a\otimes W_{r_P}\). More precisely, if the
+copy gate after \(V^\top\) is \(C\), the test space before
+that gate represents \(C^*\mathcal E C\) for this algebra
+\(\mathcal E\). Its dimension in binary labels is
+\(2(a+q)+r\). The \(r\) in~\eqref{eq:word-delay} is this diagonal input, and
+\(D\) is the whole classical report, even when \(r=c_1\). Write \(\xi_1\) for the
+uniform seed error. Both terms of the copy difference
+commute with transport by \(I_{l\beta}\). Restore the actual
+vectors on both terms by Cauchy--Schwarz and~\eqref{eq:word-uniform}, at summed
+norm cost at most \(4\sqrt{e_H}\). \emph{Only now} measure the
+complementary flags. This gives the individual Bell estimates
+for each actual pair of primary words and replies, summed with
+their true weights. The tracial comparison keeps the entire
+side marginal, including the retained quantum output. There
+is no conditioning penalty for \(J\).
+
+Here is the passage from the diagonal copy to local isometries.
+Order the copy as the short and quantum wires \(Z\), the long
+active word part \(L\) of length \(r\), and padding. If the Bell vector through a fixed
+reported block is \(v\), write
+\[
+ v=2^{-r/2}\sum_x |x\rangle_{L'}v_x .
+\]
+The \(v_x\) use the numerical active word part \(x\), a normalized
+Bell vector on \(Z\), and the same purified tracial padding.
+Dephasing \(L'\) makes the full norm exactly the average of
+the individual norms with weights \(2^{-r}\). In each block
+the comparison is \(\tau_{Z'}\) times the \emph{same} dummy side
+functional, obtained by tracing the whole marked copy. A
+purification is the dummy with its full copy in local work,
+tensored with a new Bell pair on \(Z,Z'\). Align separately
+at each \(x\), fixing \(Z'\), the retained quantum output and
+the complement. This yields a local isometry on the dummy work
+and \(Z\) controlled by \(x\), with squared errors averaged
+over \(x\). There is no choice of a new dummy prior at \(x\).
+Classical controls can be copied to discarded flags. The code
+and all four experiments use mixtures in these controls.
+
+For this same Bell test, applying the original P operation after
+\(F_P\) instead of the transformed raw copy costs at most
+\(\sqrt{\xi_0}\) in root mean square at one opposite short
+guess. Reading the full Bell copy on \(L'\) costs nothing in
+the summed vector error by orthogonality. The opposite primary
+is the dummy. Its stack can be dropped, and all post-primary
+P operations are contractions at fixed primary reports. Copy
+transpositions commute with these operations. Thus the two estimates compare the actual operation
+to the dummy followed by the stated isometry, through a \emph{common}
+Bell vector. They do not require unfolding an approximate
+tracial equality with a factor \(2^{j_f/2}\).
+
+For A on the moderate tree the index \(x\) in this last display
+is only \(p\). The target vectors \(v_p\) contain the suffix purification
+as a local output. Keep precisely that output type for the aligning
+isometry and make the later measurement on that output. In particular there is
+no demand that the isometry preserve an untouched copy of \(d\) on the
+dummy input. The Bell error is for vectors \emph{before} that measurement.
+The actual classical suffix selection on real inputs is treated next.
+
+\subsection{Real inputs and the order of replacement}\label{sec:realword}
+
+On both trees use~\eqref{eq:word-quotient} in the error squares. To see
+the cost, temporarily guess both primary and both short reports
+and freeze \(l=L_A^{\rm eff}\). Insert \(p,y\) locally. Each
+difference column has norm at most two, including the isometries
+already made on its side. At A the readout is a projection on
+the designated copy, or its pullback through the final isometry.
+Its signed sum is between two bounded columns. Thus the quotient
+can be made fresh at cost bounded, up to an absolute constant, by
+\begin{equation}\label{eq:word-flag}
+              E_c=2^{2h+2a+4t+2g}\Lambda\,2^{-(c-2g)/2}.
+\end{equation}
+The returned long reports need never be guessed. They are a
+stack in the changed column or are dropped with the opposite
+operation. This calculation uses the two bounded comparison columns.
+In particular~\eqref{eq:word-quotient} is applied before any estimate on a Bell
+input. Restore the label indicator. At fixed frozen label its
+suffix restriction may be discarded in the positive square.
+Sum the suffix, undo the guesses of primary and local short
+reports, and use the ordinary cap \(2^a\Lambda\) on the remaining
+active input. The cost of dropping the label restriction is
+at most \(2^{2t}\). When the A short report was guessed to
+select the B inverse, its sum may cost \(2^a\) more. The final
+isometries are chosen at a local numerical active word part
+before the short and quantum inputs. The A prefix is uniform with
+weights \(2^{-c}\) when A is changed. The B word \(y\) is uniform
+in this estimate, with exactly the diagonal Bell weights.
+The first primary isometries do not use the opposite reply.
+All these statements also hold on the three erased sources.
+
+Here is the precise order that permits dropping the opposite
+site. Write \(R_P\) for a real operation after \(F_P\), \(M_P\)
+for a dummy primary followed by its primary isometry and the
+remaining real processing, and \(N_P\) for the full dummy through
+the long report followed by the last isometry. The symbols
+denote whole comparison columns.
+
+\begin{enumerate}
+\item Pass from \(R_A R_B\) to \(M_A R_B\) and then \(M_A M_B\).
+   The primary operations are local and stacked before using either
+   reply. After this comparison the remaining continuation is
+   contractive. The primary comparison also works in reverse
+   opposite a dummy primary.
+\item On the extreme tree return from \(M_A M_B\) to \(M_A R_B\),
+   then use \(M_A N_B\) with \(o=q\). Equivalently omit the
+   redundant B primary comparison. At a guessed A short reply
+   keep the A dummy primary in the B test and drop the remaining
+   A contraction. The guess is restored by A's actual projective
+   report. The B isometry need not commute with any B operation
+   preceding that report.
+\item On the moderate tree compare \(M_A M_B\) to \(N_A M_B\) and then
+   to \(N_A N_B\), with \(o=0\). For the first change insert
+   \(R_A M_B\). For the second insert \(N_A R_B\). In each
+   insertion one can apply the primary estimate because at each
+   fixed primary pair all subsequent operations are contractions
+   with their actual replies. More explicitly, in the second change
+   \(N_A\) consists of the \emph{same dummy primary}, then a dummy
+   short report independent of the B short report, then the
+   A long operation controlled by the two short reports, followed
+   by an isometry. For a fixed A short guess, that later A
+   operation can be dropped separately at each B short report.
+   This leaves the A dummy primary with its original weight.
+   The same argument works for \(M_B\) in the first change.
+   Guesses cost at most \(2^a\) in squared error. No sum over
+   opposite long reports selects an isometry on the changed side.
+\end{enumerate}
+
+At a primary insertion the opposite subsequent isometries may
+use both original headers, the two primary replies and the two
+short replies. They act after those classical blocks are fixed,
+so dropping their squares is valid. Each whole comparison uses
+a constant number of vector changes. With \(\xi_0,\xi_1\)
+enlarged to cover the primary Bell tests as well, a loose bound
+on each summed squared error is
+\begin{equation}\label{eq:word-error}
+       O\big(E_c+2^{3a+2t}\Lambda
+                   (\xi_0+\xi_1+\sqrt{e_H})\big).
+\end{equation}
+For clarity, after the quotient change and deletion of the label
+restriction the difference at A is read at the same designated output
+on its two arms. Summing \(d\) gives the square before this readout by
+orthogonality. If B is being compared, sum the A readout before dropping
+that continuation. If A is being compared, retain the B dummy primary
+in the A last-delay square. At each \(p\) the A nonclassical input and
+computational short register have cap \(2^a\Lambda\) against their Bell
+weight. These operations use the measured prefix weights, not a
+postselection estimate for any individual outcome. In~\eqref{eq:word-flag} the short guesses have already been charged. In the
+unprojected parts the short guess and the computational input
+cap are separate charges. These estimates use no inverse
+probabilities of the selected histories. This proves the two
+delay claims.
+
+\section{Cancellation on changed primary reports}\label{sec:changed}
+
+Write \(\Delta Y=Y_{AB}-Y_A-Y_B+Y_0\). We prove
+\(\|\Delta Y\|_\diamond\le2^{-\Omega(N)}\), using the \emph{same}
+real physical experiments across both orientations and both stopped trees.
+All comparisons inside the proof are first on a tested state
+and its extension, with smoothing as in Section~\ref{sec:geometry}.
+
+\subsection{Extreme leaves}\label{sec:extreme}
+
+After Section~\ref{sec:delay} the B short and long reports and the entire B
+quantum return are untouched by the last isometry on that side.
+All restrictions on the private suffix act at A. At each fixed
+short pair of reports, trace the B isometry out. It acts on
+its own remaining memory and the true B short and quantum
+inputs at the numerical B long word. It commutes
+with A entries and the final observer and is isometric on each
+reported block. This traces out the true B input, preserving
+the joint marginal of the prepared registers, A and the reference.
+The joint purity and four-row tests, the actual returned quotient
+and the last \(l_*\) output wires remain inside the observation.
+
+In particular the preparation at \(s,l\) can still depend on
+\(y\) and on the measured A suffix. The traced B quantum input
+has exactly the same effect whether erased in advance or not.
+The numerical B short input \(V\) occurs only through \(\omega\)
+in the resulting expression. All isometries remaining on A
+were selected without that input. At each \(U\ne0\) average
+\(V\) to obtain precisely the fresh word of \(Y_A\). The assignment
+of the two short words is interchanged if necessary. The exceptional
+short value has probability \(2^{-a}\). Even with the suffix
+projection its contribution can be bounded directly. At fixed
+\(p,y,U,V,\omega\), drop the observer and the B continuation
+after the dummy primary at each A short report. That continuation
+is a contraction. For each individual \(d\) use
+\(\rho_A^{s(d),l(d)}\le\Lambda\tau_{2^q}\) on the remaining A square,
+tracing the reference. The initial dummy pair and the A
+operations are independent of \(s(d),l(d)\) on their input
+spaces. Thus all the \(d\) projections now sum to identity, the
+A reports form a contractive stack and the initial dummy masses
+sum to at most one. This gives \(O(2^{-a}\Lambda)\)
+for the exception. Thus the two comparisons on this tree are
+\(Y_{AB}\simeq Y_A\) and \(Y_B=Y_0\) after the replacements.
+They give the required signed cancellation. No assertion that
+a privately measured suffix is fresh was made.
+
+\subsection{Moderate leaves and the two prepared reports}\label{sec:moderate}
+
+Both long reports are fixed in the prior before either quantum return
+is prepared. At fixed reports and true expansion seeds the last isometries
+are locally controlled by \(p,y\), respectively. The A operation has a suffix outcome
+\(d\) on its environment, measured \emph{after} that isometry. Neither
+operation uses the other active word part. The dummy prior at fixed
+public parameters has no dependence on either active part. The
+observation including the returned quotient is independent of
+\(p,d,y,U,V\). We may include all branches as orthogonal laboratory
+flags. The bounds below scale with the dummy masses, of sum at most
+one per fixed expansion choice. No sum of unweighted estimates over
+reports is used.
+
+\paragraph{One spectral cut for all prefixes.} Use a full
+input leg consisting of \(a+q+r\) wires, \(r=c_1\) on A and \(r=D\)
+on B. The last isometries, though chosen separately at each numerical
+word part, are coherently assembled as a controlled isometry retaining
+an orthogonal copy of that part in the local environment. This preserves
+the experiment on mixtures and has norm one. Do the spectral cut on
+this assembled column before inserting any numerical word part.
+Consequently the high preparation is independent of even the local
+word part. Let \(V_*\) be the assembled column, \(d_I=2^{a+q+r}\).
+Insert a normalized Bell half on all its inputs except prior work to
+obtain \(W_*\), with the copy in the environment. Let
+\[
+ M=\operatorname{Tr}_q W_*W_*^*,\qquad P=1_{(2^{q-L_0},\infty)}(M).
+\]
+Use \(P W_*\) and \((1-P)W_*\), unfolding the copy by multiplying its
+input coefficients by \(\sqrt{d_I}\). The high column first prepares
+\(P W_*\), then uses the unfolded \(P\) on work and the new input,
+leaving the prepared return alone. Idempotence gives this identity.
+The terminal has squared norm at most \(2^{L_0}\), because
+\[
+ d_I\operatorname{Tr}_{\rm copy}P
+ \le 2^{L_0-q}d_I\operatorname{Tr}_{\rm copy}M
+ = 2^{L_0-q}\operatorname{Tr}_q V_*V_*^*\le 2^{L_0} I.
+\]
+The low unfolded norm is at most \(B=1+2^{L_0/2}\). Its inserted column
+is contractive with
+\(\mathcal M((1-P)W_*)\le 2^{q-L_0}I\), in the notation of
+Section~\ref{sec:2.2}.
+Neither the copied word part nor the suffix readout needs to commute
+with the spectral projection. Read the suffix on the common final
+environment of the unfolded columns. Now insert the numerical word
+parts at the input of either unfolded column. All bounds on terminal
+and unfolded norms persist by restriction.
+
+\paragraph{The term with two low columns.} Bound the pass in this square by the necessary
+projected test of Lemma~\ref{lem:fourtest}. Expand that test into products of contractions
+of total absolute weight at most \(2^{B_4}\). At fixed true short inputs
+and fields, guess the first effective label, fix the two \(g\)-prefixes,
+and expand its indicator. The outcome-signed A sandwiches have norm at
+most \(B^2\), since the final diagonal signs have norm at most one. The
+B sandwiches also have norm at most \(B^2\). Hence~\eqref{eq:word-quotient} replaces the
+quotient in this positive test by an independent uniform value at cost
+at most
+\[
+  2^{B_4+2t+1} B^4\Lambda 2^{-(c_1-2g)/2}.
+\]
+Restore the label indicator, keeping that fresh quotient. At each fixed
+\(p,y\) the label restriction now just selects an outcome subset for
+each label guess. For any product test make \(\omega\) fresh at cost
+at most \(2^{2t}B^4 2^{\ell-a/2}\). Guess the label and tuple. For
+each tuple the outcome subset is fixed independently of \(U,V\).
+The indicator of a tuple has absolute Fourier weight one. Each nonzero
+character of \(UV\) gives a matrix with orthogonal rows of squared
+length \(2^a\). Moving one sandwich to the opposite vector and applying
+this matrix tensored with identity gives the stated normalized factor
+\(2^{-a/2}\). This uses no product expansion of the final observer
+in a signed high pairing.
+
+For a rectangular matrix \(C\) of laboratory entries with distinguished incoming and
+outgoing \(q\)-wire legs, let \(E\) be the difference between conjugation
+averaged over the post-mask and conjugation by an independent uniform
+Pauli, retaining a linear sign of the original seed in both averages.
+Then
+\begin{equation}\label{eq:word-mask}
+       (\tau_{2^q}\otimes\mathrm{id})(E^*E)
+          \le \theta^2(\tau_{2^q}\otimes\mathrm{id})(C^*C) .
+\end{equation}
+Indeed expand \(C=\sum_z P_z\otimes C_z\) using Hermitian Paulis.
+The identity coefficient cancels and every other coefficient is
+multiplied by a scalar of magnitude at most \(\theta\). Normalized
+partial trace of the square is the sum of the coefficient squares.
+With the label frozen, its indicator has a character expansion of
+absolute weight one. At fixed \(p,y\) each character contributes a
+linear sign in the mask seed times a diagonal sign on \(d\), because
+\eqref{eq:word-labels} uses the seed only as fixed polynomial coefficients, not the
+resulting mask. Insert the latter sign in the A sandwich. Use~\eqref{eq:word-mask}
+on either sandwich with its ordinary input cap, bounding the opposite
+factor by its norm. The two full twirls cost at most
+\(2^{2t+1}B^4\theta\sqrt\Lambda\) per unit product weight. The label
+continues to use the old seed.
+
+Reassemble the positive projected test. The twirled source on the two
+quantum inputs is tracial times its mass. For the smoothed sources
+this mass does not depend on the effective label, and is at most one.
+Thus at the fresh quotient the \(d\) readouts sum out (the label is
+only a source parameter). The true short inputs are now independent
+tracial. Average also over the independent uniform \(p,y\), which is now
+permitted because the quotient is fresh and the mass after the twirls
+is independent of \(p,y\). This gives exactly the inserted low columns
+on the \emph{whole} assembled inputs. More explicitly the trace over the
+Bell copy deletes unequal input coordinates. The mixture over numerical
+word parts gives the same diagonal sum with weight \(2^{-r}\).
+The Bell copy stays in the environment in the horizontal bound. No
+bound on a horizontal square at a fixed numerical word part is needed.
+Passing the discarded \(2t\) purity returns to the environment increases
+the horizontal bound by at most \(2^{2t}\), by pinching those returns
+and bounding each diagonal by their sum. Local return inverses do not
+change the full partial trace. Hence \(H/2+4t\le L_0/2\) suffices for
+Lemma~\ref{lem:fourtest}. The squared cost of this deletion is at most
+\begin{equation}\label{eq:word-low}
+ x_0^2=\eta_4+2^{B_4+2t}B^4\big(2\Lambda 2^{-(c_1-2g)/2}
+                     +2^{\ell-a/2}+2\theta\sqrt\Lambda\big).
+\end{equation}
+Taking differences of squared vectors in trace norm costs
+\((2M_0+x_0)x_0\) if the original vector has norm at most \(M_0\).
+One can use \(M_0=\sqrt\Lambda\) by dropping B and using the ordinary
+cap on each A outcome, but to avoid any comparison of \(H,t\) with
+\(\eta_4\), use \(M_0\le 2\) in the summed experiment. Drop the
+observation and apply~\eqref{eq:word-quotient} to the original unit-norm columns at a
+frozen label, restore the indicator, then apply~\eqref{eq:word-fresh} to make the
+label uniform (or use~\eqref{eq:word-fresh} directly). With fresh flags the outcome
+sum is contractive. This estimate is before the outer trial multiplier.
+
+\paragraph{The nine signed pairings.} There are three remaining amplitudes, hence nine
+pairings. Each contains a prepared quantum return on some arm. Adjoint
+the entire pairing if necessary to put it on the bra. First suppose
+that prepared site is A. Suppress the true short inputs in the notation.
+Denote the bra A preparation by \(P_0\), the terminal by \(S_{p,d}\)
+including the final readout, and the ket A column by \(F_{p,d}\).
+Write \(G_y,H_y\) for the bra and ket B columns. The bra starting
+vector \(\psi_{b,s}\) includes \(P_0\) on the prior, while the ket
+starting vector \(\psi_{k,s}\) uses the original prior. Neither
+starting vector uses the numerical word parts except through \(s\)
+and the frozen label. Then
+\begin{equation}\label{eq:word-adjoint}
+ \langle S_{p,d}G_y\psi_{b,s}, J_* H_y F_{p,d}\psi_{k,s}\rangle
+ =\langle H_y^*J_*^*G_y\psi_{b,s},S_{p,d}^* F_{p,d}\psi_{k,s}\rangle .
+\end{equation}
+Move the terminal adjoint first, across the observation and the B
+operation, leaving the ket A return untouched. Then move the B ket
+adjoint. The adjoint observer maps the \emph{prepared} A return to the
+ket A return. Thus the two vectors on the right have precisely the
+same legs. This avoids summing a list of rows indexed by the prepared return. This proof is valid entrywise for commuting algebras.
+The A signed sum is a contraction of two stacks of norms at most
+\(B\) with a diagonal sign between, hence bounded by \(B^2\).
+The B sandwich has norm at most \(B^2\). The A factor acts on a
+ket with the ordinary A cap times fixed prior. The B sandwich may
+involve the \emph{entire reference}. The estimate uses only its norm.
+
+If the prepared site is B, interchange roles in~\eqref{eq:word-adjoint}. The A factor
+is now \(H_{p,d}^*J_*^*G_{p,d}\), whose signed sum still has norm at
+most \(B^2\) by the same stack argument. The B factor is
+\(S_y^*F_y\), with the ordinary B cap. Here the starting vector with
+the preparation again does not depend on \(y\). Conjugating the
+scalar if necessary puts the factors in~\eqref{eq:word-pairing} order. Thus in either
+orientation~\eqref{eq:word-onecap} applies, after freezing the first effective label
+and fixing the two \(g\)-prefixes to handle its separated signs.
+Replacing the true quotient by uniform in one such pairing costs
+at most
+\begin{equation}\label{eq:word-reference}
+         2^{2t+1} B^4\sqrt\Lambda\,2^{(m-c_1+2g)/2}.
+\end{equation}
+This step is \emph{before} making the short tuple fresh. All other
+true fields are fixed, and there is no dependence on the true
+quotient in the observer because the reported words were prepared
+on the dummy prior. This calculation is made for each of the four sources.
+
+Restore the label indicator with the quotient now uniform. At fixed
+\(p,y\) and a label and tuple guess it merely selects a subset of
+\(d\). Sum that subset \emph{inside} the A factor of~\eqref{eq:word-adjoint} or its reverse.
+The norm bounds are unchanged. The same character matrix calculation
+as above makes the tuple fresh at cost \(2^{2t}B^4 2^{\ell-a/2}\)
+per pairing. With the tuple fresh, use~\eqref{eq:word-mask} on the prepared site's
+factor \(S^*F\). Its restored and incoming legs are precisely the two
+legs conjugated by the original input post-mask. The preparation
+uses neither leg. At a fixed label expand its indicator in characters
+of the mask seed, leaving the other signs inside the A factor, summed
+over \(d\). This gives a cost at most \(2^{2t}B^4\theta\sqrt\Lambda\)
+per source. Full conjugation averaging is tracial replacement on the
+distinguished leg. It therefore gives identical values on sources
+that differ only by prior erasure at that site. The other source
+parameters, restriction and observer are the same. The four sources
+have common fresh tuple and quotient laws and common pre-erasure
+smoothed input. Thus the signed combination cancels in every retained
+pairing, including interference.
+
+Sum all normalized trials, reverse the comparisons of Sections~\ref{sec:prefix} and~\ref{sec:delay}, and restore the unsmoothed sources. With the margins
+below this proves the asserted full signed bound. Together
+with~\eqref{eq:word-marginal} it gives \(Y_{AB}\simeq Y_0\). The latter is a
+positive fixed accepting replacement.
+
+\section{Literal return and the attainable rates}\label{sec:finish}
+
+\subsection{Literal primary return}\label{sec:literal}
+
+For this part use the original active alignments \(L_{P,v}\) of
+Section~\ref{sec:stopped} only. There is no need for~\eqref{eq:word-uniform} on equal headers.
+At a normalized outer trial first consider a change of
+\((\omega,x+y,\operatorname{pref}_{2t}(p_0y_0))\). Keep the
+first local label test and the condition of this change, dropping
+the other necessary success conditions. We verify that the scalar test separates into local factors.
+
+First fix both original headers, hence \(K\). The forward
+and returned \(V\)'s are known.
+At a guessed short reported pair the two returned \(W\)'s are
+also known, so the two long readings are local. The primary
+equality is local. At fixed true short values, expand the indicator
+of the true first label at a guess as in~\eqref{eq:word-quotient}, and the returned
+one by guessing the two returned \(g\)-bit prefixes and the first
+required label. The linear signs in the two sums of long words
+separate. Equality of the returned and original sums has a
+character expansion of absolute weight one, its complement at
+most two. All outcome signs are diagonal between two contractions.
+Make \(s\) uniform by~\eqref{eq:word-quotient}, charging at most
+\(O(2^{2a+2g+4t}\Lambda 2^{-(c-2g)/2})\). This applies also with
+either prefix choice, since \(c\ge c_0\). This first step
+uses the actual key at the fixed headers. Now expand in guesses
+for the key and make \(K\) uniform by~\eqref{eq:keyscalar} on the resulting product tests, charging
+\(O(2^{|K|+2a+2g+4t}e_H)\). At a fixed key guess the alignments
+can depend on that guess's \(\beta_P\) and on the local header.
+No additional nonlocal control remains in the columns.
+
+Translate the first uniform label to its transmitted value.
+The binding fields \(\alpha,v_0,w_0,\gamma\) are independent
+of the pretest at that value. For each changed tuple the required
+displacement has maximum atom at most \((N+2)2^{-2t}\). To see this, condition on all other binding fields if
+\(u_0\) changes. The nonzero multiplier \(\alpha\) has maximum
+atom \(2\cdot 2^{-2t}\). If \(u_0\) agrees but the fixed-length
+polynomial strings differ, their difference is nonzero of degree
+at most \(N\). Outside a set of \(w_0\)'s of relative size at
+most \(N2^{-2t}\), the independent \(v_0\) makes the displacement
+uniform. In the remaining case the two prefix products have
+different projections, so the multiplier \(\gamma\) gives the
+same atom bound as \(\alpha\). Sum these
+bounds against the probabilities of the pretest outcomes,
+including the private suffix. At a fixed transmitted label and
+fresh \(s\) those are the outcomes of a contractive stack. This
+last cost has no report count.
+
+On the remaining identical tuple use the true common quantum
+inverse, postponing the equality restriction. At fixed short
+inputs, the map on each site between purity encoding and its
+inverse, including the raw report measurements and any suffix
+outcome, depends on the local header, \(\beta_P\), the short
+fields and the site inputs. It uses no true purity matrices
+or labels as parameters. Expand in Hermitian Paulis on its \(q\)
+wires. Retain the identity coefficient successively on each
+side. For each deleted square drop the tuple restriction, keep
+the local purity check, and make \(s\) and then the key uniform
+as above, using only the original label guess. The coefficient
+difference has norm at most two. After the label translation
+the suffix projections sum out, and one can drop the other
+site. The ordinary pre-purity cap \(2^{1+H}\) and Lemma~\ref{lem:purity}
+give remaining squared cost at most
+\(4\cdot2^{1+H}(2N+1)2^{-t}\). The two uniform transmitted
+labels make the transmitted wires tracial on the comparison
+input, so passing distinct Pauli components are orthogonal in
+this square. Use square roots for amplitude deletions.
+
+Both identity coefficients are contractions by normalized
+partial trace. At the identical tuple all quantum inverses now
+undo the honest circuit. The two coefficients and the remaining
+classical conditions give a nonnegative scalar independent of
+the message. To restore the honest unsmoothed state here, its
+smoothing cost at fixed \(i,j\) is independent of \(s,l\).
+The identity coefficients do not use those inserted values.
+Their squared weights before the outer multiplier sum to at
+most one, since one pair of values is selected per suffix and
+the restriction on the reported tuple only discards outcomes.
+The restoration therefore has only the normalized trial cost.
+This proves a scalar accepting identity up to exponential error.
+
+\subsection{Width margins and error exponents}\label{sec:widthword}
+
+At leading order keep \(S,c_0,c_1,\lambda\) and suppress bounded
+rounding errors. The reserves in~\eqref{eq:word-widths} give
+\[
+ 2n-k\ge98S,\quad m-4\delta N\ge100S,\quad
+ (4\kappa-1)N-7m\ge100S,\quad m<\kappa N/7.
+\]
+The field-grid variant below can lose at most \(S/2+O(1)\) in the
+second inequality. In particular \(c_1<D\), \(n<k'<k<2n\), and
+\(2b_*<b\). With \(\Delta=\lfloor S/100\rfloor\),~\eqref{eq:word-smooth} has linear
+slack. The slack of~\eqref{eq:word-compression}, ignoring small terms, is
+\(m-4\delta N-(2+1/2+1/100)S\). The word-only test has slack
+\(\kappa N-2\delta N-2m-S/2\), positive since \(2\delta<\mu/2\).
+The local widths fit since \(e-n-D=\kappa N+3S/4-2m\).
+
+For~\eqref{eq:word-active} and its primary version, extreme A has slack at least
+\((2-1/2-2/16-1/16-1/16)S\) before the header overhead. Elsewhere
+\(2j_P\le 2(a+q)+r+D\). For~\eqref{eq:word-delay} the three slacks, at zero small
+widths with the reserve \(\lambda\) included, are respectively
+\begin{equation}\label{eq:word-gaps}
+\begin{array}{c|l}
+\text{moderate A}& (2+2-1/2-2/16)S\\
+\text{moderate B}&\kappa N-4m+(2-1/2-1/32-1/16)S\\
+\text{extreme B}&(4\kappa-1)N-7m-(1/2+1/16)S.
+\end{array}
+\end{equation}
+Indeed \(b_*=3m+4S\). For the last line subtract
+\(4n+2D+b_*+\lambda\) from \(2e\). Thus even the full checked
+quantum return fits there. The passive inequalities~\eqref{eq:word-passive} have more
+room at zero small widths. The new condition comes from combining
+\(4\delta<\mu\) and \(7\mu<4\kappa-1\). Equating
+\((4\kappa-1)/28\) and \((1-3\kappa)/2\) gives \(46\kappa=15\).
+
+Choose \(\epsilon_0\) and \(h\) small compared with these gaps
+and \(c_0\), with \(2h<c_0/16\) and \(20h\) negligible in~\eqref{eq:word-delay}.
+Reserve a header key below both the header lemma limit and
+\(c_Hh/10\). Assign positive linear fractions to the two
+\(\beta\)'s and leave room for \(22t+H\) bits. This fixes
+uniform positive exponents for~\eqref{eq:word-active}, both primary tests and
+\eqref{eq:word-delay} for all sufficiently small \(a,H,t\), using fixed
+minimum gaps in Lemma~\ref{lem:projection}. Take \(a\) dyadic sufficiently small
+that \(3a\) is less than a quarter of each of these decay
+exponents in bits, including that of \(\sqrt{e_H}\).
+Take \(g\) dyadic with \(2a+2g<\min(c_0/16,c_Hh/10)\),
+decreasing \(a\) first if needed. Take the two \(r\)'s,
+\(i,j\) and the two mask seeds positive linear with total
+width less than \(a/16\). This fixes the word-only and~\eqref{eq:word-compression}
+exponents, the rank and smoothing exponents and \(v_*\).
+Choose \(v_*\) dyadic within its allowance.
+Use \(L_0<v_*/100\), then dyadic \(t\) small compared with \(g,L_0\),
+and the row parameters with \(B_4<L_0\), \(H<t/4\),
+\(H/2+4t<L_0/2\). Decrease \(H\) further so that
+\(2^{1+H/2}\) is absorbed in both copy errors in Section~\ref{sec:physicalword}.
+Since \(c_1-m=2S+O(1)\),~\eqref{eq:word-reference} is exponentially small even with
+the indicated costs. All errors in~\eqref{eq:word-flag}--\eqref{eq:word-low}, the nine pairings, the exceptional
+short value and Section~\ref{sec:literal} have exponential decay. Choose \(u\)
+last, absorbing \(J_0\) on the per-trial errors even after
+taking the indicated square roots. Explicitly require
+\[
+ 2u+h+w_d<w,\qquad
+ 2(2u+h+j_P+\epsilon_0)+b_P+48u<2w
+\]
+at each prescribed prefix. The smallest prefix \(2u+h\)
+also has this slack for the largest sending cap. These choices
+give the nested cutoffs of Appendix~\ref{sec:A.4} and the
+outer index construction of Section~\ref{sec:4.3}. All costs
+on the complete row are exponentially small,
+including \(\lambda\) in~\eqref{eq:word-cover} and the polynomial tree depth.
+No per-trial loss is applied to the outer sampler error.
+
+\subsection{The simulator and the uniform circuit}\label{sec:simword}
+
+On the accepting part we have a positive scalar identity
+plus the positive fixed replacement from \(Y_0\), with error
+\(\varepsilon=2^{-\Omega(N)}\). If their total trace on a state
+exceeds one, the excess is at most \(\varepsilon\) by trace
+nonincrease. Divide both terms by their total in this case,
+and put any deficit on rejection in the replacement. On every
+extension the discrepancy on rejection is the negative output
+partial trace of the accepting discrepancy. The total error
+is at most \(4\varepsilon\). Hermitian dilation and positive
+and negative parts give~\eqref{eq:2}. The state-dependent smoothing has
+already been undone and neither coefficient uses the test state.
+
+For the field degree choose the largest power of two \(d_0\)
+below \(S/2\) and round \(\mu N\) down to a multiple
+of \(d_0\). This loses at most \(S/2+O(1)\) in~\eqref{eq:word-compression}, well
+inside its gap, and improves the large report budgets. The
+initial degree \(m/d_0\) lies in a fixed finite range. Start
+with the first irreducible polynomial of that degree and use
+quadratic extensions to reach \(m\). All sampling, field
+arithmetic, Clifford synthesis, row additions and reversible
+index erasure use the algorithms proved in Sections~\ref{sec:4.3}
+and~\ref{sec:9.1} and Appendix~\ref{sec:A}. In particular the
+quotient is computed reversibly by exponentiation in the field
+with a separate zero-denominator flag, followed by uncomputation.
+The spectral projections and complementary isometries occur only
+in the proof. For a strict target rate choose rational design
+parameters with a slightly larger budget fraction and rate, pad to
+the design payload and discard the extra decoded wires as in
+Section~\ref{sec:1.1}. This includes targets at or below \(F\).
+Small lengths can use direct reversible storage.
+This proves Proposition~\ref{prop:gain}.\hfill\(\square\)
+
+\subsection{Where the two comparisons meet}\label{sec:frontier}
+
+Here we compare two ways of reading the long words. Discard
+lower-order rounding errors and temporarily suppress the small
+overheads. Write \(k=(F+\delta)N\),
+\(n=(1/2-\kappa)N-z\) with \(z\ge0\), \(b=2\kappa N\)
+and \(2e\le N\). The physical test~\eqref{eq:word-compression}
+requires \(4k-m-2n<2e\), hence
+\[
+                 m>4\delta N+2z .
+\]
+The two relevant instances of~\eqref{eq:word-delay} are the
+larger sender on a moderate leaf and the smaller sender on an
+extreme leaf. With \(D=2m\) they require
+\[
+ 2n+c_1+D+b-b_*<2e,\qquad 4n+2D+b_*<2e .
+\]
+The other moderate test \(2n+2D+b/2<2e\) has linear slack at
+our choices. Adding the displayed inequalities eliminates \(b_*\).
+With the requirement \(c_1>m\) from~\eqref{eq:word-reference}
+this gives
+\[
+ 7m<c_1+3D<(4\kappa-1)N+6z,\qquad
+ 28\delta N+8z<(4\kappa-1)N .
+\]
+Every positive strict increment allowed at \(z=0\), subject also
+to \(k<2n\), is realized with a small positive \(z\) by the choices
+above. If both words on moderate leaves are used in full, one
+sets \(c_1=D\), getting \(8m<(4\kappa-1)N+6z\) and
+\(32\delta N+10z<(4\kappa-1)N\). Conversely, for that comparison
+choose \(4\delta<\mu<(4\kappa-1)/8\) and use \(8\mu\) in the
+definition of the reserve, with \(c_1=D\) and \(b_*=2D+2S\).
+The moderate A margin is unchanged, the extreme B margin is
+\((4\kappa-1)N-8m+(2-1/2-1/16)S\) before small overheads,
+and \(c_1-m=m\). The suffix on this tree is empty. Thus both
+increment bounds describe suprema for the indicated sufficient
+tests. Equating the two increments separately to
+\((1-3\kappa)/2\) gives \(15/46\) and \(17/52\), respectively.
+The two lower bounds differ strictly for \(1/4<\kappa<17/52\).
+
+\paragraph{Why the short prefix needs a different argument.}
+Suppose \(c\le m\) numerator bits are uniform and every other bit
+of a word is zero. Translate by a uniform field pair, disclosing
+the translation. At nonzero translated denominator the quotient
+is uniform on \(2^c\) labels. At zero denominator it is a point
+mass. The mean full distance from uniform, with \(Q=2^m\), is
+\[
+       2(1-1/Q)(1-2^c/Q)+(2/Q)(1-1/Q).
+\]
+This is why the proof uses an estimate on signed pairings.
+Nor can one discard an isometry still allowed to write on an
+observed qubit. Swapping a Bell half into that qubit and leaving a
+fixed vector in memory gives Bell probability one, compared with
+\(1/4\) under tracial replacement. Section~\ref{sec:extreme}
+therefore prepares the entire quantum return at the smaller
+sender. Neither example gives a converse for codes.
+
 
 \Needspace{17\baselineskip}
 \section{The interactive converse}\label{sec:10}
@@ -2079,12 +3617,25 @@ entropy bound for adjoining \(J\) imply
 \]
 Since \(a'/N\to1/2\), this gives \(k/N\le1-2\kappa+o(1)\).
 At \(\kappa=0\) the half-rate bound suffices. This proves
-Proposition~\ref{prop:upper}. Together with the construction it proves
-Theorem~\ref{thm:main}.\hfill\(\square\)
+Proposition~\ref{prop:upper}.\hfill\(\square\)
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For \(0\le\kappa\le1/4\) and \(1/3\le\kappa<1/2\)
+the first construction gives every rate below \(F_+=F\).
+On \(1/4<\kappa<1/3\) apply Proposition~\ref{prop:gain}.
+In this range the difference between \(1-2\kappa\) and
+\((1-\kappa)/2+(4\kappa-1)/28\) equals
+\((15-46\kappa)/28\). Consequently the lower bound meets
+Proposition~\ref{prop:upper} throughout
+\([15/46,1/2)\), including the left endpoint by taking the
+supremum of strict rates. At zero both bounds are \(1/2\).
+The constructions have the uniform implementation already
+described and the upper bound applies to all codes.
+\end{proof}
 
 \Needspace{16\baselineskip}
-\section{A limitation of one-sided compression and an open problem}\label{sec:11}
-The two copy estimates of Section~\ref{sec:8} require \(p+k+1<e\)
+\section{What limits compression in the first construction?}\label{sec:11}
+The two copy estimates of the first construction in Section~\ref{sec:8} require \(p+k+1<e\)
 and \(k+M-p<2n\). Adding and using \(M>n\) gives \(2k<n+e\).
 Could one save this loss by averaging a hidden seed before testing
 the compressed output? The following calculation applies even when the observer receives no seed.
@@ -2177,19 +3728,40 @@ by~\eqref{eq:fidelity}. The actual decoder, however, must pass the
 joint tests before producing an accepting output. The partial trace
 in Remark~\ref{rem:barrier} need not occur on that branch. It remains
 open whether those tests can be used to determine \(C_2(\kappa)\)
-for \(0<\kappa<1/3\).
+for \(0<\kappa<15/46\). In the second construction,
+saving the short tuple alone no longer provides the inverse.
+The sum of the two long words determines the additional Pauli,
+and the binding check also uses the product of their short prefixes.
+Thus the reversible extension used above changes. The calculation
+in Section~\ref{sec:frontier} identifies the separate limitation of
+the prefix comparison.
 
 \paragraph{Scope of the finite checks.}
 The program checks small instances of the copy, alignment, purity,
-interference and extension identities by exact arithmetic. The mask at
+interference and extension identities by exact arithmetic. For
+the receipt in Section~\ref{sec:suffix} it tests an alignment that
+changes the suffix basis. The mask at
 \(v=3\) and erasure at \(u=\ell_z=2\) illustrate the algebra outside the
 design rules. A two-tag example tests the aggregate bound in Appendix~\ref{sec:I}.
-The program checks synthetic widths at three strict rates for each of
-840 rational budgets. It does not implement the asymptotic code.
-The error exponents and capacity bounds are proved analytically.
+Other tests cover finite Pauli histories, quotient pairings and
+the preparation of reports.
+
+The two sets of width inequalities use synthetic overheads.
+Construction~I has \(2{,}520\) examples at three strict rates for each
+of \(840\) budgets. The widths \(a,u,v,t\) need not be powers of two.
+Construction~II has \(1{,}284\) examples with two rounding rules.
+Both sets use \(2\lfloor t/16\rfloor\) as a proxy for \(H\), and
+the second substitutes \(t\) for \(m_0\) in \(B_4\).
+A separate check uses distinct \(m_0,t\) and computes the four row
+lengths, \(H\) and \(B_4\) for given list parameters, both with and
+without a partial final chunk. It checks the divisibility and scale
+conditions in Appendix~\ref{sec:I} without constructing the list
+of Lemma~\ref{lem:projections}. The tests do not implement the
+asymptotic codes. The error exponents and capacity bounds are
+proved analytically.
 
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
 
 \clearpage
 
@@ -2419,14 +3991,164 @@ its \(i,j\) block is \(2^{-w}\sum_y C(V|i,y\rangle\langle j,y|V^*)\). The formul
 holds for subchannels and with any commuting side algebra by evaluation against
 tests.
 
+\subsection{Sampling a prescribed Pauli subspace}\label{sec:paulispace}
+
+A classical input to a delayed operation will cost one coordinate
+per bit. A quantum input costs two per qubit. After an inner
+Clifford these coordinates need not form a standard prefix. We
+give a sampler that works for each fixed space, with the same
+circuit distribution for all such spaces.
+
+\begin{lemma}[Projection with a side algebra]\label{lem:projection}
+Let \(w=\Theta(N)\) and take a list as in~\eqref{eq:sample} with
+cover exponent \(a\). For a binary Pauli space \(E\) on \(w\) wires let
+\(\Pi_E\) keep the labels in \(E\). If
+\(\dim E+a\le 2w-\sigma N\) for fixed \(\sigma>0\), there is a
+uniform polynomial-time distribution of Cliffords \(U\) using any
+fixed positive linear seed allowance such that
+\begin{equation}\label{eq:arbitrary}
+ \mathbb E_U\sum_j\left\|
+  (\Pi_E\Ad_U\otimes\id)\phi_j-\tau_{2^w}\otimes\phi_{j,E'}
+ \right\|\le 2^{-\Omega(N)} .
+\end{equation}
+Here \(\phi_{j,E'}\) denotes the side marginal. The list and the
+space are fixed before the draw. The constants and distribution
+depend only on the width bounds, slack and seed allowance.
+\end{lemma}
+
+\begin{proof}
+Write \(\Ad_U(\rho)=U\rho U^*\), with the dual convention on tests.
+The projection is the twirl by \(E^\perp\) for the symplectic form.
+First identify the relevant norm. Use a history with branches
+\(P_x/\sqrt{|E|}\), \(x\in E\), taking Hermitian representatives.
+Its dual on a word matrix \(Z\), after discarding the physical port,
+is the unital completely positive map
+\[
+ T_E(Z)=|E|^{-1}\sum_{x,y\in E} Z_{xy} P_x^*P_y .
+\]
+Its range is the algebra spanned by these Paulis. On that algebra
+a unital completely positive right inverse is left multiplication,
+with matrix \(\mathcal L(B)_{xy}=2^{-w}\Tr(P_x^* B P_y)\).
+Indeed expand \(B P_y\) in the basis and use \(P_x^*=P_x\).
+Since \(T_E\mathcal L(B)=B\), contractivity in both directions,
+also tensored with any side algebra, proves that the history error
+against the uniform word equals the norm in~\eqref{eq:arbitrary}
+for this projection. Averaging by \(E^\perp\) shows that restriction
+to the algebra has this same norm. A basis history as in
+Appendix~\ref{sec:A.3} differs only by word phases.
+
+\paragraph{One block of rows.}
+Fix a power of two \(s\) of small positive linear size, with
+\(512s<\sigma N\). Append one fresh batch of \(s\) rows
+\(r_1,\ldots,r_s\) from Appendix~\ref{sec:A.2} to a basis of \(E\),
+where \(P\) is a sufficiently large fixed power of two and
+\(q=s/P^3\). Allow any fixed initial list of \(\dim E\) labels.
+The reduced history is close to the old reduced history tensored
+with a tracial word of \(s\) bits. Indeed the same difference
+estimate as in Appendix~\ref{sec:A.3} has enlarged preceding
+length at most \(\dim E+17s\), including the initial list.
+Thus the mean summed error in this assertion is at most
+\[
+ P^3 2^q\sqrt{2^{\dim E+17s+a-2w}+P2^{-4q}}.
+\]
+Only differences in the newly appended coordinates are charged.
+No tracial approximation to the initial history is used here.
+
+For each sampled row use the Clifford \((I+iP_r)/\sqrt2\),
+which adds \([x,r]r\) to a label \(x\) under conjugation.
+This identity follows by multiplying out and commuting the
+two Paulis. Such a gate is a conjugate of a single-qubit phase
+gate up to scalar phase, with zero rows omitted.
+Let \(T\) be the product in application order. The successive
+pairing bits form a linear map \(\gamma\) with
+\[
+ T P_x T^*=\text{a phase times }P_{x+\sum_i\gamma_i(x)r_i},
+ \qquad E_0=\ker(\gamma|_E)=E\cap\bigcap_i r_i^\perp .
+\]
+In the enlarged word use only the indices \((x,\gamma(x))\)
+in the following normalized sense. Reindex by
+\((x,t)\mapsto(x,t+\gamma(x))\) and rephase each branch to
+give \(P_{r_s}^{t_s}\cdots P_{r_1}^{t_1} T P_x T^*\). Trace out
+\(t\). The common left factor cancels in each diagonal block,
+so the result is the history of \(T P_x T^*\). This is a
+trace-preserving operation even for dependent rows.
+
+Apply the same operation to the comparison history with uniform
+new word. It retains precisely the entries for which
+\(\gamma(x)=\gamma(y)\), with their original phases. In fact the
+old block at new word \(u\) equals the actual diagonal \(u,u\)
+block, since the common row product cancels. For equal codes the
+relative product is \(T P_y^*P_x T^*=P_y^*P_x\), because
+\(x+y\in E_0\). The remaining coset blocks are copies of the
+\(E_0\) history up to diagonal phases and equal probability
+weights, by factoring a common coset representative on the left.
+Their distance from a tracial word is exactly the error for \(E_0\).
+Consequently the expected error for the pulled-back test on \(E\)
+is bounded by the block error above plus the expected error for
+the smaller test on \(E_0\), on the state before this block.
+
+\paragraph{Eliminating the residual space.}
+Whenever \(\dim E\ge 20s\), the rows pair with \(E\) in rank
+\(s\) except with exponentially small probability. For a first
+dependence some nonempty group sum pairs into the span of the
+enlarged previous row functionals. Pairing onto the dual of \(E\)
+is surjective, and that span has dimension at most \(17s\).
+Condition on the outside symbols and sum the bounds
+\(2^{-3s}+P2^{-4q}\) over at most \(P^3 2^q\) choices.
+Use \(\lceil 2w/s\rceil\) independent blocks. The residual space
+only shrinks, so outside the union of these exceptional events it
+has dimension less than \(20s\). The circuit uses all blocks,
+irrespective of the observed ranks.
+
+Use one last list of \(40s\) rows obtained by filling its entire
+binary array from the polynomial construction~\eqref{eq:mask} of
+degree parameter \(v=128s\). Its bias \(\theta_*\) is at most
+\(O(N)2^{-128s}\). Each nonempty row sum has this bias. Treat the
+list as one group with only the residual basis preceding it.
+The history error is at most
+\[
+ 2^{40s}\sqrt{2^{20s+a-2w}+\theta_*}.
+\]
+For a fixed nonzero survivor, all \(40s\) pairings vanish with
+probability at most \(2^{-40s}+\theta_*\) by Fourier inversion.
+Summing over fewer than \(2^{20s}\) survivors gives exponentially
+small failure. The zero space has zero history error.
+
+More explicitly, order the conjugations of the tested labels
+from the first block to the last and use the adjoint of their
+product on states. At each reduction the previously exposed
+rows fix the current space. The unexposed blocks rotate the
+original list independently of the current draw and preserve
+its cover. This justifies iterating the estimate, charging at
+most twice the failure probability in each exceptional case.
+All block counts are bounded at fixed margins. Choose \(s\) so
+that \(256s\) fits half the seed allowance, then increase \(P\)
+until \(\lceil 2w/s\rceil 4s/P\) fits the rest. The grid
+conditions and integrality hold eventually. This proves the
+lemma, including the uniform circuit claim.
+\end{proof}
+
+For a copy application use \(U^\top\) as the forward circuit,
+so that the sampled \(U\) acts on the copy by
+Appendix~\ref{sec:A.6}. Full Pauli coordinates on a quantum
+register and the phase coordinates alone on a classical register
+give partial trace on the unused wires and dephasing on the
+classical ones, up to adjoining tracial wires. In particular
+a diagonal register of \(r\) bits adds exactly \(r\) to the
+tested dimension.
+
 \section{Alignments on a public tree}\label{sec:B}
 
-Here \(z\) denotes the whole tuple of disclosed coins, \(V_z\) the corresponding
-composite local embedding unitary and \(\mathcal{E}_z\) its copy map. Write \(d\)
-for local physical dimension and \(r\) for local active dimension, which can be
-different at the two sites. Let \(\xi\) bound the applicable average copy errors,
-and suppose the ordinary active marginals conditional on the disclosed coins have
-comparisons dominated by \(\Lambda_*\tau_r\) at mean trace error \(\eta\). The
+Let \(z\) be the tuple of disclosed coins. At site \(P\in\{A,B\}\)
+write \(V_{P,z}\) for the composite embedding unitary and
+\(\mathcal E_{P,z}\) for its copy map. The physical dimensions
+\(d_A,d_B\) and the active dimensions \(r_A,r_B\) may differ across
+sites. For example, the active widths in~\eqref{eq:word-trees} include
+\(j_1\) or \(j_0\) at A and \(j_f\) at B.
+Let \(\xi\) bound each average copy error. Conditional on the disclosed
+coins, suppose the ordinary active marginals have comparisons dominated
+by \(\Lambda_*\tau_{r_A}\) and \(\Lambda_*\tau_{r_B}\), respectively,
+each at mean trace error at most \(\eta\). The
 two active inputs can be correlated with each other, the coins and a reference,
 independently of the initial laboratory prior.
 
@@ -2461,8 +4183,8 @@ construction requires only finite port matrices over the original weak closures.
 
 At every complete cut set
 \[
- F_j=(\tau_d\otimes\id)(A_j^*A_j),\qquad
- D_j=(\tau_d\otimes\id)(B_j^*B_j).
+ F_j=(\tau_{d_A}\otimes\id)(A_j^*A_j),\qquad
+ D_j=(\tau_{d_B}\otimes\id)(B_j^*B_j).
 \]
 If \(a_j,c_j\) are the outgoing counts of Alice and Bob, respectively, then
 \begin{equation*}\tag{B1}\label{eq:B1}
@@ -2478,14 +4200,15 @@ occurs.
 \subsection{A local isometry at a cut}\label{sec:B.1}
 
 The active column \(A^1_{jz}\) appends purified tracial pads to the real active
-port, applies \(V_z\), then \(A_j\). The passive column \(A^0_j\) leaves that
+port, applies \(V_{A,z}\), then \(A_j\). The passive column \(A^0_j\) leaves that
 port idle and feeds \(A_j\) a locally purified tracial dummy. Use the
 corresponding definitions at Bob. Superscripts specify the input to the
 interaction, with the outer unitary included in the active case.
 
 Apply \(A_j\) to half of a physical Bell vector and evaluate the other half and
 \(\mathcal A'\), weighting the prior vector first by \(D_j^{1/2}\). Denote this
-functional by \(\phi_j\). It has the domination in~\eqref{eq:sample}, since \(A_j\) is
+functional by \(\phi_j\). It satisfies
+\(\phi_j\le\tau_{d_A}\otimes\nu_j\) as in~\eqref{eq:sample}, since \(A_j\) is
 a contraction commuting with the tested algebra. The side functionals at
 \(H\in\mathcal A'\) are
 \[
@@ -2496,8 +4219,9 @@ There is no interchange of \(H\) and \(D_j\). Equation~\eqref{eq:B1} allows cove
 mass \(H=2^{a_{\max}}\) in~\eqref{eq:sample} for Alice when she sends at most
 \(a_{\max}\) bits, by its bound on the sum of the \(D_j\). For Bob use his own
 sending cap. For an active Bell input the external copy and the commutant have
-functionals \(\mathcal{E}_z(\phi_j)\) and \(\tau_r\otimes R_j\) in the two
-experiments.
+functionals \(\mathcal E_{A,z}(\phi_j)\) and \(\tau_{r_A}\otimes R_j\)
+in the two experiments. Bob's calculation uses \(d_B,r_B,V_{B,z}\)
+and \(\mathcal E_{B,z}\) with weight \(F_j^{1/2}\).
 
 Here is the alignment fact used to compare their vectors. If \(v,w\) induce
 functionals \(\varphi,\omega\) on a von Neumann algebra \(\mathcal N\), there is
@@ -2520,18 +4244,24 @@ actions, and extended by zero gives \(C\in\mathcal N'\) with \(2\Re\langle
 v,Cw\rangle=a\). Adjoin \((I-C^*C)^{1/2}\) as the second entry of \(L\).
 
 The resulting \(L^A_{jz}\) acts on Alice's side alone and leaves the external
-active copy untouched. With \(Z=A^1_{jz}-L^A_{jz}A^0_j\) the summed squared error
-on active Bell inputs is
+active copy untouched. Put \(Z^A_{jz}=A^1_{jz}-L^A_{jz}A^0_j\)
+and \(Z^B_{jz}=B^1_{jz}-L^B_{jz}B^0_j\).
+Writing \(\omega_\psi(H)=\langle\psi,H\psi\rangle\), the two
+summed squared errors on active Bell inputs satisfy
 \begin{equation*}\tag{B2}\label{eq:B2}
- \mathbb E_z\sum_j
-   (\tau_r\otimes\langle\psi,\,\cdot\,\psi\rangle)(Z^*Z D_j)
-                         \le \xi.
+ \begin{aligned}
+ \mathbb E_z\sum_j(\tau_{r_A}\otimes\omega_\psi)
+   \big((Z^A_{jz})^* Z^A_{jz} D_j\big)&\le \xi,\\
+ \mathbb E_z\sum_j(\tau_{r_B}\otimes\omega_\psi)
+   \big((Z^B_{jz})^* Z^B_{jz} F_j\big)&\le \xi .
+ \end{aligned}
 \end{equation*}
-The analogous statement holds for Bob. These isometries can depend on the
+These isometries can depend on the
 protocol, cut and indices. They are independent of the message.
 
-When Bob is passive, the square on Alice's actual input tests only her ordinary
-active marginal. With \(z\) fixed the summed positive test is at most \(4I\),
+With the opposite site passive, the square at \(P\) tests only its
+ordinary active marginal. For fixed \(z\) the summed positive test
+is at most \(4I_{r_P}\),
 since it is the square of the difference between two isometries into the complete
 cut with all other inputs fixed. By the marginal hypothesis and~\eqref{eq:B2}, on
 any purified input we have
@@ -2542,9 +4272,10 @@ any purified input we have
 \end{equation*}
 These Hilbert norms include the direct sum over records and all disclosed indices
 with their probability amplitudes. The tags can be entangled across laboratories.
-An idle opposite port is traced in this square, so only the stated marginal is
-used.
+Tracing the idle port leaves a test on dimension \(r_A\) in the first
+norm and \(r_B\) in the second.
 
+\Needspace{10\baselineskip}
 \subsection{Changing both alignments}\label{sec:B.2}
 
 At a cut compare \(X=A^1B^1\) with \(Y=L^A L^B A^0B^0\), applied to the same
@@ -2557,7 +4288,8 @@ children
 \[
         (L_l^A M_l A_j^0)(N_l L_j^B B_j^0).
 \]
-For the first difference cancel the common Bob isometry and insert \(M_l A_j^1\)
+In the unprojected square of the first difference cancel the common
+Bob isometry and insert \(M_l A_j^1\)
 on Alice's side. The two resulting norms are bounded by the parent's Alice error
 and the stack of children's Alice errors, using completeness for the former and
 restoring \(N_l\) for the latter. For the second difference remove \(L_l^A\) and
@@ -2568,6 +4300,13 @@ different speakers at the same depth. It follows from~\eqref{eq:B3} that
 \[
                  \|X_{\mathrm{end}}-Y_{\mathrm{end}}\|\le4(b+2)e .
 \]
+
+For the selected squares of Section~\ref{sec:suffix}, the real
+continuation acts trivially on the pad copy. When Bob sends,
+cancelling Alice's real receipt thus leaves
+\((L_j^A)^*P_d L_j^A\). Apply~\eqref{eq:word-fresh} before summing
+over \(d\). The resulting unprojected squares admit the full
+isometry cancellations above and the use of~\eqref{eq:B3}.
 
 For a single delayed reply, insert the dummy only at the replying laboratory. Use
 the one-sided calculation above on its instrument, with \(D_j=I\) for every
@@ -2741,12 +4480,19 @@ is the corresponding block from \(Y'\). Two estimates will be used at different
 steps.
 
 \begin{enumerate}
-\item \(Z\) is fresh against Bob. Hold the initial record values fixed without
-imposing them. Perform Alice's operation and expose her one consistency bit to
-unprocessed Bob. The guessing probability for \(X\) is at most \(2^{1-h}\). The
-prefix of \(Y\) is independent, so independent strong extraction applies. Bob can
-generate his remaining input coherently, run his operation and test the fixed
-record. The original prefix is dephased on Bob's side because a copy has been
+\item \(Z\) is fresh against Bob. Fix a numerical record \(w\) from
+Section~\ref{sec:C.3} without conditioning on its occurrence. Run
+Alice's operation and let \(C_A(w)\) be the conjunction of her local
+tests for \(w\). She checks her prefixes, evaluations, equality bit
+and success bit, inserting every purported incoming value from \(w\)
+as a constant. This bit uses no part of the actual \(Y\).
+Disclose \(C_A(w)\) to Bob before he acts. His guessing probability
+for \(X\) increases by at most a factor of two, to at most \(2^{1-h}\).
+The actual seed \(\pi_sY\) is still uniform and independent of \(X\),
+the bit and Bob's prior system. Apply strong extraction now. Bob can
+then generate the rest of his input coherently and run his operation.
+Keep \(C_A(w)=1\) and impose Bob's local filter for \(w\).
+The original prefix is dephased on Bob's side because a copy has been
 sent to Alice. Thus this gives the same restricted marginal as the actual order.
 The filters do not test \(Z\), and division by the record mass costs at most
 \(2^{32p}\). Copying the other prefix and queries away from Bob preserves the
@@ -4244,8 +5990,10 @@ for the list size and \(\rho,c_0\) for its constants. Set
 \]
 where \(L_*\) is a fixed bound. Choose dyadic answer lengths \(b_2\)
 and then \(b_1\) dividing \(m_0\). Write
-\(H_1=H_2=D_0 Lb_1\), \(H_3=H_4=D_0 Lb_2\) and \(H_*=\sum_iH_i\),
-the length called \(H\) in the main proof. Require
+\(H_1=H_2=D_0 Lb_1\) and \(H_3=H_4=D_0 Lb_2\). The exact tag
+length in the circuit is \(H=H_*=\sum_i H_i=2D_0L(b_1+b_2)\).
+In particular, if \(b_2=2^j b_1\) with \(j>0\), then \(1+2^j\)
+is an odd divisor of \(H\). Require
 \[
  \begin{gathered}
  b_i\le\min(\gamma m_0,\rho m_0,r)/16,\qquad
@@ -4569,7 +6317,8 @@ Non-malleable codes from additive combinatorics.
 First presented at STOC 2014.
 
 \bibitem[BBJ]{BBJ}
-Batra, Boddu and Jain.
+Rishabh Batra, Naresh Goud Boddu and Rahul Jain.
+Quantum Secure Non-Malleable Randomness Encoder and Its Applications.
 \emph{IEEE Transactions on Information Theory} \textbf{71}(4), 2698--2725 (2025).
 \doi{10.1109/TIT.2025.3545283}.
 \href{https://arxiv.org/pdf/2308.07340}{arXiv:2308.07340}, Theorems~1--4.
@@ -4618,12 +6367,14 @@ Keyless secrecy against bounded adversaries.
 \href{https://arxiv.org/abs/2609.12251}{arXiv:2609.12251} (2026).
 
 \bibitem[CL]{CL}
-Chattopadhyay and Li.
+Eshan Chattopadhyay and Xin Li.
+Non-Malleable Extractors and Codes for Composition of Tampering, Interleaved Tampering and More.
 \href{https://eccc.weizmann.ac.il/report/2018/070/}{ECCC TR18-070}.
 \href{https://arxiv.org/pdf/1804.05228}{arXiv:1804.05228}, Theorem~4.
 
 \bibitem[CW]{CW}
-Cheng and Wu.
+Kuan Cheng and Ruiyang Wu.
+Matrix Samplers and Quantum-Proof Extractors: Their Correspondence and Almost-Optimal Constructions.
 \href{https://arxiv.org/abs/2610.37122}{arXiv:2610.37122}, Theorem~6.4.
 
 \bibitem[CG]{CG}
@@ -4652,7 +6403,9 @@ In \emph{64th IEEE Symposium on Foundations of Computer Science (FOCS)},
 1271--1281 (2023).
 
 \bibitem[Lin]{Lin}
-Lin. \href{https://arxiv.org/pdf/2304.01940}{arXiv:2304.01940}, Theorem~3.2.
+Junqiao Lin.
+Tracially embeddable strategies: Lifting \(\mathrm{MIP}^*\) tricks to \(\mathrm{MIP}^{\mathrm{co}}\).
+\href{https://arxiv.org/pdf/2304.01940}{arXiv:2304.01940}, Theorem~3.2.
 
 \bibitem[PW]{PW}
 Qian Peng and Peiwei Wu.
@@ -4660,13 +6413,19 @@ Qian Peng and Peiwei Wu.
 Preprint, Zenodo (2026).
 \url{https://doi.org/10.5281/zenodo.25842625}.
 
+\bibitem[PWd]{PWdepth}
+Qian Peng and Peiwei Wu.
+\emph{Bounded-Depth Quantum Non-Malleable Codes against Commuting Operators}.
+Preprint, Zenodo (2026). \doi{10.5281/zenodo.25840111}.
+
 \bibitem[Tak]{Tak}
 Masamichi Takesaki.
 \emph{Theory of Operator Algebras II}. Encyclopaedia of Mathematical Sciences 125.
 Springer, Berlin (2003). \doi{10.1007/978-3-662-10451-4}.
 
 \bibitem[TT]{TT}
-Todorov and Turowska.
+Ivan G. Todorov and Lyudmila Turowska.
+Quantum no-signalling correlations and non-local games.
 \href{https://arxiv.org/pdf/2009.07016}{arXiv:2009.07016},
 Definition~4.2 and Theorem~6.3.
 
@@ -4676,7 +6435,7 @@ Continuously Non-Malleable Codes in Three Split States.
 \href{https://eprint.iacr.org/2026/3687}{IACR Cryptology ePrint Archive, Report 2026/3687} (2026).
 
 \bibitem[WT]{WT}
-Wang and Tan.
+Xukun Wang and Hu Tan.
 Capacity of Statistically Non-Malleable Threshold Secret Sharing.
 \href{https://eprint.iacr.org/2026/3647}{IACR Cryptology ePrint Archive, Report 2026/3647},
 abstract.

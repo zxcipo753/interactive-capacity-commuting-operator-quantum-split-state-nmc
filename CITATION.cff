@@ -1,5 +1,5 @@
 cff-version: "1.2.0"
-message: "Please cite the preprint in preferred-citation when using the paper or its companion verification script."
+message: "Please cite the preprint in preferred-citation for the paper and its companion script. Version 1.1.0 extends the first release, v1.0.0, listed separately under references."
 type: software
 title: "Finite checks for Uniform Polynomial-Time Interactive Capacity for Commuting-Operator Quantum Split-State Non-Malleable Codes"
 authors:
@@ -10,7 +10,7 @@ authors:
   - given-names: "Peiwei"
     family-names: "Wu"
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "v1.0.0"
+version: "1.1.0"
 date-released: "2026-12-31"
 license: MIT
 preferred-citation:
@@ -26,10 +26,33 @@ preferred-citation:
       family-names: "Wu"
       orcid: "https://orcid.org/0009-0008-3096-1669"
   year: 2026
+  version: "1.1.0"
   date-released: "2026-12-31"
   filename: "main.pdf"
   license: CC-BY-4.0
 references:
+  - type: article
+    status: preprint
+    title: "Uniform Polynomial-Time Interactive Capacity for Commuting-Operator Quantum Split-State Non-Malleable Codes"
+    authors:
+      - given-names: "Qian"
+        family-names: "Peng"
+      - given-names: "Peiwei"
+        family-names: "Wu"
+    year: 2026
+    version: "v1.0.0"
+    date-released: "2026-12-31"
+    doi: "10.5281/zenodo.25849014"
+  - type: article
+    status: preprint
+    title: "Bounded-Depth Quantum Non-Malleable Codes against Commuting Operators"
+    authors:
+      - given-names: "Qian"
+        family-names: "Peng"
+      - given-names: "Peiwei"
+        family-names: "Wu"
+    year: 2026
+    doi: "10.5281/zenodo.25840111"
   - type: article
     status: preprint
     title: "Exact Capacities and Pure-Exponential Error for Quantum Split-State Non-Malleable Codes against Commuting Operators"
@@ -40,10 +63,6 @@ references:
         family-names: "Wu"
     year: 2026
     doi: "10.5281/zenodo.25842625"
-    identifiers:
-      - type: doi
-        value: "10.5281/zenodo.25824397"
-        description: "Concept DOI for all versions of the cited Peng and Wu preprint."
 keywords:
   - quantum information
   - non-malleable codes
