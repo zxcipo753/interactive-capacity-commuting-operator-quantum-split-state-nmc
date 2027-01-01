@@ -57,9 +57,8 @@
 \makeatother
 
 \title{Uniform Polynomial-Time Interactive Capacity for Commuting-Operator Quantum Split-State Non-Malleable Codes}
-\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}
-\and Peiwei Wu}
-\date{December 31, 2026}
+\author{Qian Peng\thanks{Corresponding author. Email: qianpeng@student.unimelb.edu.au} \and Peiwei Wu}
+\date{December 31, 2026 (revised January 1, 2027)}
 
 \begin{document}
 \maketitle
@@ -68,23 +67,36 @@
 Two laboratories tamper with balanced quantum shares and return them
 to a joint decoder. For \(N\) stored qubits, allow total communication
 \(2\kappa N+o(N)\), counting one unit per bit and two per qubit.
-We prove that the unrestricted commuting-operator capacity equals
-\(1-2\kappa\) for \(15/46\le\kappa<1/2\).
-For \(0\le\kappa<15/46\) we achieve every positive rate below
-\((1-\kappa)/2+\max\{4\kappa-1,0\}/28\).
-The codes are keyless, run in uniform polynomial time at fixed
-margins and recover exactly. For each strategy a single mixture
-of identity and fixed replacement simulates the decoded channel
-with exponentially small diamond error.
-The construction masks part of the message with a field quotient.
-On histories with comparable communication in both directions,
-one laboratory needs only a prefix of its local word as input.
-A Fourier estimate controls the reference on one side of each
-interference term. The resulting saving allows us to prepare the
-smaller sender's entire return on the remaining histories.
+We distinguish two coding results against unrestricted commuting
+operators and a separate test on an intermediate quantum register.
+
+For \(0\le\kappa<1/2\) the uniform polynomial-time codes achieve every
+positive rate below
+\(\min\{1-2\kappa,(1-\kappa)/2+\max\{4\kappa-1,0\}/28\}\).
+Their rate supremum equals \(1/2\) at zero and \(1-2\kappa\)
+on \([15/46,1/2)\).
+An existential construction using one public Haar unitary per length
+gives \(C_2(\kappa)\ge\min\{1-2\kappa,1/2-2\kappa/5\}\).
+Thus \(C_2(0)=1/2\), \(C_2(1/4)\ge2/5\), and
+\(C_2(\kappa)=1-2\kappa\) on \([5/16,1/2)\).
+The unrestricted capacity remains open for \(0<\kappa<5/16\).
+All the codes are keyless and recover exactly. At fixed strict
+margins a single mixture of identity and fixed replacement per strategy
+simulates the decoded channel with exponentially small diamond error.
+
+At \(\kappa=1/4\) the restricted-program suffix test with terminal
+quantum program dimension \(t=2^{o(N)}\) has supremum
+\(1/2-\kappa/3=5/12\). The ceiling \(R\le1/2-\kappa/3\)
+holds for all staged suffix and physical-erasure Choi-cover tests
+defined here, even with arbitrary commuting work and two-sided
+splitting. On a Bell input, a Haar half-rank projection gives a
+Schmidt-number obstruction of at least \(1/4\) in full trace norm
+when the product of program and free output dimensions is negligible
+relative to the equal input and prior dimensions. The test observes
+intermediate returns. Its \(5/12\) gives no unrestricted capacity bound.
 \end{abstract}
 
-\begin{theorem}[Uniform coding and interactive capacity]\label{thm:main}
+\begin{theorem}[Uniform polynomial-time codes for unrestricted interaction]\label{thm:main}
 Let \(N\) count the qubits of two shares of lengths differing by at most one.
 Suppose the worst-case communication cap \(b=b_c+2b_q\) satisfies
 \(\limsup b/(2N)\le\kappa\), where \(0\le\kappa<1/2\). For every fixed
@@ -112,7 +124,6 @@ In particular \(C_2(0)=1/2\) and \(C_2(\kappa)=1-2\kappa\) on
 \([15/46,1/2)\). The same equalities hold for uniform polynomial-time codes.
 \end{theorem}
 
-\newpage
 \section{Two shares and one decoded channel}\label{sec:1}
 At a budget of \(N/2\) classical bits, one laboratory can measure each
 qubit of its share in a fixed basis and send every outcome. The two laboratories might instead
@@ -130,6 +141,110 @@ with identical marginals. Our criterion~\eqref{eq:2} instead compares the
 joint decoded channel on every extension of the message. The simulator
 maps \(Z\) to \(p_T\iota(Z)+\Omega_T\Tr Z\). It must use the same pair
 \(p_T,\Omega_T\) for every input and reference.
+
+\subsection*{Two coding theorems and a comparison test}
+Theorem~\ref{thm:main} concerns uniform polynomial-time encoders and
+decoders at fixed margins. The construction masks part of the message
+with a field quotient. On histories with comparable communication in both
+directions, one laboratory needs only a prefix of its local word as input.
+A Fourier estimate controls the reference on one side of each interference
+term. The resulting saving allows us to prepare the smaller sender's entire
+return on the remaining histories.
+
+The next theorem removes the computational requirement on the code.
+The communication cap, the class of strategies and the simulation
+criterion stay the same.
+
+\begin{theorem}[Existential coding for unrestricted commuting operators]\label{thm:exist}
+Under the assumptions of Theorem~\ref{thm:main}, every fixed positive
+rate below
+\begin{equation}\label{eq:exist}
+ F_{\mathrm{ex}}(\kappa)=
+ \min\left\{1-2\kappa,\frac12-\frac{2\kappa}{5}\right\},
+ \qquad 0\le\kappa<1/2,
+\end{equation}
+admits keyless codes with exact recovery and the uniform exponential
+error bound~\eqref{eq:2}. The choice of the new public unitary is
+existential. We obtain
+\[
+ F_{\mathrm{ex}}(\kappa)\le C_2(\kappa)\le\min\{1/2,1-2\kappa\},
+ \qquad C_2(1/4)\ge 2/5.
+\]
+In particular \(C_2(0)=1/2\) and \(C_2(\kappa)=1-2\kappa\) on
+\([5/16,1/2)\).
+\end{theorem}
+
+At the quarter budget the new code gains \(2/5-3/8=1/40\).
+We allow the larger sender to leave a quantum suffix in its local
+purification and prepare only part of the other return in advance.
+A joint estimate must then account for the qubits written after that
+preparation. The cost of this estimate depends on which quantum systems
+the terminal operation can use.
+
+\begin{theorem}[Restricted-program tests and their ceiling]\label{thm:carrier}
+Consider the staged suffix and physical-erasure Choi-cover tests of
+Section~\ref{sec:carrier}. Require both tests on the same reversible
+carrier, with the active and retained widths of~\eqref{eq:carrier-copies}
+and the joint observations specified there. When the terminal writing
+the free return has a quantum program of dimension \(t=2^{o(N)}\),
+the test supremum is \(1/2-\kappa/3\) for \(0<\kappa\le1/4\), in
+particular \(5/12\) at \(\kappa=1/4\).
+Every such comparison obeys \(R\le1/2-\kappa/3\), including the
+generalization to arbitrary commuting work and two-sided splitting
+in Section~\ref{sec:carrier-ceiling}. For \(tf=o(d)\), with bare and
+prior dimensions \(d\) and free port dimension \(f\ge2\), a Haar
+half-rank projection separates some unrestricted terminals from the
+program class by at least \(1/4\) in full trace norm on the Bell
+experiment. These are statements about the tests alone. They give
+neither a \(5/12\) coding result nor a new converse for \(C_2(1/4)\).
+\end{theorem}
+
+\begin{table}[!htb]
+\centering
+\caption{The two coding rows use unrestricted commuting-operator
+strategies. The third row tests the carrier before decoding.
+Values in the middle column are suprema of the rates proved here.}
+\label{tab:regimes}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.28\linewidth}
+ >{\raggedright\arraybackslash}p{.36\linewidth}
+ >{\raggedright\arraybackslash}X@{}}
+\toprule
+Regime & Rate and value at \(1/4\) & Where equality is proved\\
+\midrule
+Uniform polynomial-time codes &
+\(\min\{1-2\kappa,\frac{1-\kappa}{2}+
+\frac{[4\kappa-1]_+}{28}\}\)\newline \(3/8\) at \(1/4\) &
+\(1/2\) at zero and \(1-2\kappa\) on \([15/46,1/2)\)\\
+\addlinespace
+Existential codes &
+\(\min\{1-2\kappa,\frac12-\frac{2\kappa}{5}\}\)\newline \(C_2(1/4)\ge2/5\) &
+\(1/2\) at zero and \(1-2\kappa\) on \([5/16,1/2)\)\\
+\addlinespace
+Restricted-program suffix and physical-erasure tests, \(t=2^{o(N)}\) &
+\(1/2-\kappa/3\) for \(0<\kappa\le1/4\)\newline \(5/12\) at \(1/4\) &
+\(R\le1/2-\kappa/3\) even with arbitrary commuting work and
+two-sided splitting. Test only.\\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}
+\footnotesize
+For the third row, a Haar half-rank projection witnesses a
+Schmidt-number separation of at least \(1/4\) in full trace norm
+under the conditions of Proposition~\ref{prop:car-projection}.
+The unrestricted capacity remains open for \(0<\kappa<5/16\).
+\end{minipage}
+\end{table}
+
+In the third row of Table~\ref{tab:regimes}, \(t\) is the dimension
+of the program available when the terminal receives its bare input.
+The earlier classical
+choice of an operation and its discarded environment are unrestricted.
+The witness for the \(1/4\) separation uses a copy of the tracial
+input. That copy is absent from the observation in~\eqref{eq:2}.
 
 \subsection{Model, error and uniformity}\label{sec:1.1}
 
@@ -203,14 +318,15 @@ suprema. The first construction gives
 \paragraph{Scope of this revision.}
 The first release of this paper\footnote{First release v1.0.0,
 December 31, 2026, \doi{10.5281/zenodo.25849014}.
-The present revision is v1.1.0.}
+The concept DOI for all releases is \doi{10.5281/zenodo.25849013}.}
 proved the bound \(F\) by Construction~I and established equality
 with \(U\) at zero and on \([1/3,1/2)\).
-In this revision Construction~II uses the fixed Pauli subspace
+Construction~II, introduced in v1.1.0, uses the fixed Pauli subspace
 estimate of Lemma~\ref{lem:projection} and a measured suffix to prove
 Proposition~\ref{prop:gain}. It improves \(F\) precisely on
 \((1/4,1/3)\), adding \((4\kappa-1)/28\) up to the ceiling \(U\).
-The newly determined interval is \([15/46,1/3)\). The remaining gap is
+It determines the additional interval \([15/46,1/3)\) for uniform
+codes. The gap between the converse and the uniform bound is
 \[
  U-F_+=
  \begin{cases}
@@ -219,12 +335,24 @@ The newly determined interval is \([15/46,1/3)\). The remaining gap is
   0 & 15/46\le\kappa<1/2 .
  \end{cases}
 \]
+Theorem~\ref{thm:exist} extends the unrestricted equality interval
+from \([15/46,1/2)\) to \([5/16,1/2)\). For the existential bound
+in~\eqref{eq:exist} the difference is
+\[
+ U-F_{\mathrm{ex}}=
+ \begin{cases}
+  2\kappa/5 & 0\le\kappa\le1/4,\\
+  1/2-8\kappa/5 & 1/4<\kappa<5/16,\\
+  0 & 5/16\le\kappa<1/2 .
+ \end{cases}
+\]
+Thus unrestricted capacity remains open for \(0<\kappa<5/16\).
 Capacity is a supremum of rates. At each fixed positive distance below the lower
 bound the error is exponentially small.
 
 \begin{table}[ht]
 \centering
-\caption{Bounds for balanced shares. The last lower bound combines the constructions.}
+\caption{Uniform bounds for balanced shares. \(F_+\) combines Constructions~I and~II.}
 \label{tab:rates}
 \renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{}cccccc@{}}
@@ -426,7 +554,10 @@ the prefix selection and the order of the replies.
 Sections~\ref{sec:changed} and~\ref{sec:finish} analyze the two
 header events and the width margins. Section~\ref{sec:10} proves
 the converse for all codes. Section~\ref{sec:11} explains the
-limitation of the first construction. The results of~\cite{PW}
+limitation of the first construction. Section~\ref{sec:quantum}
+proves the existential coding theorem. Section~\ref{sec:carrier}
+studies the separate restricted-program test and its limitations.
+The results of~\cite{PW}
 are cited for attribution and comparison. We give the proofs of
 the estimates used here, including the converse.
 
@@ -3728,7 +3859,7 @@ by~\eqref{eq:fidelity}. The actual decoder, however, must pass the
 joint tests before producing an accepting output. The partial trace
 in Remark~\ref{rem:barrier} need not occur on that branch. It remains
 open whether those tests can be used to determine \(C_2(\kappa)\)
-for \(0<\kappa<15/46\). In the second construction,
+for \(0<\kappa<5/16\), the range left after Theorem~\ref{thm:exist}. In the second construction,
 saving the short tuple alone no longer provides the inverse.
 The sum of the two long words determines the additional Pauli,
 and the binding check also uses the product of their short prefixes.
@@ -3736,8 +3867,2105 @@ Thus the reversible extension used above changes. The calculation
 in Section~\ref{sec:frontier} identifies the separate limitation of
 the prefix comparison.
 
-\paragraph{Scope of the finite checks.}
-The program checks small instances of the copy, alignment, purity,
+\clearpage
+\section{A quantum suffix and a partially prepared return}\label{sec:quantum}
+We prove Theorem~\ref{thm:exist}. For \(0<\kappa<1/3\) we choose one
+public unitary for each length. All strategies, both orientations and
+all input extensions use the same choice. We make no claim of efficient
+selection or implementation of these unitaries. Construction~I suffices
+outside this interval. We use the full diamond norm and the conventions
+of Section~\ref{sec:1.1}, in particular the subnormalized
+\(\Omega_T\) of~\eqref{eq:2}.
+
+At \(\kappa=1/4\) the limiting bare width changes. Each site can hold more than $N/4$
+bare qubits. At the large sender A, a suffix of $s$ actual quantum inputs is left in its
+local Bell purification during alignment. Unfolding it can cost $2^s$ in operator norm.
+On the smaller sender B we prepare only $o=q-r$ of its $q$ return qubits in advance.
+Some pairings are then controlled by a short mask at B. In the remaining square, the A
+return is prepared on both arms. A fourth-moment estimate allows the $r$ free B qubits
+and the $s$ unfolded A qubits together, provided
+\begin{equation}\label{eq:q-cost}
+                     s+r/2<n-k/2.
+\end{equation}
+Here $n$ is the bare width and $q=n+H/2+2t$ includes the split tag of width $H/2$ and
+two purity checks of width $t$. Throughout this section $t$ is a check width. In this
+square we compare each experiment with \emph{its own} value on tracial logical input.
+This avoids needing fresh split randomness in a joint observation with the $r$ wires
+still free.
+
+We use the copy sampler and public tree alignment of
+Appendices~\ref{sec:A} and~\ref{sec:B}, the header key of
+Section~\ref{sec:2.1}, the outer row and local purity tests of
+Section~\ref{sec:4}, and the four-row estimate of
+Section~\ref{sec:2.2}. The order of comparisons follows
+Sections~\ref{sec:prefix} and~\ref{sec:delay}. We specify all
+widths anew. The first step is to select a single rotation that
+works for three different observations of the data.
+
+\subsection{Three estimates for a common public unitary}\label{sec:q-haar}
+
+Set $d=2^n,\ K=2^k,\ D=d^2,\ G=D/K$. Assume $n<k<2n$ with linear gaps. For a unitary $U$ on $D$ let
+\[
+ E_U(X)=U(X\otimes I_G/G)U^*,\qquad
+ T_U(X)=E_U(X)-\tau_D\operatorname{Tr}X,\qquad \tau_j=I_j/j .
+\]
+Take the input and output bases in the indicated tensor order. A bar denotes entrywise
+conjugation. Below $\mathcal P$ denotes an absolute polynomial in $1+N$ that may
+increase from line to line. The estimates hold in expectation of the indicated
+\emph{suprema} for Haar $U$. A finite list of left and right fixed unitary frames can be
+handled by summing these expectations. In a cross term with frames $C,C'$ the centered
+block is $C T_U(X) (C')^*$, including the same frames on the subtracted term.
+
+\subsubsection{Statement of the estimates}\label{sec:q-tests}
+
+\paragraph{(a) Product tests.} In a product pairing with no test on the logical
+reference, let $S_P,F_P$ be the two local columns on the two arms, with any product of
+local contractions between the arms absorbed into the ket. The bound \eqref{eq:q-prep}
+below holds for this pairing too, with the same definitions of inserted and ordinary
+norms. Indeed, take a pure ordinary input by convexity, empty prepared ports and a
+scalar test in (b). The uniformity is for the indicated columns. We will not need a
+uniform estimate for arbitrary scalar matrix lists when $K>d$.
+
+\paragraph{(b) Prepared returns.} Use any two commuting laboratories on a unit prior. A
+bra and a ket may have different initial priors, each of norm at most one. The bra has
+both its returns already present in its prior. Its terminals $S_A,S_B$ take the
+respective bare inputs and local work, leaving those returns alone. The ket columns
+$F_A,F_B$ may write new returns. Their environment types match the bra terminals. A
+contraction $J$ between the two sets of returns and the reference is arbitrary. The
+joint observer may act on all prepared returns on either arm. Every prepared wire
+included in the observation is left untouched by its terminal.
+
+For site $P$ suppose both its columns have operator norm at most $L_P$ and inserted norm
+at most $I_P\le L_P$. The latter norm of $V$ is
+$\|d^{-1}\operatorname{Tr}_{\rm in} V^*V\|^{1/2}$, obtained by supplying half a
+normalized Bell pair. The trace is unnormalized and the input is the $d$-dimensional
+bare system. Put $L=L_A L_B,\ I_*=I_A I_B$.
+
+Test the centered block on a logical purification in the pairing between these arms. For
+cross terms between two orthogonal Schmidt bands use the \emph{smaller} band on the
+prepared bra, or use equal bands. With these conventions the expected supremum of the
+absolute centered pairing, summed over a polynomial number of bands, is at most
+\begin{equation}\label{eq:q-prep}
+              \mathcal P\left(\frac{I_*L}{\sqrt G}
+                                +\frac{L^2}{G}\right) .
+\end{equation}
+We only need $1\le I_P\le L_P\le 2^{2N}$. Cross-frame terms are included for every specified frame pair.
+
+\paragraph{(b') A free quantum output at B.} Suppose the bra prepares A and
+leaves any already prepared B wires alone but the B terminal can also write $r$ new
+qubits. Put $f=2^r$. With the smaller band on the bra the bound becomes
+\begin{equation}\label{eq:q-free}
+   \mathcal P\left[I_A L_A L_B^2
+           \left(\sqrt{f/G}+f/G\right)+L^2/G\right].
+\end{equation}
+We apply this to a square in which both arms prepare A and all but $r$ wires of B, so we
+can take adjoints to orient each band pair. The ket may use all its outputs freely. The
+proof in Section~\ref{sec:q-free} uses a second spectral split, separate from the one
+used for acceptance.
+
+\paragraph{(c) Compression of one site.} Let $\mathcal
+A_U=\operatorname{Tr}_B\operatorname{Ad}_C E_U$ for either orientation. For any channel
+$\mathcal B$ on that site whose normalized Choi state satisfies
+\[
+            J(\mathcal B)\le h_0^2\,\tau_d\otimes\sigma,\qquad
+                         \operatorname{Tr}\sigma=1 ,
+\]
+the expected supremum over these channels of
+$\|\mathcal B(\mathcal A_U-\tau_d\operatorname{Tr})\|_\diamond$
+is at most
+\begin{equation}\label{eq:q-cover}
+            \mathcal P\left(\sqrt{h_0/G}+h_0/G+1/G\right).
+\end{equation}
+We use $1\le h_0<G$. With just the ordinary one-site marginal and no channel, the
+expected supremum over input states of its distance from trace is at most $\mathcal
+P/\sqrt G$. These bounds allow the downstream map to be chosen knowing $U$.
+
+\subsubsection{Gaussian reduction and uniformity}\label{sec:q-gauss}
+
+The following reduction permits the comparison columns to depend on the code. For a
+square complex Gaussian $Z$ of size $D$ with entry variance $1/D$, write $Z=U H$ in
+polar form. The factors are independent and $U$ is Haar. The equivariant map
+$A\mapsto\mathbb E H A H$ acts on traceless matrices by
+\[
+              \lambda=\frac{\mathbb E(\operatorname{Tr}H)^2-1}{D^2-1}.
+\]
+Indeed diagonal phases, permutations and two-coordinate rotations give scalar action
+there, and the superoperator trace gives the formula. The scalar is bounded below by an
+absolute positive constant for large $D$, using $\|Z\|\le10$ and $\|Z\|_2^2\ge D/2$ with
+probability tending to one. Here $\|\cdot\|_2$ is Frobenius norm. Standard complex
+Gaussian entries have real and imaginary variances $1/2$ before scaling. The first event
+follows by sphere nets and a scalar Gaussian tail, the second by the variance of the sum
+of entry squares.
+
+Apply Jensen to each supremum of absolute linear tests, on the traceless input
+$(X-\operatorname{Tr}(X)I_K/K)\otimes I_G/G$. The corresponding Gaussian arrays have
+mean zero. Subtract an independent copy by Jensen and rotate the two Gaussians by
+normalized sum and difference. By the triangle inequality it suffices to estimate, up to
+an absolute factor, the uncentered decoupled blocks
+\begin{equation}\label{eq:q-decouple}
+                   Z(X\otimes I_G/G)(Z')^*
+\end{equation}
+and the correction for $\operatorname{Tr} X$. Fixed output frames on the two sides leave
+the two independent Gaussian laws unchanged. The correction on a state is the average of
+the single diagonal slices with the reference marginal, so the single-vector bound
+suffices. For a rectangular band with amplitudes $1/\sqrt{pQ}$ the correction multiplies
+the diagonal average by the overlap matrix of the lists divided by $\sqrt{pQ}$. Its
+trace norm is at most one by the rank and operator norm bounds. Decomposing it into
+rank-one terms again suffices. These observations apply also to (b) by compressing $J$
+between the corresponding two unit reference vectors.
+
+Take a pure logical input, splitting Schmidt weights into dyadic bands down to
+$2^{-32N}$. The omitted vector has norm at most $\sqrt{K2^{-32N}}$, negligible even with
+the stated column norms. One can truncate before the Gaussian comparison on the unitary
+side. Each pair of list sizes $p,q'$ has amplitudes bounded by $\sqrt{2/p},\sqrt{2/q'}$,
+so the two diagonal contractions can be put on the reference test at cost two. For the
+remaining estimates in this subsection write $p\le Q$ for the two sizes. The normalized
+rectangular block has coefficients $1/\sqrt{pQ}$. For (a) and the ordinary marginal take
+$p=Q=1$. Taking suprema on states with reference suffices by Hermitian dilation and
+positive and negative parts. Schmidt decomposition needs no reference dimension above
+$K$ for the pure-state tests.
+
+We explain how fixed-list estimates for \eqref{eq:q-decouple} pass to all lists. An
+operator-norm $1/8$-net of isometries from dimension $p$ into $K$ has size at most
+$\exp(C_0 Kp)$ by volume comparison in that matrix norm. Use separate nets for $p,Q$.
+Approximation costs only a constant factor by separate linearity, since rectangular
+contractions are convex combinations of isometries by singular value decomposition. For
+(a) use the same Lipschitz estimates as for (b).
+
+For (b) and (c) truncate each Gaussian to the operator-norm ball of radius 10 by
+Frobenius metric projection, a 1-Lipschitz operation. The discarded tail in the expected
+supremum is negligible by Cauchy--Schwarz, the sphere-net exponential tail and the
+product of the two full matrix norms. For fixed lists the supremum of the tests is
+Lipschitz in the \emph{standard} Gaussian entries of the two arms separately with
+constants at most
+\[
+        C_1 B/\sqrt{D G p},\quad C_1 B/\sqrt{D G Q},
+               \qquad B=L^2\ \text{in (b)},\quad B=1\ \text{in (c)}.
+\]
+In fact insert the normalized purification of the gauge and the list with flat
+coefficients. Changing its matrix changes that vector by at most the Frobenius change
+divided by $\sqrt{Gp}$ or $\sqrt{GQ}$, before the Gaussian scaling. The other vector has
+norm at most 10. The downstream contraction or trace-norm channel gives the displayed
+constants. The same argument applies to ordinary marginal distance. The suprema are
+measurable, for example as suprema of bounded finite-dimensional linear tests with
+coefficient sets replaced by their closures.
+
+For a fixed first-list point, condition on the first Gaussian and take the maximum over
+second-list points. Gaussian Lipschitz concentration and integration of the union tail
+add at most $C_2B\sqrt{K/(DG)}=C_2B/G$ to the conditional mean for one second list. That
+conditional mean is the same for all second lists by right unitary invariance, including
+after truncation. The maximum over second lists is still Lipschitz in the first Gaussian
+with the first constant. Now take the maximum over first lists in exactly this bound.
+This order avoids a factor $\sqrt{Q/p}$. For clarity, the Gaussian concentration bound
+used here follows by comparing a Lipschitz function $f$ of a standard Gaussian with its
+value at an independent copy. Jensen bounds the centered exponential moment by that of
+the difference. Integrate the directional derivative along the quarter circle joining
+the two Gaussians, then apply Jensen to normalized angular measure. The velocity at each
+angle is another standard Gaussian independent of the position. Thus at parameter $v$
+the moment is at most $\exp(\pi^2 v^2\operatorname{Lip}(f)^2/8)$. Optimize over $v$ and
+approximate nonsmooth functions by convolution. The resulting upper tail at distance $t$
+is at most $\exp(-c t^2/\operatorname{Lip}(f)^2)$ for an absolute $c>0$, also for
+complex Gaussian entries. At most $O(N^2)$ dyadic list sizes suffice by padding lists
+with zero weights to the next power of two, or by summing tail bounds over sizes with an
+additional polynomial factor.
+
+We use the following elementary Gaussian matrix estimate. For an array which is a series
+in one family of independent standard Gaussians with matrix coefficients $D_j$, the
+expected operator norm is at most a constant times $\sqrt{1+\log(\text{sum of
+dimensions})}$ times the larger of the row and column norms of the coefficients. To see
+this use self-adjoint dilation and real and imaginary parts. For $X=\sum g_j A_j$
+self-adjoint, Gaussian integration by parts in $\mathbb E\operatorname{Tr}X^{2h}$ gives
+$2h-1$ terms of the form $\sum_j\mathbb E\operatorname{Tr} A_j X^l A_j X^{2h-2-l}$.
+Diagonalize $X$ and use the weighted arithmetic-geometric mean on the absolute
+eigenvalue powers to bound each by $\|\sum A_j^2\|\mathbb E\operatorname{Tr}|X|^{2h-2}$.
+Iterate and take $h$ of order the log dimension. For a product of a fixed number of
+independent Gaussian families, linear separately in each, condition and apply this bound
+successively. Each step appends that family's coefficient index to the rows or to the
+columns. Thus a polynomial in $1+N$ times the largest resulting deterministic matrix
+norm suffices at dimensions $2^{O(N)}$. Taking a sum over the bounded number of choices
+in place of a maximum changes only a constant.
+
+\subsubsection{The fourth moment for a joint test}\label{sec:q-fourth}
+
+Use \eqref{eq:q-decouple} at fixed lists with $p$ on the bra, $Q$ on the ket. Denote the
+two input matrix indices at A by $a=(a_1,a_2)$, and analogously $b=(b_1,b_2)$ at B. The
+entries of $A=S_A^* F_A$ are $A_a$, with the unused ket return as a free output. Define
+$B_b$ in the same way. The products leave any previously prepared ket wires alone. The
+rectangular composition forces no extra sum over the free output. Moving the two
+terminal adjoints across the observation, the pairing takes the form
+\begin{equation}\label{eq:q-pairing}
+ \begin{gathered}
+ \frac{1}{\sqrt{pQ}}\sum_{i,j}
+ \left\langle J_{ji}^*\psi_b,\,
+      \sum_{a,b} M_{ij}(a,b) A_a B_b\psi_k \right\rangle ,\\
+ M_{ij}=\frac1{d^2G}\sum_{\ell=1}^G X_{\ell i}\otimes\overline{Y_{\ell j}}.
+ \end{gathered}
+\end{equation}
+Here $i$ indexes the bra and $j$ the ket. The map $J^*$ is directed from bra to ket and
+$J_{ji}^*$ denotes its block in that direction. Conjugations or a transpose of both
+input pairs amount to exchanging the two Gaussian families or consistently permuting
+indices. In particular $a_1$ can always be taken as the restored bra index. $X_{\ell
+i},Y_{\ell j}$ are independent standard $d$ by $d$ matrices. To get
+\eqref{eq:q-pairing}, keep the new ket output beside the final environment, apply
+$S_A^*,S_B^*$ to the environment alone, and apply $J^*$ to the prepared bra ports on the
+other vector. This works for commuting entries, with spectators for unequal output
+spaces. It does not move an observer through a wire written by a terminal.
+
+The squared lengths of the first list sum to at most $p$. By Cauchy--Schwarz it suffices
+to bound $1/Q$ times the summed squared lengths of the second list. Expanding that
+square and commuting the opposite entries gives the scalar matrix
+\[
+ N_{ac,be}=\sum_{i,j}\overline{M_{ij}(a,b)}M_{ij}(c,e)
+\]
+between the vector lists $A_c^* A_a\psi_k$ and $B_b^* B_e\psi_k$ (or the conjugate
+convention). For either site write $V=S^*F$. Then
+\begin{equation}\label{eq:q-list}
+ \sum_v V_v^*V_v,\ \sum_v V_vV_v^*\ \le d I_P^2 L_P^2\,\mathbf1,\qquad
+ \sum_{v,w}\|V_v^* V_w\psi_k\|^2\le d^2 I_P^4 L_P^4.
+\end{equation}
+For the first inequalities take input partial traces of $F^*SS^*F$ and $S^*FF^*S$, using
+the ordinary norm of the middle column. The free return is an identity in the
+corresponding partial trace. The last estimate follows by summing the two indices
+successively. This is the saving of one inserted norm per site in \eqref{eq:q-prep}.
+
+In coordinates ordered by the two matrix legs, $d^4G^2 N$ is the sum over $\ell,h$ of
+\[
+ \left(\sum_i\overline{X_{\ell i}}\otimes X_{h i}\right)
+   \otimes
+ \left(\sum_j Y_{\ell j}\otimes\overline{Y_{h j}}\right).
+\]
+The means of these two factors are $\delta_{\ell h}p\,|u\rangle\langle u|$ and
+$\delta_{\ell h}Q\,|u\rangle\langle u|$, respectively, where
+$u=\sum_\alpha|\alpha,\alpha\rangle$ and $\|u\|=\sqrt d$. Split each into its mean and
+centered part.
+
+\begin{itemize}
+\item With both factors centered the expected norm before normalization is at most
+$\mathcal P d^2 G\sqrt{pQ}$. Indeed decouple the centered quadratic arrays separately by
+subtraction and Gaussian rotation as in Section~\ref{sec:q-gauss}. For each of the
+resulting four-family products use the iterated matrix estimate there. Explicitly each
+matrix entry contributes an elementary matrix at a distinct tensor position. Its two
+index labels, appended to the same side in the deterministic flattening, give norm
+$\sqrt d$ (the row or column of all matrix units). The extra Gaussian indices are
+matched in pairs. The $i$ edge, if on the same side at both ends, supplies the vector
+with coordinates $\delta_{ii'}$ of length $\sqrt p$, and if on opposite sides supplies
+identity. The $j,\ell,h$ edges give at most $\sqrt Q,\sqrt G,\sqrt G$. The full
+coefficient array is the tensor product of these elementary arrays up to row and column
+permutations. This proves the asserted norm bound, including when some indices coincide
+numerically.
+\item Treat the remaining three terms in the form ``first mean times full second, full
+first times second mean, minus both means.'' Here use the original positive quadratic
+form in \eqref{eq:q-pairing}, before separating the two vector lists. For instance
+average the $Y$ variables. Their covariance forces the two $\ell$ labels to coincide,
+equates the two $Y$ entry indices and contributes $Q$. For each fixed such entry
+$(a_2,b_2)$ the other vector list is $v_{a_1 b_1}=A_{a_1 a_2} B_{b_1 b_2}\psi_k$. The
+resulting contribution, before division by $Q$ but with the normalization of $M$, is
+\[
+ \frac{Q}{d^4 G^2}\sum_{a_2,b_2}\sum_{\ell,i}
+       \left\|\sum_{a_1,b_1} X_{\ell i}(a_1,b_1) v_{a_1 b_1}\right\|^2 .
+\]
+The $pG$ by $d^2$ Gaussian matrix here has expected squared operator norm $O(d^2)$ by
+sphere nets since $pG\le d^2$. This norm bound applies tensored with identity, even to
+vector lists chosen after seeing \emph{both} Gaussians. The squared lengths summed over
+all four indices are at most $d^2 I_*^2 L^2$ by \eqref{eq:q-list} and commutation. This
+gives $O(Q I_*^2 L^2/G^2)$ in expectation of the supremum. The first mean instead gives
+the same bound with $p$ in front. The double mean is a positive form subtracted in the
+expansion and may be dropped. The averages here are coefficient identities, without
+averaging any laboratory choices.
+\end{itemize}
+
+Combining with the double-centered bound and \eqref{eq:q-list}, then dividing by $Q$,
+gives an expected squared upper bound at most
+\[
+ \mathcal P I_*^2 L^2\left(\frac{\sqrt{p/Q}}{G}+\frac1{G^2}\right).
+\]
+Taking square roots and applying Section~\ref{sec:q-gauss} gives \eqref{eq:q-prep}. All
+bounds were simultaneous over the laboratory choices at the fixed lists. In particular
+\eqref{eq:q-pairing} only charges $p$, even if the prepared prior is entangled with the
+laboratories. This is the reason to select the smaller band first.
+
+\subsubsection{Halving the cost of the free quantum output}\label{sec:q-free}
+
+We now prove \eqref{eq:q-free}. Work first with the uncentered decoupled Gaussian array
+at fixed lists, estimating the original pairing by splitting only the B bra. The A side
+is already prepared. The B ket stays intact. This order will allow the Gaussian net
+estimate to use the ordinary norms of the original columns. Normalize $S_B,F_B$ to
+contractions by dividing by $L_B$, restoring $L_B^2$ in the pairing at the end. Write
+$S=S_B,\ F=F_B$ for the normalized columns and $f=2^r$. Any old prepared ports remain
+untouched.
+
+Write $S_i$ for the sections of $S$ at the $f$ new output values. On the normalized
+inserted column $W$, with sections $W_i$ including the input copy, put
+\[
+ M_B=\sum_i W_i W_i^*,\qquad
+ P=\mathbf1_{(1/f,\infty)}(M_B),\qquad P_l=1-P .
+\]
+The identity
+\begin{equation}\label{eq:q-insert}
+              d\,\operatorname{Tr}_{\rm copy} M_B
+                     =\sum_i S_i S_i^*\le f I
+\end{equation}
+is just the insertion formula. In the high part prepare $PW$ with its finite output
+untouched, and use the terminal $T$ obtained by unfolding $P$ on the copy. The inserted
+terminal is the projection itself. Since $P\le f M_B$, its squared ordinary norm is
+$d\|\operatorname{Tr}_{\rm copy}P\|\le f^2$. This is the same idempotence identity as
+the split in Section~\ref{sec:q-split}. There is no requirement of a new small exponent
+for this second split.
+
+For a B list $D_b$ write $u_B=\|\sum_b D_b^*D_b\|$ and $v_B=\|\sum_b D_b D_b^*\|$. In
+the high pairing use the entries of $T^*F$ as in \eqref{eq:q-pairing}. We have
+\[
+               u_B\le d f^2,\qquad v_B\le d .
+\]
+The first uses the norm of $T$, the second its inserted bound and the ordinary
+contraction of $F$. In particular the Euclidean length of the B list \emph{after} the
+square is at most $\sqrt{u_B v_B}\le df$ by the last step of \eqref{eq:q-list}. The
+first list in \eqref{eq:q-pairing} still has squared length at most $p$ since the
+additional preparation contracts.
+
+In the low pairing unfold $P_l W$ into sections $T_i$ at the free output. Expand the B
+bra in the basis $i$, but keep $i$ as a common vector-list index in Cauchy--Schwarz,
+along with the two reference indices. The first list now has squared length at most $pf$
+by applying the contraction $J^*$ for each input basis ket $|i\rangle$ and each bra
+reference ket. The second list in \eqref{eq:q-pairing} uses, in place of $B_b$, the
+\emph{stack}
+\[
+        D_{uv}=\big( (T_i)_u^* F_v\big)_{i=1}^f ,
+\]
+where $u,v$ are the restored and incoming bare indices and the ket output is free. Thus
+$D_b^*D_e$ already sums the common $i$. We will use both bounds
+\begin{equation}\label{eq:q-low}
+                    u_B\le df,\qquad v_B\le d/f.
+\end{equation}
+Indeed $\sum_i T_i T_i^*=d\operatorname{Tr}_{\rm copy}(P_l M_B P_l)\le f I$ by
+\eqref{eq:q-insert} and spectral order. This bounds the first sum by $f\sum_v F_v^*
+F_v\le df I$. For the second sum let $Z_u$ be the horizontal row $[(T_i)_u]_i$. Then, up
+to placement of the free output,
+\[
+ \begin{aligned}
+ \sum_{u,v}D_{uv}D_{uv}^*
+    &\le \sum_u Z_u^* Z_u\otimes I_{\rm free},\\
+ \left\|\sum_u Z_u^* Z_u\right\|
+  &=d\left\|\big[W_i^*P_l W_j\big]_{ij}\right\|
+   =d\|P_l M_B P_l\| .
+ \end{aligned}
+\]
+The first inequality uses $\sum_v F_v F_v^*=FF^*\le I$ since $v$ indexes the input
+columns. The last equality follows by taking the horizontal row of the inserted $P_l
+W_i$. This proves \eqref{eq:q-low} with no dimension factor for the free ket return.
+
+In both calculations the second-list argument in Section~\ref{sec:q-fourth} applies
+verbatim with $D_b$ in place of $B_b$. To see the precise dependence, put $a_*=I_A L_A$.
+The double-centered term after Cauchy--Schwarz is bounded in expectation by
+\[
+ \mathcal P\, w\, a_*^2\,\frac{\sqrt{u_B v_B}}{dG}\sqrt{p/Q},
+\]
+and the two mean contributions together by $\mathcal P\, w\,a_*^2 u_B/(dG^2)$. Here
+$w=1$ or $f$ is the multiplier in the first list's squared length. For the mean terms
+use $\sum_{a,b}\|A_a D_b\psi_k\|^2\le d a_*^2 u_B$. In either case $w\sqrt{u_B v_B}\le
+df$ and $w u_B\le df^2$. Thus both square roots are covered by $\mathcal P
+a_*(\sqrt{f/G}+f/G)$. Restore $L_B^2$. The Lipschitz argument in
+Section~\ref{sec:q-gauss} takes the supremum of the \emph{unsplit} pairing, for which it
+adds only $\mathcal P L^2/G$. This proves \eqref{eq:q-free}. The cutoff here has been
+used only for a norm inequality on one arm. It does not change the prepared prior in the
+code comparison.
+
+\subsubsection{Compression after erasing one site}\label{sec:q-compression}
+
+For fixed lists the matrix of the partial trace of \eqref{eq:q-decouple}, with rows
+$(a,a')$ and columns $(i,j)$, is
+\[
+ M=\frac1{d^2G}\sum_{\ell\le dG} X_\ell\otimes\overline{Y_\ell},
+\]
+with independent standard matrices of sizes $d$ by $p$ and $d$ by $Q$. The two-family
+estimate of Section~\ref{sec:q-gauss} gives
+\[
+ \mathbb E\|M\|\le\mathcal P
+    \frac{\sqrt{\max(d,p)\max(d,Q)}}{d^{3/2}\sqrt G}.
+\]
+Before the downstream channel, the trace norm on the flat input is at most
+$\sqrt{dp}\|M\|$, by bounding the Frobenius norm of all $pQ$ blocks and then the smaller
+dimension. This proves the ordinary estimate at $p=Q=1$.
+
+There is also the bound $h_0\sqrt{d/Q}\|M\|$. In fact write $B_{aa'}=\mathcal
+B(|a\rangle\langle a'|)$ and form the positive block matrix $B=d J(\mathcal B)$, up to
+the ordering of its factors. The cover gives
+\[
+ \sum_{aa'}\|\sigma^{-1/2}B_{aa'}\|_2^2
+   =\operatorname{Tr} B(I\otimes\sigma^{-1}) B\le d h_0^2
+\]
+on the support, by $B\le h_0^2 I\otimes\sigma$ and $\operatorname{Tr} B=d$. Either order
+of the weight works. Apply $M$ on these entry vectors, divide by $\sqrt{pQ}$ and use
+Schatten Cauchy--Schwarz with the $\sigma^{1/2}$ factor repeated $p$ times on the
+smaller reference side. This proves the second bound.
+
+For $Q\le d$ the two bounds after expectation are at most $\mathcal P\sqrt{Q/G}$ and
+$\mathcal P h_0/\sqrt{QG}$, respectively, since
+\[
+ \sqrt{d/Q}\,h_0\,\frac{d}{d^{3/2}\sqrt G}
+                         =\frac{h_0}{\sqrt{QG}} .
+\]
+Their geometric mean is $\mathcal P\sqrt{h_0/G}$. For $Q>d$ the second is at most
+$\mathcal P h_0\sqrt K/(d\sqrt G)=\mathcal P h_0/G$. Use Section~\ref{sec:q-gauss} to
+conclude. In particular this derivation does not need $K\le d$ or $K\le dG$.
+
+\subsection{Code and the physical comparison}\label{sec:q-physical}
+
+Take an even storage length, or discard the last idle wire of an odd length. Use
+independent primary words $X,Y$ of length $h$ with the key $K_h$ of
+Section~\ref{sec:2.1}. Use independent short words $U_A,U_B$ of length $a$ as in
+Section~\ref{sec:4}, with
+\begin{equation}\label{eq:q-tuple}
+ \omega=\operatorname{pref}_{\ell}(U_A U_B)
+       =(\rho_A,\rho_B,\lambda_0,\pi_A,\pi_B,u_1,u_2),
+                         \qquad \ell<a/8 .
+\end{equation}
+The product is in the binary field of degree $a$. Here $\rho_P$ are sampler seeds,
+$\lambda_0$ has $H$ bits, the two post-mask seeds have $2v$ bits each and $u_1,u_2$ are
+fields of $2t$ bits. Write $\omega_-$ for the fields before $u_1,u_2$. Primary fields
+are two independent outer data sampler seeds $\beta_P$, the tag offset $\lambda_K$, the
+two local sets of seven $t$-bit purity fields, and three $2t$-bit fields
+$\alpha,v_0,w_0$. As in Section~\ref{sec:4} replace zero by one for $\alpha$ in the
+following computation only. Use the two effective purity labels
+\begin{equation}\label{eq:q-offsets}
+ L_1^{\rm eff}=L_1+\alpha u_1+\alpha^2 u_2+v_0 P_{\omega_-}(w_0),
+ \qquad L_2^{\rm eff}=L_2+u_2 .
+\end{equation}
+The polynomial has the fixed padded $2t$-bit chunks as coefficients. These site numbers
+stay physical under all changes of orientation. The extra offset makes the two effective
+labels \emph{jointly uniform} under fresh $(u_1,u_2)$ at every fixed primary key. This
+matters in a comparison before the primary replies.
+
+Use $E_U$ on $2n$ bare wires with the fixed public unitary of Section~\ref{sec:q-haar}.
+Apply the four rows of Section~\ref{sec:2.2} with label $\lambda_K+\lambda_0$ and split
+the tags, apply the local purity maps of Section~\ref{sec:4.1} with
+\eqref{eq:q-offsets}, then the short Pauli post-masks of Section~\ref{sec:4.2}. Thus
+$q=n+H/2+2t$. The mask bias even with a linear sign on its seed is at most
+$\theta=\lceil 2q/v\rceil2^{-v}$. Use the following local embeddings in encoder order.
+
+\begin{enumerate}
+\item Pad the $q$ wires with trace to $e$ wires, then apply $W_{\rho_P}$.
+\item Prepend the site's $a$-bit computational input, apply $V_{\beta_P}$ on $w_d=a+e$
+wires, and use the exact outer index circuit of Section~\ref{sec:4.3} with its headers,
+tags and fillers. The main width is $w=\lfloor N/2\rfloor-2u$ and $2u+h+w_d<w$.
+\end{enumerate}
+
+Take the copy versions of both Clifford samplers from Appendix~\ref{sec:A}, using the
+transposes in the forward circuit. Invert in reverse order, reading the primary replies,
+then the short replies at their primary key, then using their own tuple for all later
+inverses. Check local purity and the four rows, undo $U$ and discard the gauge. Reject
+on failure. This recovers exactly on every tape. The code stores no extra word. The
+choice of $s,r$ in \eqref{eq:q-cost} is entirely in the proof.
+
+As in Section~\ref{sec:5} replace the exact outer row and the accepting adjoint by the
+uncorrected rows with their whole-row error $O(2^{(|z|-u)/2})$ up to a bounded list
+constant. Here $z$ denotes the outer index, $|z|\le u/16$. Use the following accepting
+maps on primary change, with all physical interactions and returned controls in place.
+$Y_{AB}$ uses the actual encoded inputs. In $Y_A,Y_B,Y_0$ use a fresh uniform
+tuple independent of the still uniform computational inputs, and depolarize
+the post-masked quantum inputs outside the indicated subset. All four maps
+are fixed linear maps. Let
+\[
+      \partial Y(X)=Y(X)-Y(\tau_K)\operatorname{Tr}X .
+\]
+
+\begin{lemma}[Physical erasure]\label{lem:q-erasure}
+Suppose $n<e,\ n<k<2n,\ 2k<n+e$ with linear margins. With the
+common unitary selected below and the small widths chosen as in
+Section~\ref{sec:q-widths}, both $\|\partial Y_A\|_\diamond$ and
+$\|\partial Y_B\|_\diamond$ are exponentially small, and $\partial Y_0=0$.
+\end{lemma}
+
+\begin{proof}
+Fix the headers and the outer index in the physical protocol. The short inputs and the
+opposite block are tracial. The entire downstream accepting channel on the surviving $e$
+wires, including the interaction, is independent of $\rho_P$. Complete it by a failure
+flag after a bounded rescaling, so its Choi cover exponent is $2(k+1)$ by output
+pinching. Average the offsets in \eqref{eq:q-offsets} and $\lambda_0$. By the
+orthogonally tagged frame expansion of Section~\ref{sec:2.2} the surviving data in each
+frame are $\mathcal A_U$, tensor a fixed tag-half state and tracial local checks, then
+fixed unitaries and tracial padding. This frame reduction is only for the independent
+tuple.
+
+Choose a prefix $p_0$ with $k-n<p_0<\min(n,e-k-1)$ and linear margins. On the copy the
+$W$ sampler gives an exponentially accurate tracial $p_0$-prefix independent of the
+output, in mean. Lift to the whole $q$-copy as in Section~\ref{sec:2.1} by aligning that
+prefix. The changed Choi state is dominated by $2^{2(q-p_0)}\tau_{2^q}\otimes\sigma$ for
+the original output marginal $\sigma$, at mean trace cost at most twice the square root
+of the prefix error. Pull back the fixed ancillas on the copy, with factor at most
+$2^{H/2}$ in error for the tag state. This sends the tracial cover to trace and yields
+an approximation to the true normalized Choi state on the $d$-input. It need not be
+trace preserving.
+
+We repair the copy marginal as follows. If the approximate copy marginal is $M$,
+multiply the copy on both sides by $f(dM)$ where $f(x)=\min(1,x^{-1/2})$, $f(0)=1$. This
+preserves the cover, and loses mass $\operatorname{Tr}(M-\tau_d)_+$, at trace cost at
+most twice the square root of this loss times the square root of the original mass, by
+purification. Fill the deficit with the positive missing marginal tensored with
+$\sigma$. The resulting channel has cover $h_0^2=2^{2(q-p_0)}+1$. Mean errors remain
+exponentially small by Cauchy--Schwarz. In particular $h_0/G$ is exponentially small
+since $q-p_0<2n-k$ with margin. Apply \eqref{eq:q-cover} to the repaired channels. To
+undo the Choi change on a general input extension, first cut the ordinary surviving
+marginal at $2\tau_d$. The removed mass is at most twice its distance from trace,
+uniformly exponentially small by Section~\ref{sec:q-haar}. A purification of the cut
+input is a reference filter on a normalized Bell vector with squared norm at most two,
+by the Gram matrix $d\rho^{\mathsf T}$. This transfers the Choi error. Undo the cut by
+contractivity of the two channels. This proves the lemma after averaging and removing
+the flag. The comparison is on the physical experiment before disclosing any expansion
+seed.
+\end{proof}
+
+\subsection{Norms for the actual quantum suffix}\label{sec:q-unfold}
+
+Call the larger sender A at an assigned leaf. Use a complete stopped tree with
+directional caps $b_A,b_B$ as in Section~\ref{sec:stopped}. At fixed margins we use a
+bounded number of such trees. The smaller sender B always has room for its full input. A
+may have to leave $s>0$ of its checked input qubits in the padding in the comparison on
+that tree. Fix any such $s$ positions after the post-mask. They need not be tracial on
+the true source.
+
+If $L$ is a local contraction producing the unused copy of these $s$ wires as part of
+its output, define $\widehat L$ by moving that output to the input in the computational
+basis and multiplying by $2^{s/2}$. Thus inserting the normalized Bell half on those
+inputs in $\widehat L$ gives back $L$. Each component has norm at most one and hence
+\begin{equation}\label{eq:q-unfold}
+ \|\widehat L\|\le 2^s,\qquad
+ 2^{-s}\operatorname{Tr}_{s}\widehat L^*\widehat L=L^*L\le I .
+\end{equation}
+The copy in \eqref{eq:q-unfold} is the purification at the \emph{input} of the embedding
+in encoder order. In the true experiment the purification is untouched by all later
+physical operations. This gives the true quantum circuit upon unfolding, for arbitrary
+entanglement with the remaining inputs. An alignment producing this output has no
+obligation to preserve the copy. We use \eqref{eq:q-unfold} on its actual column. In
+particular we will never multiply a small Bell alignment error by $2^{2s}$.
+
+We record the two ways of transferring squares that are needed in the proof. In these
+estimates $S_P,F_P$ can be different local columns on the two arms of a product pairing.
+At fixed numerical short input let their inserted bounds on the \emph{whole} $q$-port be
+at most $C$ and ordinary bounds at most $C2^s$ on A, $C$ on B. The inserted bound is
+automatic from \eqref{eq:q-unfold} for a contraction, including after inserting a fixed
+computational input on the active part. Later $C$ may include a spectral cutoff. Prior
+norms factor out. Let $\mathfrak g=2n-k=\log G$.
+
+\paragraph{Transfer to tracial bare data.} For any product test of contractions, with
+all fields fixed, replace the bare logical preparation by $\tau_D$. The price is bounded
+by
+\begin{equation}\label{eq:q-transfer}
+ \mathcal P\,2^{O(H+t)} C^4
+            \left(2^{s-\mathfrak g/2}+2^{2s-\mathfrak g}\right)
+\end{equation}
+times the product of prior norms, with the common choice below. To see this, expand the
+four rows on both arms in Fourier frames, using
+$2^{-H/2}\sum_f(-1)^{f\cdot\lambda}b_f\otimes C_f$.
+Expand a split tag vector into product vectors using its Schmidt coefficients. The sum
+of absolute weights on one arm is at most $2^H$. Local isometries from $n$ to $q$ cost
+at most $2^{(q-n)/2}$ in inserted norm by positive order, and preserve the ordinary
+bound. Depolarizations may be mixtures of Pauli conjugations. Now apply part (a) of
+Section~\ref{sec:q-tests} and sum. For the joint square use part (b') of
+Section~\ref{sec:q-tests} on the smaller bra, as detailed in
+Section~\ref{sec:q-remaining}. The original reference marginal is retained. The columns
+need not be chosen independently of the public unitary.
+
+Concretely take the finite sum of the normalized suprema of Section~\ref{sec:q-haar}
+over both orientations, all frame pairs, and the bounds used here, including
+\eqref{eq:q-cover} and the ordinary estimate. There are at most $2^{O(H)}$ times
+polynomially many terms. Markov's inequality gives a common $U$ with each estimate up to
+that factor, included in $2^{O(H+t)}$ in \eqref{eq:q-transfer}. For \eqref{eq:q-cover}
+choose $H$ small compared with the physical margins as well. All results below concern
+this one choice. No uniformity over strategies by a net of strategies is needed.
+
+At tracial bare data the checked input density, at any fixed key and tuple, satisfies
+\begin{equation}\label{eq:q-trace}
+               \sigma\le D_0\,\tau_{2^q}\otimes\tau_{2^q},
+                          \qquad D_0=2^{H+4t}.
+\end{equation}
+Indeed the preparation before post-masks is an isometry from the bare block. Erasures
+preserve the inequality. A fresh tuple, averaged over $\lambda_0,u_1,u_2$ at fixed
+remaining fields, makes the two inputs exactly independent trace. The four-row assertion
+follows by killing unequal frame coordinates and averaging the orthonormal tag basis.
+This does not dephase the actual fixed-label state.
+
+\paragraph{A fresh tuple in a product test.} Suppose the priors and columns at a tuple
+guess depend externally only on the permitted parameters and the guessed expansion
+fields, with the numerical inputs $U_A,U_B$ entering their respective columns
+separately. After \eqref{eq:q-transfer}, using a fresh tuple in the tracial-bare
+calculation costs
+\begin{equation}\label{eq:q-fresh}
+                        O(D_0 C^4\,2^{\ell-a/2})
+\end{equation}
+for unit priors. Indeed expand the indicator of each tuple value in characters, of
+absolute weight one. At a nonconstant character $\chi$ write the local factors as
+$A_x=S_x^*F_x$, $B_y=T_y^*G_y$, absorbing the product test. For fixed $x$ put
+$B'_x=\mathbb E_y\chi(xy) B_y$. Trace duality in the field gives
+\[
+         \mathbb E_x (B'_x)^* B'_x
+                 =2^{-a}\mathbb E_y B_y^*B_y\le 2^{-a} C^4 I .
+\]
+Keep $S_x$ and $F_x$ on separate arms. The pairing is between $S_x$ on the bra and $F_x
+B'_x$ on the ket, since $B'_x$ commutes with A. By \eqref{eq:q-trace} their mean squares
+are bounded by $D_0 C^2$ and $D_0 C^6 2^{-a}$ because on independent trace we can take
+the A inserted square first. Cauchy--Schwarz gives \eqref{eq:q-fresh} after summing the
+guesses. This argument never takes the ordinary norm of the unfolded $A_x$. It works for
+two different priors with their norm product, and with the A and B site numbers
+interchanged. In a weighted sum the prior masses must sum to at most one for each fixed
+tuple guess. The parent and dummy priors below have precisely this property.
+
+\subsection{Through the public record and the reports}\label{sec:q-reports}
+
+We measure each copy allowance in bits. Set $s_A=s,\ s_B=0,\ j_P=a+q-s_P$ and $o_A=0,\,
+o_B=q-r$ on the trees with $s>0$. When $s=0$ we can use $o_A=o_B=0$ and dispense with
+\eqref{eq:q-cost}. With small positive linear reserves $\epsilon_0,\lambda$ require
+\begin{equation}\label{eq:q-copies}
+\begin{split}
+ &2(2u+h+j_P+\epsilon_0)+b_P+48u<2w,\qquad
+                          j_P+\epsilon_0<w_d,\\
+ &2j_P+b_P+\lambda+h+1<2w_d,\\
+ &2j_P+b_P+\lambda+2o_P+2a+20h+10<2w_d.
+\end{split}
+\end{equation}
+These are the active, primary and retained-return copy tests of
+Sections~\ref{sec:prefix}--\ref{sec:delay} with no long record. We explain the transfer
+to the genuine quantum input, including the order in which small exponents may be used.
+
+Teleportation reduces to a public binary tree as in Appendix~\ref{sec:B}. At a history
+$v$ the passive prior $w_v$ is the pair of cumulative passive columns on the original
+resource, with the independent true outer tags adjoined as necessary. At any complete
+cut its masses sum to one. The active one-site alignments $L_{P,v}$ of
+Section~\ref{sec:stopped} are for the true outer header and tags and the indicated $j_P$
+active wires. The other wires are purified local padding, with the $s$ copies in their
+designated output position at A. These alignments are for a \emph{Bell experiment only}
+so far. Their selection uses only the respective header, outer seed, local
+$\beta_P,\rho_P$, and history. Indeed the tested active Pauli space after the inner $W$
+is fixed at each expansion seed, and the prefix lift and $V$ copy estimate of
+Section~\ref{sec:stopped} apply without a location requirement on that space. Use the
+nested outer prefixes including the header-and-tag prefix. The first line of
+\eqref{eq:q-copies} allows the extra control of Section~\ref{sec:4.3}. The one-site
+errors are on average over the true local header and key seed using the marginal header
+theorem, and work for every fixed expansion choice in the inner copy estimate.
+
+Here are details of the joint use. On tracial checked inputs with both short words
+independent tracial and the expansion fields fresh, the actual pair of cumulative
+columns at every cut is exponentially close in summed mean square to the two aligned
+columns on $w_v$. This is exactly the Bell case of Appendix~\ref{sec:B.2}, with the $s$
+purifications left local. Equivalently insert the Bell halves in \eqref{eq:q-unfold}. To
+see the telescoping, replace the sender alignment at a parent, dropping the receiver
+isometry in the square. On each of its at most two children next replace the receiver,
+dropping the aligned sender after the passive transition. Inserting the one-site true
+column between parent and child alignments bounds the two sums by constant multiples of
+the parent and child Bell errors, using completeness of the bit instrument. The original
+tag can be purified at the opposite site, and the local header read out of its tracial
+copy. Sum root errors over levels. Use the exact encoding at the root.
+
+For the real sources compare at a parent, separately on each child, the following two
+products on the same passive parent prior.
+
+\begin{itemize}
+\item Apply the parent alignments unfolded as in \eqref{eq:q-unfold}, followed by the physical transition.
+\item Apply the passive transition and then the unfolded child alignments.
+\end{itemize}
+
+A true transition leaves the designated copy idle before unfolding. At fixed controls
+each factor has the bounds of Section~\ref{sec:q-unfold} with $C=1$ because the
+transition acts locally by contractions. In the four terms of the squared difference
+first use \eqref{eq:q-transfer}, then \eqref{eq:q-fresh} for the real tuple. For the
+other sources the tuple was fresh from the start. Average the fresh offsets in
+\eqref{eq:q-trace}. What remains is exactly the tracial checked transition error,
+including the actual uniform computational inputs. On trace the $s$ Bell insertions are
+restored, so this transition error is exponentially small by the two adjacent cut
+estimates and the physical transition isometry. Costs \eqref{eq:q-transfer},
+\eqref{eq:q-fresh} are paid with parent masses, with at most two children. The real
+differences telescope by propagating through the \emph{physical} future isometries,
+hence only a polynomial in the depth multiplies root errors. This proves the joint
+comparison including the logical reference. It is made before any outer return trial.
+The weak outer error has incurred no exponential dimension multiplier.
+
+In formulas, let $D_{vi}$ be the difference of those two products, where $i$ is the next
+bit. In the terminal case use the identity transition. Let $E_1(C),E_2(C)$ denote the
+unit-mass bounds \eqref{eq:q-transfer}, \eqref{eq:q-fresh}, writing $E_i=E_i(1)$ at
+$C=1$. At a level the real-source sum of the squared lengths of $D_{vi}$ on the encoded
+vectors is at most
+\[
+  \sum_{v,i}\mathbb E_{\rm fresh}
+      \| D_{vi}(\text{independent Bell inputs},w_v)\|^2
+                   +O(E_1+E_2)\sum_v\|w_v\|^2 .
+\]
+Here the prior in the displayed evaluation is supplied only once. On the right the Bell
+inputs include the short wires and the entire checked port, with the suffix insertion
+restoring each original column. Expand the real square into its two cross terms and two
+diagonal terms before applying the product estimates. The displayed sum then compares
+two adjacent cuts in the same fresh experiment. Taking the square root at the level,
+then adding over depth, is valid because the differences enter the direct sum of
+histories before the next physical instrument. This use of complete cuts avoids any
+hypothesis on an individual history conditioned on success.
+
+We give the remaining details so the one-site nature of the copy bounds is explicit. At
+a final passive history take $D_v^P$ of Section~\ref{sec:terminal}, produced from the
+one-site header-and-tag alignment $W$ and raw tracial column $R$ by
+\[
+       D_v^P=RR^*(RR^*+t_v I)^{-1}W,\qquad
+             t_v=2^{-\mathrm{sent}_P(v)-\lambda}.
+\]
+It is contractive and factors through $R$ by a map of norm at most $1/(2\sqrt{t_v})$.
+The raw copy, at the output of $V$ in encoder order, against the whole complement thus
+has a tracial cover of mass at most $2^{b_P+\lambda}$ times the passive mass, even with
+extra independent Bell pairs. Its one-site root correction cost is at most
+$2^{-\lambda/2}/2$ in addition to the alignment error, by the fair-incoming-bit sum of
+Section~\ref{sec:terminal}. Marking the active input copies after the two transposes,
+the second line of \eqref{eq:q-copies} gives the column $F_P$ of
+Section~\ref{sec:realization} on the active inputs, with squared Bell error $\xi_0$
+against the marked construction. The inactive copy positions are ordinary outputs. This
+estimate has an exponent independent of the still smaller $u$. Applying the marked
+transposes to the true raw column gives precisely the true one-site Bell experiment.
+Thus $L_{P,v}$ and $F_P$ agree to exponentially small mean squared error on Bell inputs
+opposite the passive site. Compare the products on the real source by
+\eqref{eq:q-transfer}, \eqref{eq:q-fresh}, \eqref{eq:q-trace} as in the parent
+comparison, now with leaf masses and the two Bell insertions. On tracial checked inputs
+drop the opposite inserted contraction and use the one-site errors. This is the last use
+of the weak outer exponent, still on the whole row. The literal branch may keep
+$L_{P,v}$ throughout.
+
+At a normalized outer trial a shared Bell prior and the two local Bell bras represent
+the joint Bell test with total restoring factor at most $2^{|z|+4u}$ for norms summed
+over trials (Section~\ref{sec:5}). On primary change make the following comparisons
+first on the active Bell inputs, retaining the unused $s$ copies as outputs.
+
+\begin{enumerate}
+\item Replace a primary operation after $F_P$ by running it on $D_v^P$ before the active
+input, then applying its aligning isometry. The second line of \eqref{eq:q-copies}
+covers the primary record and failure flag. This is the primary-only comparison of
+Section~\ref{sec:bellword}.
+\item Opposite a dummy primary, delay the input through the short reply, including $o_P$
+quantum wires after the inverse $W$ at the \emph{reported} tuple. Guess the opposite
+short reply for this inverse. The primary dummy instruments use only their respective
+original headers. By Section~\ref{sec:bellword} the local seed $\beta_P$ is uniform up
+to $e_H$ in summed norm on the retained local algebra given the local primary block and
+the returned key on change. On its canonical vector, after the short instrument, the
+cover exponent is bounded by $b_P+\lambda+2o_P+2a+20h+10$. Indeed retain the quantum
+output by pinching, the short reply by summing its alphabet, and the coherent primary
+flags by the pinching allowance of that section. Apply the $V$ sampler on the prescribed
+$2j_P$ coordinates at fixed expansion. Transport by the complementary alignment and only
+then read the primary flags. This gives the Bell error of the last line of
+\eqref{eq:q-copies} plus $O(\sqrt{e_H})$ and the marked comparison cost. Alignment fixes
+the prepared outputs and the opposite algebra. The $s$ remaining copies are local
+outputs of the terminal isometry, never part of the side cover. At most $2^a$ guesses
+are needed in the squared error.
+\item Use the order of Section~\ref{sec:realword}. With $R$ denoting real after $F$, $M$
+dummy primary and $N$ dummy through the last reports, pass through $M_A M_B$, then $N_A
+M_B$, then $N_A N_B$, inserting $R_A M_B$ and $N_A R_B$ for the last two changes. The
+last B comparison puts its retained output in the prior. At a fixed opposite short guess
+the later opposite contraction drops separately on each reported block. The dummy
+primary remains with its actual weight. In the primary-only comparisons all later
+stacked operations can be dropped on the two fixed primary outcomes. Neither isometry
+takes the opposite true short input as a parameter.
+\end{enumerate}
+
+To transfer these last comparisons, fix both primary and short report pairs for
+\eqref{eq:q-transfer} on the squared differences, allowing at most $2^{2h+2a}$ there.
+These are product columns, with remaining wires including retained outputs left in their
+natural positions. At tracial bare data simply dominate by \eqref{eq:q-trace}, then by
+$2^{2a}$ for the two computational inputs, and use the \emph{stacked} Bell estimates
+just described. The pointwise domination uses positivity of the entire difference
+square, so one sums the primary blocks back before using the Bell error. The expansion
+values have their original distribution, independent of the headers, and the Bell
+estimates are uniform at fixed expansion. Thus a sufficient bound up to constants is
+\begin{equation}\label{eq:q-reports}
+ 2^{2h+2a}E_1 +D_0\,2^{3a}(\xi_0+\xi_1+\sqrt{e_H}),
+\end{equation}
+where $\xi_1$ includes both report copy errors. In particular the first factor is not
+applied to $\xi_1$. This proves the comparisons after unfolding as well.
+
+At the end of the procedure, all reported controls are in a prior of total mass at most
+one per normalized trial and fixed expansion choice. At each reported block there is an
+A terminal with bounds \eqref{eq:q-unfold} and a contractive B terminal leaving $o_B$
+wires of the prior untouched. They take their own numerical short input and $q$ qubits.
+Their only external dependence on the true tuple is through the expansion fields. The
+dummy priors use no true computational input. All remaining decoder operations are on
+the quantum returns at fixed reported controls. This is the setup for the next steps.
+
+\subsection{The spectral split and the two-low square}\label{sec:q-split}
+
+Set $L_0>0$ a small linear cutoff, $B_0=1+2^{L_0/2}$. At B do the spectral split on the
+\emph{remaining} $r$ outputs (all $q$ on a tree with $s=0$). Insert a normalized Bell
+half on the $a+q$ inputs. The $o_B$ prepared wires are left alone, outside the split. At
+A with $s>0$ first fix its numerical short input $x$, and insert on the whole $q$
+quantum inputs after unfolding. This is a contraction after insertion for each $x$ by
+\eqref{eq:q-unfold}. Cut separately for each $x$. With $s=0$ use the whole $a+q$-input
+split at A too.
+
+Let $V$ be the unfolded column of input dimension $d_I$ and new output dimension $d_o$,
+$W$ the inserted contraction, and
+\[
+      M=\operatorname{Tr}_{\rm out}WW^*,\qquad
+                  P=\mathbf1_{(d_o2^{-L_0},\infty)}(M).
+\]
+Use the two inserted columns $P W,(I-P)W$ and unfold them linearly. In the high part
+prepare $PW$ on the prior and use the unfolded $P$ as terminal, leaving the new output
+alone. This identity uses $P^2=P$. Insertion in that terminal restores $P$ up to a
+permutation, so the terminal has inserted norm at most one. Its ordinary squared norm is
+bounded by
+\[
+ d_I\|\operatorname{Tr}_{\rm copy} P\|
+ \le (2^{L_0}/d_o)\|\operatorname{Tr}_{\rm out} V V^*\|
+ \le 2^{L_0}\|V\|^2 .
+\]
+Thus either unfolded part or the high terminal has ordinary norm at most $B_0 2^s$ at A
+and $B_0$ at B. At fixed short inputs the inserted norms on $q$ are at most $B_0$ at
+both sites, including for $s>0$ by the separate A cuts. The inserted low column has
+horizontal bound $\operatorname{Tr}_{\rm out}W_l W_l^*\le d_o2^{-L_0} I$. Restoring a
+prepared B port simply tensors the residual column with identity on that port, so its
+horizontal bound for the full output is $2^{o_B}d_o2^{-L_0}=2^{q-L_0}$. This also covers
+a trivial residual port, whose high part may contain the whole isometry.
+
+The two-low accepted square is exponentially small for each of the four experiments. Use
+the necessary projected four-row test of Section~\ref{sec:2.2} at the reported fields,
+after the two local inverses and coisometries. It is a sum of products of contractions
+of total coefficient modulus at most $2^{B_4}$, $B_4=200(m_0+H+2t+1)$ as in
+Section~\ref{sec:2.2}. Apply \eqref{eq:q-transfer} and \eqref{eq:q-fresh} at $C=B_0$ to
+this scalar test. Average the three offsets to get exactly the tracial checked
+experiment. The original short inputs are now independent uniform. At the sites split on
+$a+q$ their averages give precisely the inserted low columns, since the input copies are
+traced. At A split separately at $x$, use the inserted low column for that $x$, then
+average. The four-row test applies on each such prior. Local unitary inverses preserve
+the horizontal bound and projecting the two pure checks cannot increase the full partial
+trace. In particular $H/2+4t<L_0/2$ suffices for Appendix~\ref{sec:I} with cutoff $L_0$.
+Summing the actual prior masses bounds the two-low square by
+\begin{equation}\label{eq:q-delete}
+              E_{\mathrm{low}}=\eta_4+O(2^{B_4})\big(E_1(B_0)+E_2(B_0)\big),
+\end{equation}
+where $\eta_4$ is the exponential four-row error. No expansion coefficient or number of
+replies multiplies $\eta_4$.
+
+The original unsplit squared norm summed at a normalized trial is bounded by a constant,
+for instance by the same scalar calculation on identity with $C=1$. Removing the two-low
+amplitude therefore costs $O(\sqrt{E_{\mathrm{low}}}+E_{\mathrm{low}})$ in full norm.
+The split is coherent. We never assign a probability to a high part.
+
+\subsection{Pairings with B prepared}\label{sec:q-paired}
+
+After deletion there are three amplitudes and nine pairings. Whenever B is high on at
+least one arm, put such an arm on the bra by taking adjoints if needed. This prepares
+\emph{all} B wires, including the initially prepared ones. Write $x,y$ for A's and B's
+numerical short inputs. At fixed guesses for the true tuple, let $G_x,F_x$ be the A
+columns on the bra and ket. Keep an A high column as its whole unfolded column here. Let
+$S_y$ be the B bra terminal and $H_y$ the ket B column. Put $C_y=S_y^*H_y$ with ket
+output free as in Section~\ref{sec:6.2}. The bra preparation is independent of $y$ since
+the B cut used the whole input. Moving only the B terminal adjoint gives the pairing
+\begin{equation}\label{eq:q-mask}
+          \langle J^* G_x\zeta,\ F_x C_y\xi\rangle .
+\end{equation}
+Here $\zeta$ includes the B preparation and $\xi$ uses the original prior. The logical
+state can be purified with any reference. The joint contraction $J$ acts only on the
+returns and reference. Formula \eqref{eq:q-mask} leaves the opposite A operation on
+\emph{each} vector. In particular it is valid when the A columns are too large in
+ordinary norm to multiply a short-mask error. When B was initially partially prepared,
+$S_y,H_y$ simply leave that prior port alone.
+
+More explicitly, before moving $S_y^*$ the vectors are $G_x S_y\zeta$ and $J F_x
+H_y\xi$. In $S_y^*H_y$ the adjoint takes only the common B environment and restores the
+input and prepared-side work, tensoring identity on every ket output. In $J^*G_x\zeta$
+the port that $S_y$ would have consumed is still present. Its B data dimension is $2^q$,
+the same as the restored leg. Thus $C_y$ is a rectangular operator from B data and ket
+work into B data, bra work and any free ket output. In particular a mask on the original
+B data occurs as $P^*C_y P$ in the pairing. The older prepared B wires go directly to
+the observer, with no extra partial trace or dimension factor. The complementary A
+operation has stayed on its original arm throughout.
+
+For the real experiment make the short tuple fresh in \eqref{eq:q-mask}. At a tuple
+guess and a nonzero character replace $C_y$ on the second vector by $C'_x=\mathbb
+E_y\chi(xy)C_y$. Then
+$\mathbb E_x(C'_x)^*C'_x\le2^{-a} B_0^4 I$ by \eqref{eq:q-tuple}. Drop $J^*$ in bounding
+the first norm. Both squares are now product tests with no observation of the reference,
+so \eqref{eq:q-transfer} applies, also to $C'_x$ with its ordinary bound $B_0^2$. On
+tracial bare input use \eqref{eq:q-trace} and take the A inserted square. The two mean
+squares are at most $D_0 B_0^2$ and $D_0 B_0^6 2^{-a}$ respectively, plus
+\eqref{eq:q-transfer} with $C=B_0^2$. The cost of the replacement is thus bounded by
+\begin{equation}\label{eq:q-character}
+ O\left(2^\ell\sqrt{(D_0 B_0^2+E)(D_0 B_0^6 2^{-a}+E)}\right),
+\end{equation}
+where $E$ is that enlarged \eqref{eq:q-transfer}. The two priors have squared lengths
+bounded by the initial block mass. Sum those masses at each guess. No independence
+conditioned on a real opposite input was invoked.
+
+All four sources now have the same tuple law. Replace the B post-mask by a full
+independent Pauli, keeping the old seed for \eqref{eq:q-offsets}. At fixed other fields
+freeze the first effective label, expanding its indicator in linear signs of the B seed
+as in Section~\ref{sec:6.2}. There are $2^{2t}$ guesses, with absolute Fourier weight
+one per indicator. The seed no longer acts anywhere except in the conjugation of $C_y$
+on the restored and incoming B legs and in that sign. For the signed short average minus
+the signed full average, the difference $D_y$ of these conjugations satisfies
+\begin{equation}\label{eq:q-bias}
+  \|D_y\|\le 2 B_0^2,\qquad
+  (\tau_{2^q}\otimes{\rm id})(D_y^*D_y)\le \theta^2 B_0^4 I .
+\end{equation}
+Indeed in the rectangular Pauli expansion the identity coefficient cancels, each other
+multiplier has modulus at most $\theta$, and normalized partial trace of the square sums
+the coefficient squares. On a depolarized input that conjugation can equally be inserted
+since its average state is invariant. Use \eqref{eq:q-mask} again, with $D_y$ in the
+second vector. The first square is bounded as before. The second uses
+\eqref{eq:q-transfer} with $C=2B_0^2$, then \eqref{eq:q-trace}, \eqref{eq:q-bias} and
+the inserted A bound, giving at most $D_0 B_0^6\theta^2$ plus the enlarged
+\eqref{eq:q-transfer}. Thus the cost is bounded as in \eqref{eq:q-character} with
+$2^\ell$ replaced by $2^{2t}$ and $2^{-a}$ by $\theta^2$. This proof of the mask
+comparison keeps the whole reference. In particular it has no $2^s$ on the short bias.
+
+At fixed fields the full twirl annihilates the difference of input densities
+\[
+           ({\rm id}-\operatorname{Dep}_A)
+           ({\rm id}-\operatorname{Dep}_B)\rho .
+\]
+All priors, reported controls and columns in the four terms agree. This proves
+cancellation in the mixed difference for every pairing under consideration. It also
+holds evaluated at $\tau_K$, so it holds after applying $\partial$. If $s=0$, the
+identical argument with sites interchanged applies to pairings with A high and no B
+high, because in that case both cuts were on the full short and quantum inputs.
+
+\subsection{The remaining square and the decoded channel}\label{sec:q-remaining}
+
+For $s>0$ the cancellation of Section~\ref{sec:q-paired} leaves
+the square with A high and B low. The A high
+preparation can depend on its own short input. In this square fix the \emph{actual}
+short inputs and tuple separately in each experiment. Each arm has a prepared A return
+and the $q-r$ prepared B wires. Its prior length after preparation is at most the
+starting block length. The A terminal has ordinary norm at most $B_0 2^s$ and inserted
+norm at most one. The B low column at that short input has ordinary and inserted norm at
+most $B_0$.
+
+Test the square against an arbitrary contraction of the accepted output and reference,
+pulled back at the fixed reports. Expand the bare preparation and any erasures as in
+\eqref{eq:q-transfer}. For the centered square, \eqref{eq:q-free} bounds each resulting
+pairing, since the observer may be joint and we can put the smaller reference band on
+the partially prepared bra. Use $L_A\le B_0 2^s$, $L_B\le B_0$ and $I_A\le B_0$ before
+the local isometry restrictions. Consequently the total centered contribution at a
+normalized trial, per source, is bounded by
+\begin{equation}\label{eq:q-square}
+       \mathcal P\,2^{O(H+t)} B_0^4\,
+              \left(2^{s+(r-\mathfrak g)/2}+2^{s+r-\mathfrak g}+2^{2s-\mathfrak g}\right).
+\end{equation}
+This is exponentially small by \eqref{eq:q-cost}. Centering is legitimate at each fixed
+choice because the operations, including the spectral cuts, are independent of the
+logical state. The tracial logical value of the bare preparation is exactly $\tau_D$,
+also on the subtracted cross frames in the sense of Section~\ref{sec:q-haar}. This step
+would not follow by tracing an isometry that writes on $r$ observed wires.
+
+Combining \eqref{eq:q-delete}--\eqref{eq:q-square}, reversing \eqref{eq:q-reports} and
+the public-record changes, summing the stopped-tree lists and restoring the complete
+rows gives
+\[
+   \|\partial(Y_{AB}-Y_A-Y_B+Y_0)\|_\diamond\le 2^{-\Omega(N)} .
+\]
+Here in the normalized-trial part the factor $2^{|z|+4u}$ is paid after converting
+squared errors to norm errors. Centering increases any restored norm error by at most
+two. Apply Lemma~\ref{lem:q-erasure} \emph{after} reversal. Thus
+the changed-primary accepting channel is close to its own positive replacement
+$Y_{AB}(\tau_K)\operatorname{Tr}$.
+
+\subsection{Literal primary replies}\label{sec:q-literal}
+
+Use the original unfolded alignments of Section~\ref{sec:q-reports} before delaying any
+replies, at a normalized trial. We give the scalar bounds here because using a local
+operator norm $2^s$ in a header or purity estimate would invalidate this proof.
+
+For a changed tuple keep just the first physical site's local purity check and literal
+primary outcomes with that tuple change. Fix the true short pair and guess the two short
+replies. At fixed headers all inverses through that check are then local. Use
+\eqref{eq:q-transfer} on this product test with the coarse allowance $2^{2a}$ for
+guesses. On tracial bare input the fixed four-row projector state is at most $2^H$ times
+independent trace on data and tag wires. Keep the two local purity preparations exactly.
+We can make the key fresh at cost
+$O(2^{H+4t+|K_h|+2a}e_H)$ by Section~\ref{sec:2.1}, equation~\eqref{eq:keyscalar}.
+Indeed at a guessed key and replies the two effects are local on the original headers.
+Each fixed pair of pure labels at a site costs at most $2^{2t}$ in its inserted square
+by domination, and the unfolded column has inserted norm at most one at fixed short
+input. The remaining common prior is independent of the headers. No full-width coherent
+input test is being made in this key comparison.
+
+At the uniform key translate both raw labels to their transmitted values. The pretest,
+including the two short replies and the observed first label, is independent of
+$\alpha,v_0,w_0$ after this translation. If the polynomial strings differ, the root
+bound and uniform $v_0$ bound any required displacement probability by $(N+1)2^{-2t}$.
+Otherwise a nonzero change of the offsets gives a nonconstant polynomial $\alpha\Delta
+u_1+\alpha^2\Delta u_2$ with at most two preimages, and the zero convention gives bound
+$4\,2^{-2t}$. Restore the pretest weights before charging these probabilities. Averaging
+the independent transmitted labels gives trace at the checked ports. Summing pretest
+outcomes then costs at most one by the inserted bounds and the contractive measurement
+stacks. In particular the resulting $O(2^H(N+4)2^{-2t})$ has no short alphabet
+multiplier.
+
+When the tuple is equal, fix the common quantum inverse at its true fields and postpone
+the equality predicate. Between local purity encoding and inversion retain first one,
+then the other, identity Pauli coefficient on the $q$-port. Include the short
+measurement flags and all discarded work in the local map. The identity coefficient is
+contractive on the prior as a Bell matrix element of the inserted column. A difference
+column has at most twice the old ordinary and inserted bounds. Drop tuple equality and
+retain the tested site's local purity check in the deleted square. Keep the opposite
+column, which could be unfolded. This is a product square, so \eqref{eq:q-transfer}
+applies again. As above dominate the tracial-bare tag by $2^H$ times trace and use the
+scalar header estimate at the guessed key. The pre-inversion maps, using the true common
+inverse and the literal predicates, need no purity labels or matrix parameters. At the
+uniform key the opposite labels average to trace and the opposite inserted contraction
+drops. For the tested map the sum of its Pauli coefficient squares is its inserted
+square, at most $4I$. The proof of Section~\ref{sec:4.1} applies with this bound.
+Distinct passing coefficients are orthogonal after averaging the two labels, and each
+nonidentity syndrome passes with probability at most $(2N+1)2^{-t}$. The squared cost
+after the header change is at most $4\cdot2^H(2N+1)2^{-t}$. This argument applies to
+both orientations.
+
+The two identity coefficients act only on prior work. Upon restoring equal tuples the
+subsequent inverse is honest on the full data, giving a nonnegative scalar multiple of
+the identity inclusion, independent of the message. Restore the squared errors by square
+roots and the normalized trial allowance. The initial vector norm for these deletions is
+bounded in sum, for instance by \eqref{eq:q-transfer}--\eqref{eq:q-fresh} on the unsplit
+identity test. Thus the literal branch gives the asserted scalar identity approximation.
+
+Finally restore the exact outer operation. On acceptance we have obtained a fixed
+positive scalar identity plus a fixed positive replacement to exponentially small error
+$\epsilon$. All vector and pairing estimates held on arbitrary finite extensions. If the
+total mass of the approximation is larger than one, divide the two parts by that mass at
+extra error at most $\epsilon$. Give the remaining mass to rejection. On extensions the
+rejection difference is minus the accepting difference traced over the output. This
+gives full diamond error at most $4\epsilon$ and one pair $(p_T,\Omega_T)$ for the
+strategy.
+
+\subsection{Widths, limits and scope}\label{sec:q-widths}
+
+Use a rational design budget strictly between $0$ and $1/3$. Choose
+\begin{equation}\label{eq:q-design}
+ \begin{gathered}
+ \frac{1-\kappa}{2}<R<\min(1-2\kappa,1/2-2\kappa/5),\\
+ \max(R/2,2R-1/2)<\nu<\min(R,1/2-\kappa/2,3/4-\kappa-R/2).
+ \end{gathered}
+\end{equation}
+In particular $2R-1/2<3/4-\kappa-R/2$ is exactly $R<1/2-2\kappa/5$. The comparison with
+$1/2-\kappa/2$ needs only $R<1/2-\kappa/4$. The lower endpoint $R/2$ fits all three
+upper endpoints because $R<1-2\kappa$ and $R<1/2$ imply $R<3/4-\kappa$. Let
+$z_1=\nu-1/2+\kappa>0$. At the leading scale with $t_B$ the smaller sent fraction the
+unfolded length and residual length are
+\[
+      [z_1-t_B/2]_+,\qquad [2\nu-1/2+t_B/2]_+ .
+\]
+The second is needed only on lists using the quantum suffix. Where the first is
+positive, the first plus half the second is at most $\max(z_1,2\nu+\kappa-3/4)$.
+Comparing with $\nu-R/2$ gives $R<1-2\kappa$ and $\nu<3/4-\kappa-R/2$. This uses the
+\emph{actual sum} of the two directional charges.
+
+For explicit rounding put $S$ equal to the floor of the product of $N/100$ and the minimum of
+\[
+ \begin{gathered}
+ 1-2\kappa-R,\quad \nu-R/2,\quad \nu-2R+1/2,\quad R-\nu,\\
+ 1/2-\kappa/2-\nu,\quad 3/4-\kappa-R/2-\nu,\quad z_1,\quad\kappa .
+ \end{gathered}
+\]
+Take $k=\lfloor RN\rfloor,\ n=\lfloor\nu N\rfloor,\ e=\lfloor N/2\rfloor-S,\,
+b=\lfloor2\kappa N\rfloor+S$. Use both orientations, breaking ties by site number. Group
+the smaller count into intervals $[jS,(j+1)S)$ up through $\lfloor b/2\rfloor$. On
+interval $j$ use the complete tree stopping before either cap
+\[
+ b_A=b-jS,\qquad b_B=\min(\lfloor b/2\rfloor,(j+1)S)
+\]
+would be exceeded, retaining just its assigned original leaves. Their public histories
+are unchanged. The number of lists is bounded at fixed margins. For this list put
+\begin{equation}\label{eq:q-rounding}
+ \begin{split}
+ s&=[n+\lceil b_A/2\rceil-e+4S]_+,\\
+ r&=[2n+\lceil b_B/2\rceil-e+4S]_+\quad(s>0),\\
+ r&=q\quad(s=0).
+ \end{split}
+\end{equation}
+On suffix lists \eqref{eq:q-rounding} gives
+$s+r/2\le N\max(z_1,2\nu+\kappa-3/4)+13S+O(1)$ by $b_A+b_B\le b+S$, even
+if the leading value of $s$ is close to zero. Consequently $s+r/2<n-k/2-35S$ eventually.
+In particular $r<2n-k<n$ since $k>n$, so the prescribed output exists. At zero small
+overheads $2(n-s)+b_A\le 2e-8S$, $2n+b_B\le 2e-8S$ by $\nu<1/2-\kappa/2$ with the
+displayed slack, and $4n-2r+b_B\le 2e-8S$ on a suffix list. On the other lists both full
+inputs fit. Also $n+e-2k\ge99S-O(1)$ and the prefix interval in
+Section~\ref{sec:q-physical} has linear room.
+
+For example at $\kappa=1/4$ take $R=399/1000$ and $\nu=299/1000$. At a one-directional
+leaf the leading values are $s/N=0.049,\ r/N=0.098$. Their weighted sum $0.098$ is below
+$\nu-R/2=0.0995$. The leading prepared B width is $0.201N$. These values illustrate an
+interior rate with gain $3/125$ before taking suprema.
+
+The following order of choices makes the exponent requirements precise. All small widths
+can be positive linear fractions, dyadic where fields or the grid require them.
+
+\begin{enumerate}
+\item Choose $\epsilon_0,\lambda,h$ small compared with $S$. Keep $2h$ and the overhead
+in \eqref{eq:q-copies} small relative to the margins just verified and to $\mathfrak
+g/2-s$ on every list. Reserve a key width less than the header theorem allowance and
+$c_H h/10$ for $e_H=2^{-c_H h}$. Fix positive shares for the two $\beta$ seeds. This
+fixes uniform positive exponents for the marked and report copy estimates with slack in
+\eqref{eq:q-copies}, independently of smaller $u,a,H,t$. The only estimates here
+multiplied by $2^{2h}$ in \eqref{eq:q-reports} are the Haar errors.
+\item Take $a$ small enough to absorb $2^{3a}$ in \eqref{eq:q-reports} with the already
+fixed copy and header exponents, and $2^{2a}$ in Section~\ref{sec:q-literal}. Fix the
+positive seed allowances for the two $W$ samplers and $v$ with total tuple length below
+$a/8$, reserving some room for $H+4t$. This fixes the physical prefix exponent. Make $a$
+small also relative to all the gaps in \eqref{eq:q-cost} and \eqref{eq:q-transfer}.
+\item Choose $L_0$ much smaller than $v,a$ and the preceding width margins. Take $t$
+much smaller still and within both key allowances. Choose the four-row parameters of
+Appendix~\ref{sec:I} with $B_4<L_0$, $H<t/4$, $H/2+4t<L_0/2$, decreasing $H$ also for
+the physical prefix and common-unitary estimates. The list in that appendix is fixed at
+the positive cutoff before reducing the chunk and answer widths. Now
+\eqref{eq:q-transfer}, \eqref{eq:q-fresh}, \eqref{eq:q-reports}, \eqref{eq:q-delete},
+\eqref{eq:q-character}--\eqref{eq:q-square} and all literal errors decay exponentially.
+In particular the weak four-row exponent is used after recombining its positive
+projected test.
+\item Take $u$ last, small enough that $2u+h+w_d<w$, \eqref{eq:q-copies} holds, $|z|\le
+u/16$ and the trial multiplier is absorbed even after square roots. The whole-row and
+first tracial alignment errors need absorb only polynomial depth. The choices of
+discrete grid widths in Appendix~\ref{sec:A} permit this order at all sufficiently large
+lengths.
+\end{enumerate}
+
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:exist}]
+The interval in~\eqref{eq:q-design} is nonempty for rates arbitrarily
+close to \(F_{\mathrm{ex}}(\kappa)\) from below throughout
+\(0<\kappa<1/3\). For a limiting budget take a rational design
+budget slightly above it, then approach the asserted bound by strict
+rates. A smaller message can be padded with zeros and the extra qubits
+traced out on acceptance, as in Section~\ref{sec:1.1}.
+The new line exceeds \((1-\kappa)/2\) by \(\kappa/10\) before
+truncation. It meets \(1-2\kappa\) at \(5/16\), at rate \(3/8\).
+Together with Construction~I and Proposition~\ref{prop:upper}
+this proves all the assertions, including the endpoints by suprema.
+\end{proof}
+
+\paragraph{The cost on a one-way path.}
+On a path with all communication from A to B, the leading width
+fractions \(x=s/N,\ y=r/N\) satisfy
+\(x\ge[\nu-1/2+\kappa]_+\) and, when a suffix is needed,
+\(y\ge[2\nu-1/2]_+\), up to vanishing corrections. To improve
+\((1-\kappa)/2\), physical compression already requires
+\(\nu>2R-1/2>1/2-\kappa\). Thus the suffix is needed.
+The charge \(2x+y<2\nu-R\) from~\eqref{eq:q-square} forces
+\(\nu<3/4-\kappa-R/2\) and hence \(R<1/2-2\kappa/5\).
+The inequality \(y\ge0\) also gives \(R<1-2\kappa\).
+At the quarter budget the limiting widths are
+\(\nu=3/10,\ x=1/20,\ y=1/10\). The prepared B part has width
+\(N/5\) to leading order. This calculation optimizes the sufficient
+fourth-moment inequalities. The next section studies what happens
+when the estimate on that square changes.
+
+\clearpage
+\section{Restricted-Program Carrier Bounds and Methodological Ceilings}\label{sec:carrier}
+
+The square in Section~\ref{sec:q-remaining} has a special feature.
+All observed wires except the last \(r\) qubits of B are already
+present in the prior. Suppose, for example, that B transmits a tensor
+factor of dimension \(f=2^r\) and discards the rest of its input.
+Then the observer sees a partial trace. Contracting that trace before
+estimating a matrix norm can save a dimension factor. We prove a
+version of this improvement uniform over channels with a bounded
+quantum input from the prior. We then exhibit the limitation that
+persists even if one removes the program bound from the tests.
+
+Throughout this section \(t\) denotes the \emph{dimension of a quantum
+program}, unrelated to the purity width in Section~\ref{sec:quantum}.
+Write \(t=2^z\), \(d=2^n\), \(D=d^2\), \(K=2^k\) and
+\(G=D/K=2^g\), so \(g=2n-k\). The sufficient estimates use \(n<k<2n\),
+with all logarithmic dimensions involved in the matrix estimates
+of order at most \(N\). As in Section~\ref{sec:q-haar} the carrier is
+\(E_U(X)=U(X\otimes\tau_G)U^*\), with centered part
+\(T_U=E_U-\tau_D\Tr\). Applying \(U^*\) and tracing out the gauge gives
+exact recovery, even separately on each gauge basis state. Security of
+a decoded channel would require further comparisons.
+
+\subsection{The observation and the two tests}\label{sec:carrier-tests}
+
+\paragraph{The joint observation.}
+On each arm, A has prepared all its observed outputs. The prior vectors
+\(\eta,\xi\) on bra and ket can differ and have norm at most one. The
+terminals \(S,F\) on A's bare input and local work leave these ports
+untouched. Their ordinary norms are at most \(L\ge1\) and their
+inserted norms are at most one. Thus, writing \(S=[S_1\ \cdots\ S_d]\)
+and similarly for \(F\), we have \(\sum_a S_a^*S_a\le dI\).
+With \(A_{ac}=S_a^*F_c\), the two bounds
+\begin{equation}\label{eq:car-A}
+ \sum_{ac} A_{ac}^*A_{ac}\le dL^2 I,\qquad
+ \sum_{ac} A_{ac} A_{ac}^*\le dL^2 I
+\end{equation}
+follow by summing the inner pair of factors using \(SS^*,FF^*\le L^2I\).
+Arbitrary Hilbert space multiplicities are allowed.
+
+B leaves its prepared ports alone and writes one free port of dimension
+\(f\le d\). Its bra and ket columns have Stinespring contractions
+\begin{equation}\label{eq:car-program}
+ W,V:\ \C^d\otimes\C^t\longrightarrow\C^f\otimes E_B .
+\end{equation}
+The program can be entangled with all the prior systems. The discarded
+environment \(E_B\) has no rank bound. Private ancillary states can be
+included in the contractions. A local matrix algebra on the program
+has the displayed tensor representation by decomposing its matrix
+units over a common multiplicity space. The opposite commuting
+algebra acts on that multiplicity space. A joint contraction \(J\)
+on all prepared ports, the free output and the reference may mix
+them arbitrarily. Subsequent channels on these systems can be
+incorporated in the observation.
+
+Apply \(T_U\) to a logical purification, keeping the reference, and
+pair the two arms against \(J\). On \(\ket v\bra w\) use the ket arm
+on \(v\) and the adjoint of the bra arm on \(w\). Allow a prescribed
+unitary frame on each side of the centered block, including its
+subtraction. Let \(\mathcal E_{\rm joint}(U)\) be the supremum of
+the absolute pairing over the states, priors, terminals and observations.
+These choices may depend on \(U\). Equal arms include the output trace
+norm by duality. The same bound covers a sum of classical blocks if
+the products of the two prior norms sum to at most one. For example,
+an instrument on work before receiving the input may select any
+operation of type~\eqref{eq:car-program}. Even \(t=1\) permits an
+arbitrary local channel on the bare input.
+
+\begin{proposition}[Joint estimate with a quantum program]\label{prop:car-joint}
+For Haar \(U\) and each prescribed frame pair,
+\begin{equation}\label{eq:car-estimate}
+ \E_U\mathcal E_{\rm joint}(U)
+ \le \mathcal P(N)\left(
+ \frac{L\sqrt t\,f^{1/4}}{\sqrt G}+\frac{Ltf}{G}+\frac{L^2}{G}\right).
+\end{equation}
+For \(L=2^s\) and \(f=2^r\) exponential decay follows with positive
+linear slack in both inequalities
+\begin{equation}\label{eq:car-charges}
+ 2s+z+r/2<g,\qquad s+z+r<g .
+\end{equation}
+\end{proposition}
+
+Here and below \(\mathcal P(N)\) may increase from line to line.
+For \(z=0,\ s=r/2\) the two charges coincide. The unrestricted
+argument of~\eqref{eq:q-free} uses \(2s+r<g\).
+Sections~\ref{sec:car-small} and~\ref{sec:car-large} prove the
+estimate for short and long Schmidt lists, respectively.
+Section~\ref{sec:car-extension} treats instruments and approximation.
+
+\paragraph{Physical erasure and compression.}
+Erase one whole site in \(E_U\) and call the surviving channel
+\(\mathcal A_U\). Test against every channel \(\mathcal B\) whose
+normalized Choi operator satisfies
+\begin{equation}\label{eq:car-cover}
+ J_{\mathcal B}\le h^2\tau_d\otimes\sigma,\qquad
+ \sigma\ge0,\quad\Tr\sigma=1,\quad h=2^{n-p_0}.
+\end{equation}
+The copy is first, the output second. The supremum
+\(\mathcal E_{\rm comp}(U)\) of
+\(\|\mathcal B(\mathcal A_U-\tau_d\Tr)\|_\diamond\)
+obeys, by~\eqref{eq:q-cover} and Section~\ref{sec:q-compression},
+\[
+ \E_U\mathcal E_{\rm comp}(U)
+ \le \mathcal P(N)\left(\sqrt{h/G}+h/G+1/G\right)
+ \quad (1\le h<G).
+\]
+There is no program restriction in this estimate. It is uniform in
+the output dimension. If \(p_0\) copy qubits are tracial and independent
+of the output, pinching the other \(n-p_0\) copy qubits costs
+\(2^{n-p_0}\) by Cauchy--Schwarz. Each diagonal block is bounded by
+the sum of the blocks. Replacing the remaining identity by normalized
+trace costs the same factor, giving~\eqref{eq:car-cover}. The prefix
+allowance below is an explicit condition on the comparison.
+
+\paragraph{Widths required by the tests.}
+Take \(e/N\to1/2,\ k/N\to R,\ n/N\to\nu,\ b/N\to2\kappa\).
+For the positive result choose \(0\le p_0<\min(n,e-k)\).
+Require the physical error to vanish in both orientations at that
+prefix. On a binary path with \(b_A\ge b_B\) and \(b_A+b_B\le b\),
+choose \(0\le s,r\le n\) subject to
+\begin{equation}\label{eq:carrier-copies}
+ \begin{aligned}
+ 2(n-s)+b_A&<2e,& 2n+b_B&<2e,\\
+ 4n-2r+b_B&<2e &&\text{if }s>0 .
+ \end{aligned}
+\end{equation}
+These are the active and retained copy inequalities with the small
+overheads suppressed. Use linear margins for sufficiency. If A's full
+input fits, we may set \(s=0\) and omit the residual joint test.
+Otherwise prepare \(n-r\) B wires and require vanishing joint error
+for \(L=2^s,\ f=2^r\). Unfolding a copy of dimension \(m=2^s\)
+gives the row \(\sqrt m[L_1\ \cdots\ L_m]\)
+of~\eqref{eq:q-unfold}. For several disjoint copies the dimensions
+multiply. The high projection of Section~\ref{sec:q-split} preserves
+the inserted bound and increases the squared ordinary bound by at
+most \(2^{L_0}\), which fits sufficiently small reserves. The same
+calculation imposes no bound on the dimension in~\eqref{eq:car-program}
+at the opposite site.
+
+All paths and both orientations must use the same carrier. For a
+finite set of parameters take the sum of the errors divided by
+their expectation bounds and apply Markov's inequality. This gives
+one \(U\) with a loss proportional to the number of estimates.
+Polynomially many choices, or fixed frames exponential in a sufficiently
+small fraction of the slack, are permissible. Measurability follows as in
+Section~\ref{sec:q-gauss} by closing bounded sets of coefficients in a
+finite-dimensional dual space. The tests make no assertion that the
+terminals arising after an actual report satisfy the program condition.
+
+\subsection{Short Schmidt lists and arbitrary commuting work}\label{sec:car-small}
+
+We prove Proposition~\ref{prop:car-joint}. Use the Gaussian reduction
+of Section~\ref{sec:q-gauss}. On fixed flat logical lists of sizes
+\(p\le Q\), let \(i,j\) index the two lists and \(a,c\) and \(b,e'\)
+the A and B input indices on the bra and ket. In the next two
+subsections write \(e\) in place of the dummy index \(e'\).
+Before the factor \(1/\sqrt{pQ}\) the independent Gaussian array
+in~\eqref{eq:q-decouple} has entries
+\begin{equation}\label{eq:car-M}
+ M_{ij}(ac,be)=\frac{1}{d^2G}\sum_{\ell=1}^G
+ X_{\ell i}(a,b)\overline{Y_{\ell j}(c,e)} .
+\end{equation}
+Each \(X_{\ell i},Y_{\ell j}\) is a standard complex Gaussian matrix.
+We use a consistent conjugation that puts the bra list first.
+Adjointing the pairing allows either ordering of the arms.
+
+Expanding the input bases and moving the first bra terminal adjoint
+and the second ket terminal adjoint in opposite directions yields
+the vector lists
+\[
+ (A_{ac}\xi)_{ac},\qquad
+ \big(V_e^*(J^*)_{ji}W_b\eta\big)_{beij}.
+\]
+Here \(V_e,W_b\) are sections at \emph{input} indices. The matrix
+between the lists has rows \(ac\) and columns \(beij\) in
+\eqref{eq:car-M}. The second terminal stays on its own side of
+the observation of the wire it writes. The squared lengths are at
+most \(dL^2\) and \(dp\). For the latter, fix \(i,b\), apply \(W_b\),
+the contraction into the list of \(j\)'s and then the adjoint of the
+row \([V_1\ \cdots\ V_d]\). Sum over \(b\) using
+\(\sum_bW_b^*W_b\le dI\). This argument allows arbitrary commuting
+work at B.
+
+The expected norm of this arrangement of \(M\) is at most
+\(\mathcal P(N)\sqrt{pQ}/(d\sqrt G)\).
+In the iterated Gaussian matrix bound of Section~\ref{sec:q-gauss}
+the two matrix-unit arrays of shapes \(d\) by \(dp\) and \(d\) by
+\(dQ\) contribute at most \(\sqrt{dp}\) and \(\sqrt{dQ}\).
+The gauge label contributes \(\sqrt G\) when paired on one side
+and one when split. Divide by \(d^2G\), multiply by the two list
+lengths and restore the factor \(1/\sqrt{pQ}\). Thus at fixed lists
+\begin{equation}\label{eq:car-small}
+ \E\sup|\text{pairing}|\le\mathcal P(N)L\sqrt{p/G}.
+\end{equation}
+The following large-list estimate is where we use the program hypothesis.
+
+\subsection{Contracting the free channel before taking its norm}\label{sec:car-large}
+
+\paragraph{Three arrangements of the coefficients.}
+First take \(t=1\) and fix \(W,V\) independently of the Gaussians.
+Subscripts \(u,v\) now denote \emph{output} sections into a common
+environment. Put
+\[
+ C_{uv,be}=(W_u^*V_v)_{be},\qquad
+ H_1=(\Tr W_u^*W_{u'})_{uu'},\quad H_2=(\Tr V_v^*V_{v'})_{vv'}.
+\]
+The two output dimensions can differ and are at most \(f\).
+The Gram matrices have trace at most \(d\). If
+\(\|H_i\|\le h_i\) and \(h_m=\max(h_1,h_2)\), then
+\begin{equation}\label{eq:car-arrays}
+ \begin{aligned}
+ \|C\|_2&\le\sqrt{df},&
+ \|[C]_{uv,be}\|&\le\sqrt{h_m},\\
+ \|[C]_{uvb,e}\|&\le\sqrt f,&
+ \|[C]_{uve,b}\|&\le\sqrt f .
+ \end{aligned}
+\end{equation}
+For the Hilbert--Schmidt bound take the trace of
+\((\sum_u W_uW_u^*)(\sum_v V_vV_v^*)\), using \(fI\) on the first
+factor. For the second bound the adjoint cross map acts up to
+conjugation by \(Z\mapsto W^*(Z\otimes I)V\). Its squared
+Hilbert--Schmidt norm is bounded by
+\(\Tr V^*(Z^*Z\otimes I)V\le h_2\|Z\|_2^2\).
+Adjointing gives the \(h_1\) bound as well. For the third insert a
+unit vector \(x\) at \(e\) and use
+\(\sum_v\langle V_vx,(\sum_u W_uW_u^*)V_vx\rangle\le f\).
+Exchanging the arms gives the last inequality.
+
+Diagonalize each Gram matrix, using conjugate eigenvectors as the
+physical output basis. Split the spectra into \([0,1]\) and
+\((h/2,h]\) for \(h=2,4,8,\ldots\) up to the first endpoint covering
+\(d\). For a pair of bands take their upper endpoints as \(h_i\).
+The side with larger endpoint has dimension \(a_0\le\min(f,2d/h_m)\)
+by the trace bound, also when \(h_m=1\). Denote the logical list
+rank on that side by \(p_0'\), and the opposite rank by \(q_0'\).
+Their product is \(pQ\), with either ordering possible.
+
+Form the scalar matrix
+\begin{equation}\label{eq:car-R}
+ \mathcal R_{ijuv,ac}=\sum_{be} M_{ij}(ac,be)C_{uv,be}.
+\end{equation}
+Orient the first arm at dimension \(a_0\). Expand the free output
+basis on each arm and contract their environments to get \(C\).
+The remaining vector list consists of blocks of \(J^*\) applied to
+the prior with a basis ket at the first free port. Its squared length
+is at most \(a_0p_0'\). The opposite list is \(\mathcal R\) applied
+to \((A_{ac}\xi)_{ac}\), of length at most
+\(\sqrt d L\|\mathcal R\|\) by~\eqref{eq:car-A}. With \(t=1\) the
+coefficients in~\eqref{eq:car-R} are scalars even when the other
+prior systems are entangled.
+
+For the bilinear series the four deterministic norms before division
+by \(d^2G\) are
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Appended \(X\) indices & Appended \(Y\) indices & Norm\\
+\midrule
+Rows & Rows & \(\sqrt{pQG}\,\|C\|_2\)\\
+Columns & Columns & \(d\sqrt G\,\|[C]_{uv,be}\|\)\\
+Rows & Columns & \(\sqrt{pd}\,\|[C]_{uvb,e}\|\)\\
+Columns & Rows & \(\sqrt{Qd}\,\|[C]_{uve,b}\|\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first line \(a,c\) are identities across the two sides of the
+matrix. The \(i,j\) and gauge labels give diagonal vectors. In the
+second line \(a,c\) give diagonal vectors of length \(\sqrt d\)
+each. A split gauge label gives identity in the last two lines.
+Permuting rows and columns leaves exactly the displayed arrangements
+of \(b,e\). By~\eqref{eq:car-arrays},
+\[
+ \E\|\mathcal R\|\le\frac{\mathcal P(N)}{d^2G}
+ \left(\sqrt{pQGdf}+d\sqrt{Gh_m}+\sqrt{dQf}\right).
+\]
+Multiplying by \(L\sqrt{da_0/q_0'}\) accounts for the list lengths
+and normalization. Apart from \(\mathcal P(N)L\), the three terms satisfy
+\[
+ \frac{\sqrt{a_0 f p_0'}}{d\sqrt G}\le\frac fG,\qquad
+ \sqrt{\frac{a_0h_m}{d q_0'G}}\le\sqrt{\frac2{pG}},\qquad
+ \frac{\sqrt{a_0 f Q/q_0'}}{dG}\le\frac f{G^{3/2}}.
+\]
+We used \(KG=d^2\), \(p_0',Q\le K\) and \(q_0'\ge p\).
+Summing the polynomial number of band pairs gives, for fixed \(W,V\),
+\begin{equation}\label{eq:car-fixed}
+ \E\sup|\text{pairing}|\le\mathcal P(N)L
+ \left(f/G+1/\sqrt{pG}\right).
+\end{equation}
+The supremum already includes the first-site choices, priors and
+observer. For a transmitted tensor factor \(H_1=H_2=(d/f)I\),
+and~\eqref{eq:car-R} sums over the discarded coordinate.
+
+\paragraph{Uniformity over the channel.}
+The contraction \([W\ V]/\sqrt2\) on a direct sum of inputs gives
+a completely positive trace-nonincreasing map from \(2d\) dimensions
+to \(f\). Its off-diagonal block contains the cross map with factor
+\(1/2\). For fixed other choices, select a phase and maximize a real
+linear functional on this compact convex set at an extreme point.
+If the minimal number of Kraus matrices \(B_i\) is \(m>2d\), there
+is a nonzero Hermitian matrix \(H\) with
+\(\sum_{ij}H_{ij} B_i^*B_j=0\) by real dimension. Perturb the Kraus
+coefficient matrix to \(I\pm\epsilon H\). For small \(\epsilon>0\)
+these maps are positive in Choi form and preserve the effect.
+Independence of the vectorized \(B_i\)'s makes them distinct,
+contradicting extremality. Thus a common environment of dimension
+\(2d\) suffices at cost two. The reduction concerns the original
+linear functional before the choice of spectral bands.
+
+Use operator-norm nets of mesh \(\delta=2^{-12N}\) on the resulting
+contractions. Volume comparison gives log cardinality \(O(Nd^2f)\).
+For larger fixed width constants decrease the mesh accordingly.
+While the logical lists are fixed, reshape the \(p\)-side Gaussian
+into \(d\) rows indexed by \(a\) and \(dGp\) columns indexed by
+\(b,\ell,i\). Project in Hilbert--Schmidt distance onto the operator
+norm ball of radius \(10\sqrt{dGp}\), then divide by \(\sqrt{DGp}\).
+The first-site marginal is at most \(100I/d\). Do this independently
+for \(Q\). Sphere nets give exceptional probabilities at most
+\(\exp(-cdGp)\) and \(\exp(-cdGQ)\). The normalized vectors have
+bounded fourth moments before projection, so Cauchy--Schwarz bounds
+the discarded contribution even with cost \(L^2\). Each projection
+is common to the entire channel net.
+
+After projection either vector has length at most ten after both
+terminals. Drop B by commutation and use the inserted bound at A
+against \(100I/d\). On the varying vector the ordinary norm contributes
+\(L\). Since metric projection is nonexpansive, the two Lipschitz
+constants in standard coordinates are bounded by
+\[
+ \frac{10L}{\sqrt{DGp}},\qquad \frac{10L}{\sqrt{DGQ}}.
+\]
+Approximation on the net costs at most \(200\delta\) by the same
+inserted bound. The concentration calculation in
+Section~\ref{sec:q-gauss} now adds at most
+\(\mathcal P(N)L\sqrt{f/(pG)}\) to~\eqref{eq:car-fixed}. Undoing
+the projection gives the simultaneous fixed-list bound for \(t=1\),
+\begin{equation}\label{eq:car-net}
+ \E\sup|\text{pairing}|\le\mathcal P(N)L
+ \left(f/G+\sqrt{f/(pG)}\right).
+\end{equation}
+
+\paragraph{The program and the logical lists.}
+Resolve the program on each arm of the prior in its own basis.
+The squared component lengths sum to at most one on either arm.
+Each section of the terminal is covered by~\eqref{eq:car-net}.
+The sum over pairs of the products of the two component lengths is
+at most \(t\) by Cauchy--Schwarz. Taking the better of this bound and
+\eqref{eq:car-small} costs at most \(\mathcal P(N)L\) times
+\begin{equation}\label{eq:car-interpolation}
+ \frac{tf}{G}+\frac{\min(\sqrt p,t\sqrt{f/p})}{\sqrt G}
+ \le \frac{tf}{G}+\frac{\sqrt t\, f^{1/4}}{\sqrt G}.
+\end{equation}
+To pass from~\eqref{eq:car-interpolation} to the two successive
+logical nets use the original whole contraction
+\eqref{eq:car-program}. The Lipschitz constants are then
+\(O(L^2/\sqrt{DGp})\) and \(O(L^2/\sqrt{DGQ})\).
+Section~\ref{sec:q-gauss} adds only \(\mathcal P(N)L^2/G\),
+handles the singleton trace correction and sums the band pairs.
+One may truncate Schmidt probabilities below \(2^{-100N}\),
+decreasing this cutoff for larger width constants. This proves
+Proposition~\ref{prop:car-joint}.
+
+If an input-only channel first compresses the second input to \(f\)
+dimensions, later work can be unrestricted when it acts on the
+observer side and commutes with the first terminal. Its adjoints
+and \(J\) form a contraction on the compressed port, reference and
+enlarged observer algebra. The vector estimates above only need
+commutation with the first terminal on that algebra.
+
+
+\subsection{Classical outcomes and approximation on a Bell input}\label{sec:car-extension}
+
+\begin{proposition}[Classical outcomes with quantum outputs]\label{prop:car-hybrid}
+The estimate~\eqref{eq:car-estimate} holds for stacked instruments
+of the same input type with outcome-dependent quantum dimensions
+\(f_j\) satisfying \(\sum_j f_j^2\le f^2\). The observer may use the
+outcome and all prepared ports, with any contraction on each outcome
+block. Coherences between distinct outcomes are discarded.
+\end{proposition}
+\begin{proof}
+Duplicate the outcome in the environment. Stacking preserves the
+short-list estimate. For fixed instruments with \(t=1\), group
+outcomes by dyadic size \(m/2<f_j\le m\). Make the two spectral
+cuts inside each outcome, extending the bands below one to a
+bottom interval \([0,1/d]\). There are \(O((1+N)^3)\) combinations
+of size and ordered band endpoints. Within each combination keep
+the classical label alongside \(u,v\) as a row index of
+\eqref{eq:car-R}. Thus the coefficients are vertically concatenated
+over outcomes with identical input columns.
+
+The three bounds of~\eqref{eq:car-arrays} become
+\(\sqrt{dm},\sqrt{h_m},\sqrt m\), respectively. For the first,
+bound the horizontal square within each outcome by \(m\) and
+sum the traces on the opposite arm, at most \(d\).
+For the second, the adjoint map sandwiches a block diagonal \(Z\)
+between the two whole contractions. Each output Gram block has norm
+at most \(h_m\). For the last, use the bound \(m\) within each
+outcome and \(\sum_{j,v}V_{jv}^*V_{jv}\le I\) on the other arm.
+
+Now \(a_0\) is the sum of the band dimensions on the side with
+larger endpoint. We have
+\[
+ a_0h_m\le2d,\qquad a_0m\le2\sum_j f_j^2\le2f^2 .
+\]
+The trace bound proves the first inequality above the bottom band.
+At the bottom use \(a_0\le\sum_j f_j\le f^2\le d^2\). The second
+follows from the size grouping. The first squared list length is
+at most \(a_0p_0'\). The table of four norms still applies with the
+outcome next to \(u,v\). Replace \(f\) under the square roots by \(m\)
+and use the two displayed inequalities to recover~\eqref{eq:car-fixed}.
+
+For the net argument apply the direct-sum reduction to the whole
+instrument. If its minimal Kraus counts at an extreme point are
+\(m_j\), then \(\sum_jm_j^2\le(2d)^2\). Otherwise Hermitian
+perturbations in the separate outcomes can preserve the sum of
+effects simultaneously. The two small perturbations give distinct
+instruments by independence in a perturbed outcome. Cauchy--Schwarz
+gives \(\sum_j f_jm_j\le2df\), so the stacked dilation has at most
+\(2df\) rows and \(2d\) columns. Allowing all profiles adds only
+\(O(Nf^2)\) to log cardinality, since there are at most \(f^2\)
+outcomes and each count uses \(O(N)\) bits. The projection and
+marginal bounds apply to the whole contraction. This proves
+\eqref{eq:car-net} for the instruments, and the program expansion
+and logical nets finish the proof.
+\end{proof}
+
+An adaptive private instrument may be composed into a single one if
+its input obeys the program condition and its leaves obey this
+dimension sum. For prefix-free strings of lengths \(c_j\), with
+\(q_j\) quantum wires still observed and \(c_j+2q_j\le2r\),
+\(\sum_j2^{2q_j}\le2^{2r}\sum_j2^{-c_j}\le2^{2r}\)
+by disjoint extensions to a common length. Include all earlier
+outputs that remain observed. In particular \(f^2\) classical labels
+alone are allowed. One implementation measures the bare input and
+uses the label to apply a shift and phase to half of a prepared
+\(f\)-dimensional Bell pair, sending that half. Trace orthogonality
+gives \(f^2\) orthogonal Bell vectors. The preparation of the label
+can be absorbed in the observation, so this description has \(t=1\)
+even if the physical implementation uses a large shared register.
+
+\paragraph{Transfer on the actual prior.}
+Suppose B's terminal and a comparison terminal \(B,B'\) are
+contractions commuting with A on a common prior \(\xi\).
+Identify their environments by local isometries and require the
+same observed output type. Assume \(B'\) admits one of the above
+descriptions. On each arm with its own unit prior suppose
+\[
+ d^{-1}\sum_b\|(B_b-B'_b)\xi\|^2\le\delta^2 .
+\]
+Let \(\varepsilon_1\) bound the centered product test on ordinary
+logical inputs at this \(L\). By~\eqref{eq:car-small} with \(p=Q=1\)
+and Section~\ref{sec:q-gauss} its expected value is at most
+\(\mathcal P(N)(L/\sqrt G+L^2/G)\), also for arbitrary commuting B
+work. Apply that test to the square with \((B-B')/2\) on both arms.
+The square ignores the reference, so it suffices to test the reduced
+logical state. On independent trace the first inserted square drops
+by commutation. The squared difference on the encoded input is
+therefore at most \(\delta^2+4\varepsilon_1\), and each whole arm has
+squared length at most \(1+\varepsilon_1\).
+The tracial subtraction has the tracial bounds directly. Telescoping
+the arms against \(J\), also with fixed frames, costs at most
+\begin{equation}\label{eq:car-smooth}
+ 2\sqrt{1+\varepsilon_1}\sqrt{\delta^2+4\varepsilon_1}+2\delta .
+\end{equation}
+The error \(\delta\) has acquired no factor \(L\). For a weighted
+sum with total squared prior mass at most one, Cauchy--Schwarz
+uses the root mean square of the errors. For instance a program
+projection retaining all but mass \(\mu\) has \(\delta\le\sqrt\mu\)
+and permits a program of the retained rank. We have assumed the
+approximation here. Section~\ref{sec:car-projection} shows why it
+cannot be inferred just from the output width.
+
+\subsection{Optimization of the restricted test}\label{sec:car-widths}
+For \(0<\kappa<1/3\) define the sufficient rate
+\begin{equation}\label{eq:car-rate}
+ R_0=\min\left(1-2\kappa,\frac12-\frac{\kappa}{3},
+                    \frac7{12}-\frac{2\kappa}{3}\right).
+\end{equation}
+Choose \(R<R_0\) close enough that \(R>(1-\kappa)/2\), and choose
+\begin{equation}\label{eq:car-nu}
+ \max(R/2,2R-1/2)<\nu<
+ \min(R,1/2-\kappa/2,1-\kappa-R,5/4-2\kappa-R).
+\end{equation}
+For the lower endpoint \(2R-1/2\) the last two comparisons are precisely
+the last two rate limits in~\eqref{eq:car-rate}. The second needs
+\(R<1/2-\kappa/4\). For \(R/2\), we need in particular
+\(3R/2<1-\kappa\) and \(3R/2<5/4-2\kappa\). When \(\kappa\le1/4\)
+both right sides are at least \(3/4\). Otherwise use
+\(3R/2<3/2-3\kappa\). Thus the interval is nonempty.
+
+The prefix can lie strictly between \(k-n\) and \(\min(n,e-k)\),
+making \(h/G\) exponentially small. Put \(v=b_B/N\le\kappa\)
+at leading order and increase A's charge to the remaining budget.
+On suffix lists the leading choices in~\eqref{eq:carrier-copies} are
+\[
+ x=s/N=[\nu-1/2+\kappa-v/2]_+,\qquad
+ y=r/N=[2\nu-1/2+v/2]_+ .
+\]
+When the suffix is needed, including its limiting boundary, we have
+\begin{equation}\label{eq:car-maxima}
+ \begin{aligned}
+ 2x+y/2 &\le\max(2\nu-1+2\kappa,3\nu-5/4+2\kappa),\\
+ x+y &\le\max(\nu-1/2+\kappa,3\nu-1+\kappa).
+ \end{aligned}
+\end{equation}
+On the positive \(y\) piece the first expression decreases with
+\(v\) and the second is constant. All four entries are strictly
+below \(2\nu-R\) by~\eqref{eq:car-rate}--\eqref{eq:car-nu}.
+Both charges in~\eqref{eq:car-charges} are needed at the corner.
+
+\paragraph{Integer widths and simultaneous paths.}
+Let \(S\) be the floor of the product of \(N/200\) and the minimum of
+\[
+ \begin{gathered}
+ \kappa,\quad 1-2\kappa-R,\quad \nu-R/2,\quad
+ \nu-2R+1/2,\quad R-\nu,\\
+ 1/2-\kappa/2-\nu,\quad 1-\kappa-R-\nu,\quad
+ 5/4-2\kappa-R-\nu,\quad \nu-1/2+\kappa .
+ \end{gathered}
+\]
+The last entry is positive since \(\nu>2R-1/2\) and \(2R>1-\kappa\).
+Take \(k=\lfloor RN\rfloor,\ n=\lfloor\nu N\rfloor,\,
+e=\lfloor N/2\rfloor-S,\ b=\lfloor2\kappa N\rfloor+S\).
+Use the rounded-down midpoint of \(k-n\) and \(\min(n,e-k)\)
+as \(p_0\). For each orientation group the smaller count into
+\([jS,(j+1)S)\), up to \(\lfloor b/2\rfloor\), with caps
+\(a=b-jS,\ c=\min(\lfloor b/2\rfloor,(j+1)S)\).
+Use
+\[
+ s=[n+\lceil a/2\rceil-e+4S]_+,\qquad
+ r=[2n+\lceil c/2\rceil-e+4S]_+\quad(s>0).
+\]
+This reserves \(8S\) in the copy inequalities involving \(s,r\).
+The full B input fits by the gap to \(1/2-\kappa/2\).
+When \(s>0\),
+\[
+ \begin{aligned}
+ s&\le(\nu-1/2+\kappa)N-jS/2+6S+2,\\
+ r&\le[(2\nu-1/2)N+jS/2+6S+2]_+ .
+ \end{aligned}
+\]
+Thus rounding increases the right sides of~\eqref{eq:car-maxima}
+in bits by at most \(16S+6\), even if the leading suffix vanishes.
+Their gaps to \((2\nu-R)N\) are at least \(200S\), using
+\(\nu>R/2\) for the entry \(\nu-1/2+\kappa\). Rounding \(g\)
+costs at most two. Both \(s,r<n\) since \(s+r<g<n\).
+The prefix interval has length at least \(199S-O(1)\). At fixed
+margins the number of cap pairs is bounded and any \(z=o(N)\) fits.
+This proves simultaneous sufficiency including adaptive assignments
+of paths to these lists.
+
+\paragraph{The quarter budget.}
+At \(\kappa=1/4\) the last two terms in~\eqref{eq:car-rate}
+both give \(5/12\). A strict example before rounding is
+\[
+ R=41/100,\qquad \nu=33/100,\qquad g/N=25/100,\qquad
+ x=8/100,\quad y=16/100
+\]
+on a one-way path. The physical gap \(\nu+1/2-2R\) and both joint
+gaps are \(1/100\). Even \(z/N=1/250\) fits this particular
+interior choice with sufficiently small reserves. The old charge
+\(2x+y=32/100\) exceeds the gauge fraction. At the limiting point
+\(\nu=1/3,\ x=1/12,\ y=1/6\). A has active width \(N/4\) and B
+prepares \(N/6\) to leading order. The difference \(5/12-2/5=1/60\)
+compares the two sufficient tests at this budget.
+
+
+\subsection{A ceiling for all staged suffix and physical-erasure comparisons}\label{sec:carrier-ceiling}
+
+We now prove necessity for this method. Allow any exactly reversible
+carrier, including a mixed encoding. Require the physical test for
+every covered channel with \(p_0\le e-k\) and, on suffix paths,
+the joint comparison before restricting to the actual decoder.
+It suffices that the latter include the equal-arm columns obtained by
+unfolding copy outputs of contractions, independent priors including
+Bell pairs, and direct routing of free outputs. We count distinct
+wires in the aggregate copy budgets below. Arbitrary commuting work,
+more stages and splitting at both sites are permitted. The following
+witnesses need only finite registers.
+
+\begin{lemma}[Erasure on a reversible carrier]\label{lem:car-erasure}
+Let \(R_0\) be the reference of a normalized logical Bell pair of
+dimension \(K\), with the other half encoded into \(YF\).
+If \(\dim F=c\) and recovery from \(YF\) is exact, then every state
+\(\sigma_Y\) satisfies
+\begin{equation}\label{eq:car-erase}
+ \|\rho_{R_0Y}-\tau_K\otimes\sigma_Y\|_1
+ \ge 2[1-c/K]_+ .
+\end{equation}
+For the unitary carrier with tracial gauge, comparison with its own
+tracial value gives the stronger \(2[1-c^2/K^2]_+\).
+\end{lemma}
+\begin{proof}
+For any extension \(\omega\) of \(\tau_K\otimes\sigma_Y\) to \(F\),
+pinching the \(F\) basis and dominating each diagonal block by the
+sum gives \(\omega\le c I_F\otimes\tau_K\otimes\sigma_Y\).
+After recovery, the Bell projection has expectation at most
+\(c^2/K^2\) on \(\omega\), since the product of the tracial
+reference with any recovered state has Bell weight at most \(1/K^2\).
+Choose the extension by purifying the marginal to achieve root
+fidelity with a purification of \(\rho_{R_0YF}\), using polar
+decomposition as in Remark~\ref{rem:barrier}. The actual state passes
+with certainty. Cauchy--Schwarz after a common isometric dilation
+bounds the overlap by \(c/K\). Apply the root fidelity inequality
+used in~\eqref{eq:fidelity}.
+
+For \(E_U\) the joint state before erasure has rank \(G\), so
+the surviving state has rank at most \(cG\). The tracial product
+has dimension \(KD/c\). Its weight in this support is at most
+\(c^2G/(KD)=c^2/K^2\). Testing the support and its complement
+gives the claimed full trace norm.
+\end{proof}
+
+\paragraph{Physical compression.}
+Keep \(n-p_0\) qubits at the surviving site and trace the other
+\(p_0\). The normalized Choi state is a tracial \(p_0\)-copy times
+a Bell projection of dimension \(m=2^{n-p_0}\). Its least factor in
+the cover~\eqref{eq:car-cover} is \(m^2\). A tracial output suffices,
+and testing the Bell projection gives necessity since the comparison
+state has Bell weight \(1/m^2\) for any output marginal. One can
+pad to \(k\) output qubits when \(n-p_0\le k\). This channel discards
+\(n+p_0\) qubits in total. Lemma~\ref{lem:car-erasure} forces
+\begin{equation}\label{eq:car-physical-necessary}
+ k\le n+p_0+o(N),\qquad 2k\le n+e+o(N).
+\end{equation}
+The particular repair of an approximate Choi state plays no role.
+
+\paragraph{Transfer through a prepared wire.}
+For a suffix \(T\) of dimension \(l=2^s\) use a Bell pair with work
+half \(W\) and observed prepared half \(O\). The row
+\[
+ B_l=\sqrt l\sum_{j=1}^l\bra j_T\bra j_W
+\]
+has ordinary norm \(l\) and inserted norm one. It unfolds the
+isometry sending each work basis vector to the corresponding unused
+copy vector. On this prior it satisfies the map identity
+\begin{equation}\label{eq:car-bell}
+ (B_l\otimes I_O)(\ket v_T\otimes\ket{\Phi_l}_{WO})=\ket v_O .
+\end{equation}
+The identity holds on every extension. The row is an auxiliary
+column, with no requirement of contractivity on arbitrary work vectors
+after unfolding. Pass \(r\) disjoint input qubits at B directly to
+its free output, placing everything else in the environment.
+Use equal arms. The joint test now sees a partial trace retaining
+\(s+r\) input qubits. Apply~\eqref{eq:car-erase} with
+\(c=2^{2n-s-r}\) to obtain
+\begin{equation}\label{eq:car-transfer}
+ s+r\le2n-k+o(N).
+\end{equation}
+At \(s=r/2\) the necessary charge in~\eqref{eq:car-transfer}
+agrees with both sufficient charges for \(z=0\).
+
+These choices are compatible with the local spectral bounds. For A
+pass a separate return register of dimension \(d\) unchanged to the
+observer, with its first \(l\)-factor initially Bell-paired with \(W\).
+Apply \(B_l\) on \(T,W\) and discard the remaining input. On insertion,
+\(W\) moves isometrically to the copy, and the other input forms a
+fixed Bell vector with its copy. The horizontal square, obtained by
+tracing the return out of the inserted column times its adjoint, is
+\(d\) times a projection. It lies entirely above \(d2^{-u}\) for
+\(u>0\). For B the direct transfer on \(d=fc'\) sends
+\(\ket{i,a}\) to \(\ket i_{\rm out}\ket a_{\rm env}\).
+The \(f\) inserted sections are orthogonal vectors of squared length
+\(1/f\). The horizontal square lies below or at \(f2^{-u}\)
+for \(u\le2r\). In~\eqref{eq:q-low} its stacked coefficients are
+\[
+ D_{(i,a),(j,b)}=\delta_{ab}\ket i_{\rm stack}\ket j_{\rm out}.
+\]
+Thus \(u_B=df,\ v_B=d/f\), and \(f\sqrt{u_Bv_B}=df\). The two
+separate list bounds can be tight simultaneously. This explains
+the incentive to contract the channel first.
+
+\paragraph{Several stages and both sites.}
+Tensor~\eqref{eq:car-bell} over disjoint copy groups with separate
+Bell registers. Pass disjoint inputs directly on the free ports.
+With \(s_P\) unfolded, \(r_P\) free and \(n-r_P\) prepared at site
+\(P\), this retains \(h_P=\min(n,s_P+r_P)\) qubits. If
+\(s_P>n-r_P\), use only \(n-r_P\) Bell transfers and route the
+extra suffix inputs by identity columns. Insertion of each identity
+prepares its own Bell copy, so these columns too can be folded to
+copy-output isometries. A reused wire is counted only once.
+For every split tested in this way,
+\begin{equation}\label{eq:car-twosided}
+ h_A+h_B\le2n-k+o(N).
+\end{equation}
+If \(k>n\) by a linear amount even one saturated \(h_P=n\)
+would already violate this inequality.
+
+\paragraph{The one-way path.}
+Send the entire charge \(b\) from A to B. Allow A to prepare its
+return for free from the high cut. Even after dropping all small
+overheads the aggregate active and retained copy budgets require
+\[
+ 2(n-s_A)+b\le 2e+o(N),\qquad
+ 2(n-s_B)+2(n-r_B)\le 2e+o(N).
+\]
+Hence
+\begin{equation}\label{eq:car-lower}
+ s_A\ge[n-e+b/2]_+-o(N),\qquad
+ s_B+r_B\ge[2n-e]_+-o(N).
+\end{equation}
+This accounts for any trade between extra B unfolding and extra B
+preparation. Free A output can only enlarge the retained width.
+
+Suppose \(R>1/2-\kappa/3\) with \(\kappa>0\).
+By~\eqref{eq:car-physical-necessary},
+\(\nu\ge2R-1/2>1/2-2\kappa/3\), so A must use a suffix.
+Both lower bounds in~\eqref{eq:car-lower} fit within \(n\) to
+leading order since \(n\le e\) and \(b/2\le e+o(N)\).
+Dropping positive parts only weakens the inequalities.
+Equations~\eqref{eq:car-twosided}--\eqref{eq:car-lower} imply
+\[
+ 3\nu-1+\kappa\le2\nu-R,\qquad
+ 2R-1/2\le\nu\le1-\kappa-R .
+\]
+Consequently
+\begin{equation}\label{eq:car-ceiling}
+ 3R\le3/2-\kappa,\qquad R\le1/2-\kappa/3 .
+\end{equation}
+This contradicts the proposed rate. The argument also works along
+convergent subsequences of widths. At zero the physical width bound
+suffices. At \(1/4\) an attempt at \(R=43/100\) would require both
+\(\nu\ge36/100\) and \(\nu\le32/100\).
+For \(0<\kappa\le1/4\), \eqref{eq:car-rate} meets this ceiling
+as a supremum for subexponential programs. For \(\kappa>1/4\)
+in the range of~\eqref{eq:car-rate} we give only a sufficient value.
+The ceiling itself used the actual transfer columns and no bound
+on commuting work. If one keeps the older sufficient charge
+\(2(s_A+s_B)+r_A+r_B\), its minimum at fixed \(s_B+r_B\)
+occurs with \(s_B=0\), recovering the earlier arithmetic.
+
+\paragraph{Unequal widths and adaptive allocation.}
+Let \(e_A+e_B\le N,\ e_A\le N/2\), and use the one-way path from A.
+Allow \(n_P\le e_P\) to be chosen for this path. Apply the physical
+test in both orientations to this carrier with prefix allowances
+\(e_P-k\) and all finite covered output dimensions. If output is
+capped at \(k\), the argument applies whenever \(n_P-p_{0,P}\le k\).
+Erasing A and then, separately, B gives
+\[
+ n_A\ge2k-e_B-o(N),\qquad n_B\ge2k-e_A-o(N).
+\]
+Above the proposed ceiling,
+\(n_A-e_A+b/2\ge2k-N+b/2-o(N)>0\) with linear slack for
+\(\kappa>0\). If \(b/2\) exceeds \(e_A\) by a linear amount the
+active test already fails. Otherwise each required transfer fits its
+own bare width up to \(o(N)\). The joint test implies
+\[
+ (n_A-e_A+b/2)+(2n_B-e_B)\le n_A+n_B-k+o(N).
+\]
+Cancel \(n_A\) and use the lower bound on \(n_B\) to get
+\(3k\le N+e_A-b/2+o(N)\le3N/2-b/2+o(N)\).
+
+A split chosen adaptively must still pass a test uniform over the
+allowed choices at that split. Even an average over \(2^{o(N)}\)
+splits on the same one-way path and carrier retains the obstruction
+if the terminals know the split and can route arbitrary outputs at
+its assigned positions. Reserve the ceiling of the logarithm of the
+list size in output bits, setting them in the prior or the free port
+as appropriate. On each site send the same subset of bare coordinates
+of width guaranteed by~\eqref{eq:car-lower}, rounded down and reduced
+by the reserved width, truncated at zero. The observer reads the
+index, reorders these coordinates and drops the rest. The resulting
+marginal and its tracial comparison are identical across the list,
+so~\eqref{eq:car-erase} applies to any input-independent mixing
+weights with only \(o(N)\) loss.
+
+The scope of~\eqref{eq:car-ceiling} is the full class of staged
+comparisons with these universal physical and joint tests and
+aggregate copy budgets. If a test forbids disjoint routing, the
+number of independent transfers actually available must be used
+in~\eqref{eq:car-twosided}. A comparison solely on a hidden mixture
+of different carriers, a particular signed sum or the prescribed
+decoder may have different constraints.
+
+
+\subsection{What the free port fails to control}\label{sec:car-work}
+A small output can depend on a large work algebra. On work of
+dimension \(m\), let \(S\) be the cyclic shift and \(Z\) a diagonal
+unitary with distinct \(m\)-th roots of unity. Use three input labels
+with
+\[
+ \ket j\ket w\longmapsto \ket j_{\rm out} U_j\ket w_{\rm env},
+ \qquad U_0=I,\quad U_1=S,\quad U_2=Z .
+\]
+Extend on any remaining inputs by orthogonal environment flags.
+The coefficients \(U_i^*U_j\) generate the full matrix algebra.
+Spectral projections of \(Z\) give coordinate projections and powers
+of \(S\) connect them. The same phenomenon fits the low cut.
+On \(d=fc'\) inputs send \(\ket{j,a}\ket w\) to
+\(\ket j\ket a U_j\ket w\). The copied \(j\)'s give orthogonal
+ranges to the \(f\) inserted sections of norm \(1/\sqrt f\);
+the horizontal square has norm \(1/f\). Thus neither port size nor
+the low projection bounds the coefficient algebra. Its size alone
+does not lower-bound the cost of every realization, since here
+the work operation could follow compression.
+
+Another distinction concerns a \emph{single} input-only compression.
+Let a classical index \(i\) in the prior select which of \(n\)
+input qubits to return. If the same channel through dimension \(f\)
+works for all \(i\) by subsequent processing that reads \(i\),
+then \(f\ge2^n\). For any two distinct computational words, processing
+at a differing coordinate distinguishes the compressed states
+perfectly. Contractivity forces pairwise orthogonal supports.
+An early classical choice is already permitted in
+Section~\ref{sec:carrier-tests}. Arbitrary quantum work at the
+last operation need not be given in this form.
+
+\subsection{A Haar half-rank projection and Schmidt number}\label{sec:car-projection}
+
+\begin{proposition}[Separation on the tracial experiment]\label{prop:car-projection}
+Take a Bell input of dimension \(d\) with copy \(C\), a separate
+prior Bell pair of dimension \(h\) with terminal half \(W\) and
+prepared observer half \(O\), and a free port of dimension \(f\ge2\).
+If \(dh\) is even and \(tf(d+h)=o(dh)\), there is a binary projective
+terminal whose state is at full trace-norm distance at least \(1/4\)
+from every subnormalized comparison of mass at most one using the
+program and output bounds of Propositions~\ref{prop:car-joint}
+and~\ref{prop:car-hybrid}. For normalized comparisons the full norm
+is at least \(1/2\), hence the conventional trace distance is at least
+\(1/4\). The comparison may use early classical choices and unrestricted
+processing on the receiving side, without access to \(C\).
+\end{proposition}
+
+\begin{proof}
+For a projection \(P\) on \(M=dh\) dimensions measure \(P,I-P\)
+on the input and \(W\). Write the bit in the free port with all
+other wires zero and discard the remaining systems locally.
+Expanding both Bell sums gives the state on the copies and the bit,
+\begin{equation}\label{eq:car-witness}
+ \rho=\frac{\Pi}{M},\qquad
+ \Pi=P^{\mathsf T}\otimes\ket0\bra0+
+             (I-P)^{\mathsf T}\otimes\ket1\bra1 .
+\end{equation}
+Thus \(\Pi\) is a projection of expectation one. Duplicate the bit
+in the discarded environment. The inserted sections have orthogonal
+ranges and norm at most one, so the horizontal square has norm at most
+one. This is in the low part whenever \(f2^{-u}\ge1\).
+
+Every comparison state across \(C\) versus the observed systems has
+Schmidt number at most \(a=tf\). This means it is a mixture of
+vectors of Schmidt rank at most \(a\), allowing subnormalization.
+Condition on any early classical choice, purify the prior and put
+everything except the program on the receiving side. Initially at
+most \(t\) Schmidt terms cross the cut keeping \(C\), the input and
+the program together. Local instrument branches cannot increase this
+count. Sending a register of dimension \(f_j\le f\) multiplies the
+count by at most \(f_j\) by expanding a basis. Mixing classical
+branches, local traces and receiver processing preserve the bound.
+
+Choose \(P\) Haar of rank \(M/2\). For a fixed unit vector the
+squared projection length has the distribution \(X/(X+Y)\) with
+\(X,Y\) independent sums of \(M/2\) mean-one exponentials, by
+normalizing a complex Gaussian. Markov's inequality gives
+\[
+ \Pr\{X>2Y\}\le \E\exp((X-2Y)/4)
+        =(8/9)^{M/2}\le(9/10)^{M/2}.
+\]
+The complement has the same law. A unit vector of Schmidt rank at
+most \(a\), reshaped into a \(d\) by \(h\) matrix, factors as a
+\(d\) by \(a\) isometry times an \(a\) by \(h\) matrix of
+Hilbert--Schmidt norm one. Use the singular value decomposition,
+padding with zeros. Nets of radius \(1/64\) in operator and
+Hilbert--Schmidt norm respectively, with centers in these sets,
+give a product net of radius \(1/32\) and cardinality
+\(\exp(O(a(d+h)))\) by volume comparison. Since \(a(d+h)=o(M)\),
+a union bound makes both projection probabilities at most \(2/3\)
+on the net with probability tending to one. Moving off the net
+costs at most \(1/16\) in either probability. Thus both are at
+most \(3/4\) on every such vector. Conjugation preserves Schmidt
+rank, giving the same conclusion for the transposes.
+
+Project each pure component of a comparison \(\sigma\) onto the
+outcome basis. Each projected vector retains Schmidt rank at most
+\(a\), so \(\Tr\Pi\sigma\le3/4\).
+Duality gives \(\|\rho-\sigma\|_1\ge1/4\). For equal masses use
+\(2\Pi-I\) to double the bound. A comparison by local dilations
+as in~\eqref{eq:car-smooth} needs vector error at least \(1/8\)
+since squared expectations differ by at most twice the vector distance.
+\end{proof}
+
+Taking \(h=d\) requires only \(tf=o(d)\). In the strict quarter
+example \((r+z)/N=0.164<0.33=n/N\) on the one-way path.
+There is also a witness using the whole free port. For even \(f\)
+dividing \(d\), set \(l=f/2\). Send an \(l\)-dimensional factor
+unchanged and use the binary measurement on the remaining \(d/l\)
+input dimensions and \(h\) work dimensions. The horizontal square
+is bounded by \(I/l\) by tensoring the two bounds. Dropping the
+transmitted factor and its copy leaves~\eqref{eq:car-witness} with
+\(d\) replaced by \(d/l\). These local traces preserve the comparison
+Schmidt-number bound. The separation therefore holds for
+\(tf=o(\min(d/l,h))\), in particular for \(h=d,\ tf^2=o(d)\).
+The same example has \((2r+z)/N=0.324<0.33\).
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:carrier}]
+Proposition~\ref{prop:car-joint} and the physical comparison give
+\eqref{eq:car-rate} with the simultaneous widths of
+Section~\ref{sec:car-widths}. The one-way test
+\eqref{eq:car-ceiling} matches this rate through \(\kappa=1/4\).
+Proposition~\ref{prop:car-projection} proves the stated obstruction.
+\end{proof}
+
+\paragraph{The remaining capacity question.}
+The examples in Section~\ref{sec:car-work} separate the size of a
+port from the algebra acting on the prior. The projection witness
+observes the tracial input copy. The rank
+witness observes intermediate returns. Neither observation is part of
+the decoded experiment~\eqref{eq:2}. In particular the separation
+does not rule out a better centered estimate for arbitrary work.
+In~\eqref{eq:car-R} such work gives operator coefficients coupled to
+the prior. The extreme-point calculation on input dimension \(2d\)
+then has no justification, and optimizing the entries separately
+would lose the common channel. One would need an estimate for the
+actual columns after alignment and the low cut, or a further use of
+the signed comparison or the prescribed decoder. The unrestricted
+bounds at the corner remain \(2/5\le C_2(1/4)\le1/2\), and the
+open range is \(0<\kappa<5/16\).
+
+\section*{Scope of the finite checks}
+For Constructions~I and~II the program checks small instances of the copy, alignment, purity,
 interference and extension identities by exact arithmetic. For
 the receipt in Section~\ref{sec:suffix} it tests an alignment that
 changes the suffix basis. The mask at
@@ -3760,8 +5988,21 @@ of Lemma~\ref{lem:projections}. The tests do not implement the
 asymptotic codes. The error exponents and capacity bounds are
 proved analytically.
 
+For Section~\ref{sec:quantum}, the additional checks include the
+Bell unfolding, the two spectral cuts, the two covariance terms of the
+fourth moment, the signed mask cancellation and the Choi repair. For
+Section~\ref{sec:carrier} they include the four arrangements of the
+bilinear coefficients, program sections, instruments, transfer rows,
+reversible erasures and the projection identity~\eqref{eq:car-witness}.
+Each section has \(901\) further rational design examples, with
+integer rounding and path partitions. These checks use exact widths
+and fixed-seed floating-point matrix examples. The finite projection
+examples check the Choi identity and scalar constants only. The
+uniform estimate over low Schmidt ranks, Haar selection, arbitrary
+commuting work and the asymptotic conclusions require the proofs above.
+
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
 
 \clearpage
 

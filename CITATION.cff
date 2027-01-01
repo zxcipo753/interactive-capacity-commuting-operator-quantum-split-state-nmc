@@ -1,5 +1,5 @@
 cff-version: "1.2.0"
-message: "Please cite the preprint in preferred-citation for the paper and its companion script. Version 1.1.0 extends the first release, v1.0.0, listed separately under references."
+message: "Please cite the preprint using the concept DOI in preferred-citation. The first release is listed under references."
 type: software
 title: "Finite checks for Uniform Polynomial-Time Interactive Capacity for Commuting-Operator Quantum Split-State Non-Malleable Codes"
 authors:
@@ -10,9 +10,10 @@ authors:
   - given-names: "Peiwei"
     family-names: "Wu"
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.1.0"
+version: "1.2.0"
 date-released: "2026-12-31"
 license: MIT
+repository-code: "https://github.com/zxcipo753/interactive-capacity-commuting-operator-quantum-split-state-nmc"
 preferred-citation:
   type: article
   status: preprint
@@ -26,9 +27,9 @@ preferred-citation:
       family-names: "Wu"
       orcid: "https://orcid.org/0009-0008-3096-1669"
   year: 2026
-  version: "1.1.0"
+  version: "1.2.0"
   date-released: "2026-12-31"
-  filename: "main.pdf"
+  doi: "10.5281/zenodo.25849013"
   license: CC-BY-4.0
 references:
   - type: article

@@ -3,7 +3,8 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-31",
-  "version": "1.1.0",
+  "version": "1.2.0",
+  "description": "First released on 2026-12-31 (v1.0.0 DOI: 10.5281/zenodo.25849014). This v1.2.0 update (January 1, 2027) preserves the uniform polynomial-time exact interactive capacity on [15/46, 1/2) (attaining rate 3/8 at kappa = 1/4), proves an existential unrestricted commuting-operator achievable rate min{1 - 2 kappa, 1/2 - 2 kappa / 5} extending the unrestricted exact-capacity interval to [5/16, 1/2) (attaining C_2(1/4) >= 2/5), and establishes a separate 1/2 - kappa / 3 (5/12 at kappa = 1/4) restricted-program suffix and physical-erasure test analysis with matching carrier ceiling and Schmidt-number separation; unrestricted capacity remains open on (0, 5/16). Accompanied by a standalone Python standard-library verifier (verify.py) running 51 finite check groups.",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,11 +15,15 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "First released on 2026-12-31 (v1 DOI: 10.5281/zenodo.25849014). For balanced quantum split-state non-malleable codes, we determine the unrestricted interactive commuting-operator capacity to be 1 - 2 kappa throughout 15/46 <= kappa < 1/2. This extends the exact interval from 1/3 down to 15/46. Each classical bit costs one unit and each qubit costs two, summed over both directions on every path. Capacity is defined for communication caps whose ratio to twice the total storage tends to kappa. The coding guarantee holds eventually for every sequence for which the limit superior of this ratio is at most kappa. For 0 <= kappa < 1/2 the achievable lower bound is min{1 - 2 kappa, (1 - kappa)/2 + max{4 kappa - 1, 0}/28}. For example, at kappa = 3/10 this raises the lower bound from 7/20 to 5/14. A field quotient masks part of the logical input. Treating the suffix of one classical word as a measurement outcome reduces the number of input coordinates needed in the comparison, while the decoder still reads both complete words. Every fixed positive rate strictly below the bound admits a keyless uniform polynomial-time construction with exact recovery and exponentially small diamond-norm error against a single identity-and-replacement simulator for each strategy. Capacity at zero is 1/2. The gap remains open for 0 < kappa < 15/46.",
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "type": "ContactPerson",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
   "access_right": "open",
   "license": "cc-by-4.0",
-  "notes": "The manuscript and its LaTeX source are licensed under CC BY 4.0. The companion verification script is licensed under the MIT License.",
-  "language": "eng",
   "keywords": [
     "quantum information",
     "non-malleable codes",
@@ -26,19 +31,5 @@
     "commuting operators",
     "interactive capacity",
     "uniform polynomial time"
-  ],
-  "related_identifiers": [
-    {
-      "identifier": "10.5281/zenodo.25842625",
-      "relation": "references",
-      "scheme": "doi",
-      "resource_type": "publication-preprint"
-    },
-    {
-      "identifier": "10.5281/zenodo.25840111",
-      "relation": "references",
-      "scheme": "doi",
-      "resource_type": "publication-preprint"
-    }
   ]
 }
